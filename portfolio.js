@@ -715,10 +715,78 @@
         if (mobileDock && activeDock) positionThumb(mobileDock, ".dock-thumb", activeDock, false);
       }
 
+      updateCareerStack();
       scrollTick = false;
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+
+  // ─── MOBILE STICKY UNDERFLOW / OVERFLOW STACK (05 · RECOGNITION & CAREER) ───
+  function getOrderedStackCards(container) {
+    if (!container) return [];
+    const cards = Array.from(container.children).filter((el) =>
+      el.matches(".podium-card, .ribbon-card, .exp-card, .edu-card")
+    );
+    if (container.id === "podium-grid") {
+      return cards.sort((a, b) => {
+        const oa = a.classList.contains("podium-center") ? -1 : 0;
+        const ob = b.classList.contains("podium-center") ? -1 : 0;
+        return oa - ob;
+      });
+    }
+    return cards;
+  }
+
+  function updateCareerStack() {
+    const mobile = window.innerWidth <= 768 && !prefersReduced;
+    const containers = $$("#honors .podium-grid, #honors .honors-ribbon, #honors .spine-grid, #honors .edu-grid");
+    for (const box of containers) {
+      const cards = getOrderedStackCards(box);
+      if (!mobile || box.closest("[hidden]")) {
+        for (const c of cards) {
+          if (c.dataset.stacked) {
+            c.style.transform = "";
+            c.style.opacity = "";
+            delete c.dataset.stacked;
+          }
+        }
+        continue;
+      }
+      const boxRect = box.getBoundingClientRect();
+      if (boxRect.bottom < -120 || boxRect.top > window.innerHeight + 120) continue;
+
+      const baseTop = 88;
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
+        if (card.classList.contains("is-springing")) continue;
+        const next = cards[i + 1];
+        if (!next) {
+          card.style.transform = "";
+          card.style.opacity = "";
+          continue;
+        }
+        const stickyTop = baseTop + i * 14;
+        const nextStickyTop = baseTop + (i + 1) * 14;
+        const curRect = card.getBoundingClientRect();
+        const nextRect = next.getBoundingClientRect();
+        const travel = Math.max(80, curRect.height * 0.72);
+        const progress = Math.max(0, Math.min(1, 1 - (nextRect.top - nextStickyTop) / travel));
+
+        if (curRect.top <= stickyTop + 4 && progress > 0.01) {
+          const sc = 1 - progress * 0.07;
+          const op = 1 - progress * 0.22;
+          card.style.transform = `scale(${sc.toFixed(4)})`;
+          card.style.opacity = op.toFixed(3);
+          card.dataset.stacked = "1";
+        } else if (card.dataset.stacked) {
+          card.style.transform = "";
+          card.style.opacity = "";
+          delete card.dataset.stacked;
+        }
+      }
+    }
+  }
+  window.addEventListener("resize", () => requestAnimationFrame(updateCareerStack), { passive: true });
 
   // ─── iOS 26 LIQUID DROPLET SLIDING THUMB (VELOCITY STRETCH + SCRUB) ───
   const thumbStates = new WeakMap();

@@ -89,7 +89,7 @@ body {
     #e9f1fc;
   color: var(--ink);
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -2426,6 +2426,51 @@ a.kpi-widget { color: inherit; }
   .glass-nav { padding-left: 16px; }
   .story-body { grid-template-columns: minmax(0, 1fr); }
   .systems-grid, .spine-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 768px) {
+  /* Mobile Sticky Underflow / Overflow Card Stack (05 · Recognition & Career) */
+  #honors .podium-grid,
+  #honors .honors-ribbon,
+  #honors .spine-grid,
+  #honors .edu-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.05rem;
+    padding-bottom: 1.25rem;
+  }
+
+  #honors .podium-card,
+  #honors .ribbon-card,
+  #honors .exp-card,
+  #honors .edu-card {
+    position: sticky;
+    top: calc(var(--nav-offset) + var(--stack-i, 0) * 14px);
+    z-index: calc(10 + var(--stack-i, 0));
+    transform-origin: center top;
+  }
+
+  /* Visual stack order: Runner-Up (0) -> 1st Place (1) -> YouTube (2) */
+  #honors .podium-center { --stack-i: 0; }
+  #honors .podium-card:nth-child(1) { --stack-i: 1; }
+  #honors .podium-card:nth-child(3) { --stack-i: 2; }
+
+  #honors .ribbon-card:nth-child(1) { --stack-i: 0; }
+  #honors .ribbon-card:nth-child(2) { --stack-i: 1; }
+  #honors .ribbon-card:nth-child(3) { --stack-i: 2; }
+  #honors .ribbon-card:nth-child(4) { --stack-i: 3; }
+  #honors .ribbon-card:nth-child(5) { --stack-i: 4; }
+
+  #honors .exp-card:nth-of-type(1) { --stack-i: 0; }
+  #honors .exp-card:nth-of-type(2) { --stack-i: 1; }
+  #honors .exp-card:nth-of-type(3) { --stack-i: 2; }
+  #honors .exp-card:nth-of-type(4) { --stack-i: 3; }
+  #honors .exp-card:nth-of-type(5) { --stack-i: 4; }
+  #honors .exp-card:nth-of-type(6) { --stack-i: 5; }
+
+  #honors .edu-card:nth-child(1) { --stack-i: 0; }
+  #honors .edu-card:nth-child(2) { --stack-i: 1; }
+  #honors .edu-card:nth-child(3) { --stack-i: 2; }
 }
 
 @media (max-width: 680px) {
