@@ -2429,7 +2429,9 @@ a.kpi-widget { color: inherit; }
 }
 
 @media (max-width: 768px) {
-  /* Mobile Sticky Underflow / Overflow Card Stack (05 · Recognition & Career) */
+  /* Mobile Sticky Underflow / Overflow Card Stack (02 · Systems, 04 · Capabilities, 05 · Honors) */
+  #systems .systems-grid,
+  #skills .cap-rings,
   #honors .podium-grid,
   #honors .honors-ribbon,
   #honors .spine-grid,
@@ -2440,6 +2442,8 @@ a.kpi-widget { color: inherit; }
     padding-bottom: 1.25rem;
   }
 
+  #systems .system-card,
+  #skills .ring-card,
   #honors .podium-card,
   #honors .ribbon-card,
   #honors .exp-card,
@@ -2449,6 +2453,15 @@ a.kpi-widget { color: inherit; }
     z-index: calc(10 + var(--stack-i, 0));
     transform-origin: center top;
   }
+
+  #systems .system-card:nth-child(1),
+  #skills .ring-card:nth-child(1) { --stack-i: 0; }
+  #systems .system-card:nth-child(2),
+  #skills .ring-card:nth-child(2) { --stack-i: 1; }
+  #systems .system-card:nth-child(3),
+  #skills .ring-card:nth-child(3) { --stack-i: 2; }
+  #systems .system-card:nth-child(4),
+  #skills .ring-card:nth-child(4) { --stack-i: 3; }
 
   /* Visual stack order: Runner-Up (0) -> 1st Place (1) -> YouTube (2) */
   #honors .podium-center { --stack-i: 0; }

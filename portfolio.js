@@ -721,11 +721,11 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  // ─── MOBILE STICKY UNDERFLOW / OVERFLOW STACK (05 · RECOGNITION & CAREER) ───
+  // ─── MOBILE STICKY UNDERFLOW / OVERFLOW STACK (02 · SYSTEMS, 04 · CAPABILITIES, 05 · HONORS) ───
   function getOrderedStackCards(container) {
     if (!container) return [];
     const cards = Array.from(container.children).filter((el) =>
-      el.matches(".podium-card, .ribbon-card, .exp-card, .edu-card")
+      el.matches(".system-card, .ring-card, .podium-card, .ribbon-card, .exp-card, .edu-card")
     );
     if (container.id === "podium-grid") {
       return cards.sort((a, b) => {
@@ -739,7 +739,7 @@
 
   function updateCareerStack() {
     const mobile = window.innerWidth <= 768 && !prefersReduced;
-    const containers = $$("#honors .podium-grid, #honors .honors-ribbon, #honors .spine-grid, #honors .edu-grid");
+    const containers = $$("#systems .systems-grid, #skills .cap-rings, #honors .podium-grid, #honors .honors-ribbon, #honors .spine-grid, #honors .edu-grid");
     for (const box of containers) {
       const cards = getOrderedStackCards(box);
       if (!mobile || box.closest("[hidden]")) {
