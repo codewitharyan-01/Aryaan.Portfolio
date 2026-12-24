@@ -1753,20 +1753,109 @@
     capMarquee2.innerHTML = t2 + t2;
   }
 
+  // ─── REAL METRO TRAIN ACCELERATION / BRAKING PHYSICS ENGINE ───
+  const metroState = {
+    speedMode: "cruise",
+    hover1: false,
+    hover2: false,
+    visible: false,
+    pos1: 40,
+    pos2: null,
+    v1: 0,
+    v2: 0,
+    raf: null,
+    last: 0
+  };
+
+  function getMetroHalfWidth(trackEl) {
+    return trackEl ? trackEl.scrollWidth / 2 : 0;
+  }
+
+  function paintMetroTracks() {
+    if (capMarquee1) capMarquee1.style.transform = `translate3d(${metroState.pos1.toFixed(2)}px, 0, 0)`;
+    if (capMarquee2 && metroState.pos2 !== null) capMarquee2.style.transform = `translate3d(${metroState.pos2.toFixed(2)}px, 0, 0)`;
+  }
+
+  function initMetroPositions() {
+    const hw2 = getMetroHalfWidth(capMarquee2);
+    const railW2 = capMarquee2?.parentElement?.clientWidth || 720;
+    metroState.pos1 = 36;
+    if (hw2 > 0) {
+      // Position M2 leading nose cleanly inside the right side of the station view
+      metroState.pos2 = -(hw2 - Math.min(railW2 - 28, hw2));
+    }
+    paintMetroTracks();
+  }
+
+  function stepMetro(now) {
+    if (!metroState.visible || prefersReduced) {
+      metroState.raf = null;
+      return;
+    }
+    const dt = Math.min(0.04, Math.max(0.001, (now - metroState.last) / 1000));
+    metroState.last = now;
+
+    const baseSpeed = metroState.speedMode === "express" ? 116 : metroState.speedMode === "pause" ? 0 : 52;
+    const targetV1 = metroState.hover1 ? 0 : baseSpeed;
+    const targetV2 = metroState.hover2 ? 0 : baseSpeed * 0.94;
+
+    // Smooth regenerative braking & traction motor ramp
+    const ramp1 = targetV1 === 0 ? 4.8 : 2.6;
+    const ramp2 = targetV2 === 0 ? 4.8 : 2.6;
+    metroState.v1 += (targetV1 - metroState.v1) * Math.min(1, dt * ramp1);
+    metroState.v2 += (targetV2 - metroState.v2) * Math.min(1, dt * ramp2);
+
+    const hw1 = getMetroHalfWidth(capMarquee1);
+    const hw2 = getMetroHalfWidth(capMarquee2);
+    if (hw1 > 0) {
+      metroState.pos1 -= metroState.v1 * dt;
+      if (metroState.pos1 <= -hw1) metroState.pos1 += hw1;
+    }
+    if (hw2 > 0) {
+      if (metroState.pos2 === null) initMetroPositions();
+      metroState.pos2 += metroState.v2 * dt;
+      if (metroState.pos2 >= 0) metroState.pos2 -= hw2;
+    }
+
+    paintMetroTracks();
+    metroState.raf = requestAnimationFrame(stepMetro);
+  }
+
+  function startMetroLoop() {
+    if (prefersReduced || metroState.raf || !metroState.visible) return;
+    metroState.last = performance.now();
+    metroState.raf = requestAnimationFrame(stepMetro);
+  }
+
+  if (capMarqueeStage && "IntersectionObserver" in window) {
+    const mio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        metroState.visible = en.isIntersecting;
+        if (metroState.visible) startMetroLoop();
+      });
+    }, { threshold: 0.05 });
+    mio.observe(capMarqueeStage);
+  } else {
+    metroState.visible = true;
+  }
+
+  capMarquee1?.closest(".metro-corridor")?.addEventListener("pointerenter", () => { metroState.hover1 = true; });
+  capMarquee1?.closest(".metro-corridor")?.addEventListener("pointerleave", () => { metroState.hover1 = false; });
+  capMarquee2?.closest(".metro-corridor")?.addEventListener("pointerenter", () => { metroState.hover2 = true; });
+  capMarquee2?.closest(".metro-corridor")?.addEventListener("pointerleave", () => { metroState.hover2 = false; });
+
   const metroSpeedSeg = $("#metro-speed-seg");
   metroSpeedSeg?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-speed]");
     if (!btn || !capMarqueeStage) return;
     haptic(6);
-    const sp = btn.getAttribute("data-speed");
+    metroState.speedMode = btn.getAttribute("data-speed") || "cruise";
     $$(".seg-btn", metroSpeedSeg).forEach((b) => {
       const act = b === btn;
       b.classList.toggle("active", act);
       b.setAttribute("aria-selected", String(act));
     });
     positionThumb(metroSpeedSeg, ".seg-thumb", btn);
-    capMarqueeStage.classList.toggle("is-express", sp === "express");
-    capMarqueeStage.classList.toggle("is-paused", sp === "pause");
   });
   enableThumbScrub(metroSpeedSeg, ".seg-thumb", ".seg-btn", (el) => el.click());
 
@@ -1792,6 +1881,7 @@
       .join("");
 
     renderCapMarquees();
+    requestAnimationFrame(initMetroPositions);
 
     // Animate SVG progress rings smoothly once visible
     if ("IntersectionObserver" in window && !prefersReduced) {

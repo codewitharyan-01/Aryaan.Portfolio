@@ -1684,24 +1684,7 @@ a.kpi-widget { color: inherit; }
   align-items: flex-end;
   width: max-content;
   gap: 0;
-}
-
-.marquee-left { animation: marqueeLeft 38s linear infinite; }
-.marquee-right { animation: marqueeRight 40s linear infinite; }
-
-.metro-network.is-express .marquee-left { animation-duration: 19s; }
-.metro-network.is-express .marquee-right { animation-duration: 20s; }
-.metro-network.is-paused .metro-track,
-.metro-corridor:hover .metro-track { animation-play-state: paused; }
-
-@keyframes marqueeLeft {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
-
-@keyframes marqueeRight {
-  from { transform: translate3d(-50%, 0, 0); }
-  to { transform: translate3d(0, 0, 0); }
+  will-change: transform;
 }
 
 /* Aerodynamic Brushed-Steel & Obsidian Metro Locomotive */
