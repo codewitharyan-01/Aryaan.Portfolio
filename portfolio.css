@@ -1730,7 +1730,7 @@ a.kpi-widget { color: inherit; }
 
 .metro-rail-bed {
   position: relative;
-  padding: 0.72rem 0 0.88rem;
+  height: 86px;
   border-radius: 16px;
   background: linear-gradient(180deg, rgba(226, 234, 246, 0.36) 0%, rgba(203, 213, 225, 0.24) 72%, rgba(148, 163, 184, 0.26) 100%);
   overflow: hidden;
@@ -1764,7 +1764,9 @@ a.kpi-widget { color: inherit; }
 }
 
 .metro-track {
-  position: relative;
+  position: absolute;
+  left: 0;
+  bottom: 13px;
   z-index: 1;
   display: flex;
   align-items: flex-end;

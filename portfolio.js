@@ -1761,11 +1761,13 @@
     }
   })();
 
-  // ─── 04 · REDESIGNED CAPABILITIES (ANIMATED SVG RINGS + 2 ANGLED MARQUEES) ───
+  // ─── 04 · REDESIGNED CAPABILITIES (ANIMATED SVG RINGS + 4-TRAIN INDIAN METRO) ───
   const capRings = $("#cap-rings");
   const capMarqueeStage = $("#cap-marquee-stage");
-  const capMarquee1 = $("#cap-marquee-1");
-  const capMarquee2 = $("#cap-marquee-2");
+  const capTrain1a = $("#cap-train-1a");
+  const capTrain1b = $("#cap-train-1b");
+  const capTrain2a = $("#cap-train-2a");
+  const capTrain2b = $("#cap-train-2b");
   const skillPopover = $("#skill-popover");
   const ringMeta = [
     { id: 0, label: "Full-Stack & Web", pct: 92, color: "#0fa37c" },
@@ -1793,7 +1795,7 @@
   const circ = 2 * Math.PI * 24;
 
   function renderCapMarquees() {
-    if (!capMarquee1 || !capMarquee2 || !Array.isArray(DATA.skillsMatrix)) return;
+    if (!capTrain1a || !capTrain1b || !capTrain2a || !capTrain2b || !Array.isArray(DATA.skillsMatrix)) return;
     const allItems = [];
     DATA.skillsMatrix.forEach((g, gi) => {
       const col = ringMeta[gi]?.color || "#0071e3";
@@ -1801,86 +1803,116 @@
     });
     const row1 = allItems.filter((_, i) => i % 2 === 0);
     const row2 = allItems.filter((_, i) => i % 2 === 1);
+    const mid1 = Math.ceil(row1.length / 2);
+    const mid2 = Math.ceil(row2.length / 2);
+
     const coachHtml = (it, idx, stripe2) => {
       const dim = activeCapGroup !== "all" && activeCapGroup !== it.gi ? "is-dim" : "";
       const sel = selectedSkillRaw === it.raw ? "selected" : "";
       const num = String(idx + 1).padStart(2, "0");
       return `<button class="metro-coach skill-pill rubber ${dim} ${sel}" style="--car-color:${it.color};--stripe-2:${stripe2};" type="button" data-cap-gi="${it.gi}" data-skill="${it.raw.replace(/"/g, "&quot;")}"><span class="coach-top"><span style="display:inline-flex;align-items:center;gap:0.34rem;"><span class="skill-dot" style="background:${it.color};"></span><span>${it.label}</span></span><span class="coach-num">${num}</span></span><span class="coach-windows" aria-hidden="true"><i></i><span class="coach-doors"></span><i></i><i></i></span></button>`;
     };
-    const buildTrain = (items, code, sub, stripe2, rev) => {
+    const buildTrain = (items, code, sub, stripe2, rev, offset) => {
       const engine = `<div class="metro-engine ${rev ? "metro-engine-rev" : ""}" aria-hidden="true"><span class="engine-cab-mask"><span class="engine-headlight"></span><span class="engine-visor"></span></span><span class="engine-led"><span class="engine-code">${code}</span><span class="engine-sub">${sub}</span></span></div>`;
-      const cars = items.map((it, idx) => coachHtml(it, idx, stripe2)).join('<span class="metro-coupler" aria-hidden="true"></span>');
+      const cars = items.map((it, idx) => coachHtml(it, idx + offset, stripe2)).join('<span class="metro-coupler" aria-hidden="true"></span>');
       return rev
-        ? `${cars}<span class="metro-coupler" aria-hidden="true"></span>${engine}<span class="metro-coupler" aria-hidden="true"></span>`
-        : `${engine}<span class="metro-coupler" aria-hidden="true"></span>${cars}<span class="metro-coupler" aria-hidden="true"></span>`;
+        ? `${cars}<span class="metro-coupler" aria-hidden="true"></span>${engine}`
+        : `${engine}<span class="metro-coupler" aria-hidden="true"></span>${cars}`;
     };
-    const t1 = buildTrain(row1, "M1", "BLUE", "#ff6b00", false);
-    const t2 = buildTrain(row2, "M2", "AQUA", "#f59e0b", true);
-    capMarquee1.innerHTML = t1 + t1;
-    capMarquee2.innerHTML = t2 + t2;
+
+    capTrain1a.innerHTML = buildTrain(row1.slice(0, mid1), "M1", "BLUE", "#ff6b00", false, 0);
+    capTrain1b.innerHTML = buildTrain(row1.slice(mid1), "M3", "EXP", "#ff6b00", false, mid1);
+    capTrain2a.innerHTML = buildTrain(row2.slice(0, mid2), "M2", "AQUA", "#f59e0b", true, 0);
+    capTrain2b.innerHTML = buildTrain(row2.slice(mid2), "M4", "RPD", "#f59e0b", true, mid2);
   }
 
-  // ─── AUTONOMOUS DUAL-TRAIN METRO PHYSICS (NEVER SAME SPEED, NO HOVER STOP) ───
+  // ─── 4-TRAIN AUTONOMOUS SIGNALLING & HEADWAY PHYSICS (2 PER TRACK, NEVER SAME SPEED) ───
+  const SAFE_GAP = 220;
   const metroState = {
     speedMode: "cruise",
     visible: false,
-    pos1: 36,
-    pos2: null,
     raf: null,
     last: 0,
-    t1: { v: 0, targetV: 62, ramp: 1.4, phase: "starting", timer: 1.8 },
-    t2: { v: 0, targetV: 94, ramp: 2.0, phase: "cruising", timer: 3.6 }
+    trains: [
+      { id: "1a", el: capTrain1a, dir: -1, pos: 40, w: 0, v: 0, targetV: 58, ramp: 1.4, phase: "starting", timer: 2.0 },
+      { id: "1b", el: capTrain1b, dir: -1, pos: 9999, w: 0, v: 0, targetV: 84, ramp: 1.7, phase: "cruising", timer: 3.4 },
+      { id: "2a", el: capTrain2a, dir: 1, pos: -9999, w: 0, v: 0, targetV: 72, ramp: 1.6, phase: "cruising", timer: 2.9 },
+      { id: "2b", el: capTrain2b, dir: 1, pos: -9999, w: 0, v: 0, targetV: 46, ramp: 1.2, phase: "starting", timer: 2.2 }
+    ]
   };
 
-  function advanceTrainState(tr, other, dt) {
+  function measureTrains() {
+    for (const tr of metroState.trains) {
+      if (tr.el) tr.w = tr.el.scrollWidth || 720;
+    }
+  }
+
+  function paintMetroTracks() {
+    for (const tr of metroState.trains) {
+      if (tr.el) tr.el.style.transform = `translate3d(${tr.pos.toFixed(2)}px, 0, 0)`;
+    }
+  }
+
+  function initMetroPositions() {
+    measureTrains();
+    const railW1 = capTrain1a?.parentElement?.clientWidth || 720;
+    const railW2 = capTrain2a?.parentElement?.clientWidth || 720;
+    const [t1a, t1b, t2a, t2b] = metroState.trains;
+
+    t1a.pos = 36;
+    t1b.pos = Math.max(railW1 + 120, t1a.pos + t1a.w + SAFE_GAP);
+
+    t2a.pos = Math.min(railW2 - 36, railW2 * 0.88) - t2a.w;
+    t2b.pos = Math.min(-t2b.w - 120, t2a.pos - t2b.w - SAFE_GAP);
+
+    paintMetroTracks();
+  }
+
+  function advanceTrainState(tr, allTrains, dt) {
     tr.timer -= dt;
     if (tr.timer <= 0) {
       if (tr.phase === "stopped") {
-        // Slow traction departure
         tr.phase = "starting";
         tr.targetV = 28 + Math.random() * 14;
         tr.ramp = 1.05;
-        tr.timer = 1.4 + Math.random() * 0.8;
+        tr.timer = 1.5 + Math.random() * 0.8;
       } else if (tr.phase === "starting") {
-        // Accelerate into cruising or high-speed express surge
-        const high = Math.random() < 0.45;
+        const high = Math.random() < 0.48;
         tr.phase = high ? "sprint" : "cruising";
-        tr.targetV = high ? 122 + Math.random() * 44 : 52 + Math.random() * 32;
-        tr.ramp = high ? 1.8 : 1.5;
-        tr.timer = 2.6 + Math.random() * 2.4;
+        tr.targetV = high ? 124 + Math.random() * 44 : 54 + Math.random() * 34;
+        tr.ramp = high ? 1.85 : 1.5;
+        tr.timer = 2.6 + Math.random() * 2.2;
       } else if (tr.phase === "sprint") {
-        // Brake down smoothly from high speed (either to station stop or cruise)
         if (Math.random() < 0.55) {
           tr.phase = "braking";
           tr.targetV = 0;
           tr.ramp = 2.6;
-          tr.timer = 1.6 + Math.random() * 0.6;
+          tr.timer = 1.6 + Math.random() * 0.7;
         } else {
           tr.phase = "cruising";
-          tr.targetV = 48 + Math.random() * 26;
+          tr.targetV = 50 + Math.random() * 28;
           tr.ramp = 1.6;
-          tr.timer = 2.4 + Math.random() * 2.0;
+          tr.timer = 2.2 + Math.random() * 1.8;
         }
       } else if (tr.phase === "braking") {
-        // Dwell briefly at station while the other train keeps moving
-        if (other.phase === "stopped" || other.phase === "braking") {
+        const anyStopped = allTrains.some((o) => o !== tr && (o.phase === "stopped" || o.phase === "braking"));
+        if (anyStopped) {
           tr.phase = "starting";
-          tr.targetV = 34;
+          tr.targetV = 36 + Math.random() * 12;
           tr.ramp = 1.1;
           tr.timer = 1.5;
         } else {
           tr.phase = "stopped";
           tr.targetV = 0;
-          tr.ramp = 3.6;
-          tr.timer = 1.1 + Math.random() * 1.1;
+          tr.ramp = 3.5;
+          tr.timer = 1.2 + Math.random() * 1.1;
         }
       } else {
-        // From cruising: either surge to high speed or brake to a stop
-        if (Math.random() < 0.52) {
+        if (Math.random() < 0.55) {
           tr.phase = "sprint";
           tr.targetV = 128 + Math.random() * 42;
           tr.ramp = 1.9;
-          tr.timer = 2.4 + Math.random() * 2.0;
+          tr.timer = 2.4 + Math.random() * 1.8;
         } else {
           tr.phase = "braking";
           tr.targetV = 0;
@@ -1889,31 +1921,44 @@
         }
       }
 
-      // Guarantee both trains NEVER share the same speed
-      if (tr.targetV > 0 && other.targetV > 0 && Math.abs(tr.targetV - other.targetV) < 22) {
-        tr.targetV += tr.targetV >= other.targetV ? 26 : -24;
-        if (tr.targetV < 24) tr.targetV = other.targetV + 28;
+      if (tr.targetV > 0) {
+        for (const o of allTrains) {
+          if (o !== tr && o.targetV > 0 && Math.abs(tr.targetV - o.targetV) < 16) {
+            tr.targetV += 22;
+          }
+        }
       }
     }
   }
 
-  function getMetroHalfWidth(trackEl) {
-    return trackEl ? trackEl.scrollWidth / 2 : 0;
-  }
+  function stepTrackPair(a, b, railW, dir, mult, dt) {
+    const aLeads = dir < 0 ? a.pos < b.pos : (a.pos + a.w) > (b.pos + b.w);
+    const leader = aLeads ? a : b;
+    const follower = aLeads ? b : a;
 
-  function paintMetroTracks() {
-    if (capMarquee1) capMarquee1.style.transform = `translate3d(${metroState.pos1.toFixed(2)}px, 0, 0)`;
-    if (capMarquee2 && metroState.pos2 !== null) capMarquee2.style.transform = `translate3d(${metroState.pos2.toFixed(2)}px, 0, 0)`;
-  }
+    const gap = dir < 0
+      ? follower.pos - (leader.pos + leader.w)
+      : leader.pos - (follower.pos + follower.w);
 
-  function initMetroPositions() {
-    const hw2 = getMetroHalfWidth(capMarquee2);
-    const railW2 = capMarquee2?.parentElement?.clientWidth || 720;
-    metroState.pos1 = 36;
-    if (hw2 > 0) {
-      metroState.pos2 = -(hw2 - Math.min(railW2 - 28, hw2));
+    let fTarget = follower.targetV * mult;
+    let fRamp = follower.ramp;
+    if (gap < SAFE_GAP) {
+      const ratio = Math.max(0, (gap - 90) / (SAFE_GAP - 90));
+      fTarget = Math.min(fTarget, leader.v * ratio);
+      fRamp = 3.8;
     }
-    paintMetroTracks();
+
+    leader.v += (leader.targetV * mult - leader.v) * Math.min(1, dt * leader.ramp);
+    follower.v += (fTarget - follower.v) * Math.min(1, dt * fRamp);
+
+    leader.pos += dir * leader.v * dt;
+    follower.pos += dir * follower.v * dt;
+
+    if (dir < 0 && leader.pos + leader.w < -60) {
+      leader.pos = Math.max(railW + 100, follower.pos + follower.w + SAFE_GAP + 60);
+    } else if (dir > 0 && leader.pos > railW + 60) {
+      leader.pos = Math.min(-leader.w - 100, follower.pos - leader.w - SAFE_GAP - 60);
+    }
   }
 
   function stepMetro(now) {
@@ -1924,27 +1969,22 @@
     const dt = Math.min(0.04, Math.max(0.001, (now - metroState.last) / 1000));
     metroState.last = now;
 
-    if (metroState.speedMode === "pause") {
-      metroState.t1.v += (0 - metroState.t1.v) * Math.min(1, dt * 4.2);
-      metroState.t2.v += (0 - metroState.t2.v) * Math.min(1, dt * 4.2);
-    } else {
-      advanceTrainState(metroState.t1, metroState.t2, dt);
-      advanceTrainState(metroState.t2, metroState.t1, dt);
-      const mult = metroState.speedMode === "express" ? 1.55 : 1;
-      metroState.t1.v += (metroState.t1.targetV * mult - metroState.t1.v) * Math.min(1, dt * metroState.t1.ramp);
-      metroState.t2.v += (metroState.t2.targetV * mult - metroState.t2.v) * Math.min(1, dt * metroState.t2.ramp);
-    }
+    if (metroState.trains[0].w === 0) initMetroPositions();
 
-    const hw1 = getMetroHalfWidth(capMarquee1);
-    const hw2 = getMetroHalfWidth(capMarquee2);
-    if (hw1 > 0) {
-      metroState.pos1 -= metroState.t1.v * dt;
-      if (metroState.pos1 <= -hw1) metroState.pos1 += hw1;
-    }
-    if (hw2 > 0) {
-      if (metroState.pos2 === null) initMetroPositions();
-      metroState.pos2 += metroState.t2.v * dt;
-      if (metroState.pos2 >= 0) metroState.pos2 -= hw2;
+    const railW1 = capTrain1a?.parentElement?.clientWidth || 720;
+    const railW2 = capTrain2a?.parentElement?.clientWidth || 720;
+    const [t1a, t1b, t2a, t2b] = metroState.trains;
+
+    if (metroState.speedMode === "pause") {
+      for (const tr of metroState.trains) {
+        tr.v += (0 - tr.v) * Math.min(1, dt * 4.2);
+        tr.pos += tr.dir * tr.v * dt;
+      }
+    } else {
+      for (const tr of metroState.trains) advanceTrainState(tr, metroState.trains, dt);
+      const mult = metroState.speedMode === "express" ? 1.55 : 1;
+      stepTrackPair(t1a, t1b, railW1, -1, mult, dt);
+      stepTrackPair(t2a, t2b, railW2, 1, mult, dt);
     }
 
     paintMetroTracks();
