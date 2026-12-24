@@ -98,6 +98,17 @@ button, input { font-family: inherit; color: inherit; }
 img { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.26;
+  pointer-events: none;
+}
+
 .bg-constellation {
   position: fixed;
   inset: 0;
@@ -2378,7 +2389,18 @@ a.kpi-widget { color: inherit; }
 }
 
 @media (max-width: 680px) {
-  .bg-constellation {
+  .bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.26;
+  pointer-events: none;
+}
+
+.bg-constellation {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -2446,7 +2468,7 @@ a.kpi-widget { color: inherit; }
   .btn-primary::after { display: none; }
   .hero-in { opacity: 1; transform: none; animation: none; }
   .reveal, .story-body, .spotlight-stage, .modal-dialog, .sheet-drawer, .nav-thumb, .seg-thumb, .dock-thumb, .ring-fill, .edu-progress-bar span { transition: opacity 180ms ease; }
-  .nav-progress, .bg-constellation, .crystal-glint { display: none; }
+  .nav-progress, .bg-video, .bg-constellation, .crystal-glint { display: none; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
