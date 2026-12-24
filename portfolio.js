@@ -1,6 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   PORTFOLIO INTERACTIVE ENGINE — Aryan Patel
-   Apple / Google / Microsoft Inspired Clean Architecture
+   PORTFOLIO KINETIC ENGINE — Aryan Patel
+   View Transitions · Scrollytelling · Timeline Spine Progress ·
+   Spotlight Sheen · Stat Count-Up · Skill Evidence · Modal Carousel
    ═══════════════════════════════════════════════════════════════════════ */
 
 (function () {
@@ -11,6 +12,8 @@
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   // ─── TOAST FEEDBACK ───
   const toastEl = $("#toast");
@@ -34,12 +37,31 @@
     }
   });
 
-  // ─── THEME TOGGLE (FLAGSHIP LIGHT DEFAULT + OLED DARK) ───
+  // ─── POINTER-GATED SPOTLIGHT SHEEN ON CARDS & BENTO TILES ───
+  if (finePointer) {
+    let spotRaf = null;
+    let lastEvent = null;
+    document.addEventListener("pointermove", (e) => {
+      lastEvent = e;
+      if (spotRaf) return;
+      spotRaf = requestAnimationFrame(() => {
+        const el = lastEvent.target?.closest?.(".card, .bento-tile");
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${lastEvent.clientX - rect.left}px`);
+          el.style.setProperty("--my", `${lastEvent.clientY - rect.top}px`);
+        }
+        spotRaf = null;
+      });
+    }, { passive: true });
+  }
+
+  // ─── THEME TOGGLE WITH VIEW TRANSITIONS API ───
   const themeBtn = $("#theme-toggle");
   const sunIcon = $("#theme-icon-sun");
   const moonIcon = $("#theme-icon-moon");
 
-  function applyTheme(theme) {
+  function setThemeDOM(theme) {
     const next = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem("ap-theme-mode", next);
@@ -49,13 +71,75 @@
     }
   }
 
-  applyTheme(localStorage.getItem("ap-theme-mode") || "light");
+  function applyTheme(theme, animate = false) {
+    if (animate && !prefersReduced && typeof document.startViewTransition === "function") {
+      document.startViewTransition(() => setThemeDOM(theme));
+    } else {
+      setThemeDOM(theme);
+    }
+  }
+
+  applyTheme(localStorage.getItem("ap-theme-mode") || "light", false);
 
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme");
-      applyTheme(cur === "light" ? "dark" : "light");
+      applyTheme(cur === "light" ? "dark" : "light", true);
     });
+  }
+
+  // ─── HERO BENTO FOCUS FILTER ───
+  const focusStrip = $("#hero-focus-strip");
+  const bentoTiles = $$(".bento-overview .bento-tile");
+  if (focusStrip) {
+    focusStrip.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-focus]");
+      if (!btn) return;
+      const focus = btn.getAttribute("data-focus");
+      $$(".focus-btn", focusStrip).forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      bentoTiles.forEach((tile) => {
+        if (focus === "all") {
+          tile.classList.remove("is-dimmed", "is-focused");
+          return;
+        }
+        const domains = (tile.getAttribute("data-domains") || "").split(/\s+/);
+        const match = domains.includes(focus);
+        tile.classList.toggle("is-focused", match);
+        tile.classList.toggle("is-dimmed", !match);
+      });
+    });
+  }
+
+  // ─── ANIMATED STAT COUNT-UP ───
+  const statEls = $$("[data-count-to]");
+  if (!prefersReduced && "IntersectionObserver" in window && statEls.length) {
+    const statIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          statIO.unobserve(el);
+          const target = Number(el.getAttribute("data-count-to"));
+          const prefix = el.getAttribute("data-prefix") || "";
+          const suffix = el.getAttribute("data-suffix") || "";
+          const start = performance.now();
+          const duration = 700;
+
+          function tick(now) {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.round(target * eased);
+            el.textContent = `${prefix}${val.toLocaleString("en-IN")}${suffix}`;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      },
+      { threshold: 0.4 }
+    );
+    statEls.forEach((el) => statIO.observe(el));
   }
 
   // ─── LIVE IST CLOCK ───
@@ -80,12 +164,29 @@
   const yearEl = $("#year-now");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // ─── SCROLL PROGRESS & ACTIVE NAV ───
+  // ─── SCROLL ENGINE (PROGRESS RAIL, CHAPTER HUD, TIMELINE SPINE) ───
+  const headerEl = $("#site-header");
   const scrollFill = $("#scroll-rail-fill");
   const navLinks = $$(".nav-link");
   const sections = $$("main section[id]");
-  let scrollTicking = false;
+  const chapterHud = $("#chapter-hud");
+  const chapterHudLabel = $("#chapter-hud-label");
+  const chapterTopBtn = $("#chapter-top-btn");
+  const expSection = $("#experience");
+  const timelineFill = $("#timeline-fill");
 
+  const sectionNames = {
+    story: "01 · Builder’s Story",
+    automations: "02 · AI Automations",
+    work: "03 · Selected Works",
+    skills: "04 · Technical Skills",
+    experience: "05 · Experience",
+    awards: "06 · Awards",
+    credentials: "07 · Credentials",
+    contact: "08 · Contact"
+  };
+
+  let scrollTicking = false;
   function onScroll() {
     if (scrollTicking) return;
     scrollTicking = true;
@@ -93,21 +194,44 @@
       const top = window.scrollY || document.documentElement.scrollTop;
       const max = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       const ratio = max > 0 ? Math.min(1, Math.max(0, top / max)) : 0;
+
       if (scrollFill) scrollFill.style.transform = `scaleX(${ratio})`;
+      if (headerEl) headerEl.classList.toggle("is-scrolled", top > 12);
 
       let activeId = "";
       for (const sec of sections) {
-        if (top >= sec.offsetTop - 160) activeId = sec.id;
+        if (top >= sec.offsetTop - 180) activeId = sec.id;
       }
       for (const link of navLinks) {
         const href = link.getAttribute("href") || "";
         link.classList.toggle("active", activeId && href === `#${activeId}`);
       }
+
+      if (chapterHud && chapterHudLabel) {
+        chapterHud.classList.toggle("visible", top > 360);
+        chapterHudLabel.textContent = sectionNames[activeId] || "Overview";
+      }
+
+      // Timeline spine scroll fill
+      if (expSection && timelineFill) {
+        const rect = expSection.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const progress = Math.min(1, Math.max(0, (vh * 0.65 - rect.top) / Math.max(1, rect.height - vh * 0.25)));
+        timelineFill.style.transform = `scaleY(${progress})`;
+      }
+
       scrollTicking = false;
     });
   }
+
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  if (chapterTopBtn) {
+    chapterTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+    });
+  }
 
   // ─── MOBILE DRAWER ───
   const drawer = $("#mobile-drawer");
@@ -178,7 +302,89 @@
     renderCVSwitcher("software");
   }
 
-  // ─── AI AUTOMATIONS & CLIENT SYSTEMS (TABBED ARCHITECTURE) ───
+  // ─── SCROLL STORYTELLING ("THE BUILDER'S ARC") ───
+  const storyStageContent = $("#story-stage-content");
+  const storyDots = $("#story-progress-dots");
+  const storyList = $("#story-chapters-list");
+  let activeChapterId = DATA.storyChapters?.[0]?.id || "foundation";
+
+  function updateStoryStage(chapterId) {
+    if (!DATA.storyChapters || !storyStageContent || !storyDots || !storyList) return;
+    const ch = DATA.storyChapters.find((c) => c.id === chapterId) || DATA.storyChapters[0];
+    activeChapterId = ch.id;
+
+    $$(".story-step-card", storyList).forEach((card) => {
+      card.classList.toggle("active", card.getAttribute("data-chapter") === ch.id);
+    });
+    $$(".story-dot-btn", storyDots).forEach((dot) => {
+      dot.classList.toggle("active", dot.getAttribute("data-chapter") === ch.id);
+    });
+
+    storyStageContent.classList.add("swapping");
+    setTimeout(() => {
+      storyStageContent.innerHTML = `
+        <span class="pill pill-blue">${ch.tag}</span>
+        <div class="bento-big-num" style="margin-top:0.9rem;color:var(--blue);">${ch.metric}</div>
+        <div style="font-size:0.84rem;font-weight:600;color:var(--text-dim);margin-top:0.2rem;">${ch.metricLabel}</div>
+        <h3 style="font-family:var(--font-display);font-size:1.35rem;margin-top:0.9rem;line-height:1.2;">${ch.title}</h3>
+        <p style="font-size:0.92rem;color:var(--text-muted);margin-top:0.65rem;line-height:1.6;">${ch.summary}</p>
+        <ul class="cv-highlights" style="margin-top:1rem;">
+          ${ch.highlights.map((h) => `<li>${h}</li>`).join("")}
+        </ul>
+      `;
+      storyStageContent.classList.remove("swapping");
+    }, prefersReduced ? 0 : 120);
+  }
+
+  if (DATA.storyChapters && storyList && storyDots) {
+    storyList.innerHTML = DATA.storyChapters
+      .map(
+        (ch) => `
+      <article class="story-step-card ${ch.id === activeChapterId ? "active" : ""}" data-chapter="${ch.id}" tabindex="0">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+          <span class="story-step-num">CHAPTER ${ch.num}</span>
+          <span class="mono" style="font-size:0.72rem;color:var(--text-dim);">${ch.tag}</span>
+        </div>
+        <h3 style="font-family:var(--font-display);font-size:1.08rem;font-weight:700;">${ch.title}</h3>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0.35rem;">${ch.summary}</p>
+      </article>`
+      )
+      .join("");
+
+    storyDots.innerHTML = DATA.storyChapters
+      .map(
+        (ch) => `<button class="story-dot-btn ${ch.id === activeChapterId ? "active" : ""}" type="button" data-chapter="${ch.id}" aria-label="Chapter ${ch.num}: ${ch.title}"></button>`
+      )
+      .join("");
+
+    updateStoryStage(activeChapterId);
+
+    storyList.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-chapter]");
+      if (card) updateStoryStage(card.getAttribute("data-chapter"));
+    });
+    storyDots.addEventListener("click", (e) => {
+      const dot = e.target.closest("[data-chapter]");
+      if (dot) updateStoryStage(dot.getAttribute("data-chapter"));
+    });
+
+    if ("IntersectionObserver" in window) {
+      const storyIO = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute("data-chapter");
+              if (id && id !== activeChapterId) updateStoryStage(id);
+            }
+          }
+        },
+        { threshold: 0.6, rootMargin: "-15% 0px -25% 0px" }
+      );
+      $$(".story-step-card", storyList).forEach((card) => storyIO.observe(card));
+    }
+  }
+
+  // ─── AI AUTOMATIONS & CLIENT SYSTEMS ───
   const labTabsEl = $("#lab-tabs");
   const labStageEl = $("#lab-stage");
   let simTimer = null;
@@ -191,7 +397,7 @@
     }
   }
 
-  function renderAutomationLab(activeId = DATA.automations[0].id) {
+  function renderAutomationLab(activeId = DATA.automations[0].id, withTransition = false) {
     if (!labTabsEl || !labStageEl) return;
     clearSimTimer();
     currentAutoId = activeId;
@@ -204,56 +410,68 @@
 
     const active = DATA.automations.find((a) => a.id === activeId) || DATA.automations[0];
 
-    labStageEl.innerHTML = `
-      <div class="lab-stage-head">
-        <div>
-          <span class="pill pill-blue">${active.tag}</span>
-          <h3 class="lab-stage-title">${active.title}</h3>
-          <p class="lab-stage-desc">${active.summary}</p>
+    const inject = () => {
+      labStageEl.innerHTML = `
+        <div class="lab-stage-head">
+          <div>
+            <span class="pill pill-blue">${active.tag}</span>
+            <h3 class="lab-stage-title">${active.title}</h3>
+            <p class="lab-stage-desc">${active.summary}</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <button class="btn btn-primary btn-sm" type="button" id="run-sim-btn">Run Pipeline Demo</button>
+            <a href="#contact" class="btn btn-ghost btn-sm">Discuss Similar Build →</a>
+          </div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-          <button class="btn btn-primary btn-sm" type="button" id="run-sim-btn">Run Pipeline Demo</button>
-          <a href="#contact" class="btn btn-ghost btn-sm">Discuss Similar Build →</a>
+
+        <div class="lab-metrics-row">
+          ${active.metrics
+            .map(
+              (m) => `
+            <div class="lab-metric">
+              <div class="lab-metric-k">${m.k}</div>
+              <div class="lab-metric-v">${m.v}</div>
+            </div>`
+            )
+            .join("")}
         </div>
-      </div>
 
-      <div class="lab-metrics-row">
-        ${active.metrics
-          .map(
-            (m) => `
-          <div class="lab-metric">
-            <div class="lab-metric-k">${m.k}</div>
-            <div class="lab-metric-v">${m.v}</div>
-          </div>`
-          )
-          .join("")}
-      </div>
-
-      <div class="pipeline-nodes" id="pipeline-nodes">
-        ${active.nodes
-          .map(
-            (n, i) => `
-          <div class="pipeline-node" data-step-idx="${i}">
-            <div class="node-step-row">
-              <span class="node-step">STEP ${n.step}</span>
-              <span class="node-status">READY</span>
-            </div>
-            <div class="node-title">${n.title}</div>
-            <div class="node-desc">${n.desc}</div>
-          </div>`
-          )
-          .join("")}
-      </div>
-
-      <div class="trace-toggle-wrap">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
-          <span class="mono" style="font-size:0.74rem;color:var(--text-dim);">Technical Payload · ${active.sampleLabel}</span>
-          <button class="mini-chip" type="button" data-toggle-payload>Show Payload Trace</button>
+        <div class="pipeline-nodes" id="pipeline-nodes">
+          ${active.nodes
+            .map(
+              (n, i) => `
+            <div class="pipeline-node" data-step-idx="${i}">
+              <div class="node-step-row">
+                <span class="node-step">STEP ${n.step}</span>
+                <span class="node-status">READY</span>
+              </div>
+              <div class="node-title">${n.title}</div>
+              <div class="node-desc">${n.desc}</div>
+            </div>`
+            )
+            .join("")}
         </div>
-        <div class="sim-stream-box" id="sim-stream-box" hidden></div>
-        <pre class="lab-payload-pre" id="lab-payload-pre" hidden><code>${active.samplePayload}</code></pre>
-      </div>
-    `;
+
+        <div class="trace-toggle-wrap">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="mono" style="font-size:0.74rem;color:var(--text-dim);">Technical Payload · ${active.sampleLabel}</span>
+            <button class="mini-chip" type="button" data-toggle-payload>Show Payload Trace</button>
+          </div>
+          <div class="sim-stream-box" id="sim-stream-box" hidden></div>
+          <pre class="lab-payload-pre" id="lab-payload-pre" hidden><code>${active.samplePayload}</code></pre>
+        </div>
+      `;
+    };
+
+    if (withTransition && !prefersReduced) {
+      labStageEl.classList.add("is-swapping");
+      setTimeout(() => {
+        inject();
+        labStageEl.classList.remove("is-swapping");
+      }, 120);
+    } else {
+      inject();
+    }
   }
 
   function runPipelineSimulation() {
@@ -311,9 +529,9 @@
   if (labTabsEl) {
     labTabsEl.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-auto]");
-      if (btn) renderAutomationLab(btn.getAttribute("data-auto"));
+      if (btn) renderAutomationLab(btn.getAttribute("data-auto"), true);
     });
-    renderAutomationLab();
+    renderAutomationLab(DATA.automations[0].id, false);
   }
 
   if (labStageEl) {
@@ -388,17 +606,28 @@
   }
   renderProjects("all");
 
-  // ─── MODAL SYSTEM ───
+  // ─── MODAL SYSTEM WITH PREV/NEXT KEYBOARD CAROUSEL ───
   const modalBackdrop = $("#detail-modal");
   const modalEyebrow = $("#modal-eyebrow");
   const modalTitle = $("#modal-title");
   const modalBody = $("#modal-body");
   const modalCloseBtn = $("#modal-close-btn");
+  const modalPrevBtn = $("#modal-prev-btn");
+  const modalNextBtn = $("#modal-next-btn");
   let modalOpener = null;
+  let modalCarousel = null; // { type: 'project'|'cert', index: number }
 
-  function openModal(eyebrow, title, html) {
+  function openModal(eyebrow, title, html, carousel = null) {
     if (!modalBackdrop) return;
-    modalOpener = document.activeElement;
+    if (!modalBackdrop.classList.contains("open")) {
+      modalOpener = document.activeElement;
+    }
+    modalCarousel = carousel;
+    if (modalPrevBtn && modalNextBtn) {
+      const showNav = Boolean(carousel);
+      modalPrevBtn.hidden = !showNav;
+      modalNextBtn.hidden = !showNav;
+    }
     modalEyebrow.textContent = eyebrow;
     modalTitle.textContent = title;
     modalBody.innerHTML = html;
@@ -414,6 +643,7 @@
     if (modalBackdrop.contains(document.activeElement)) {
       document.activeElement.blur();
     }
+    modalCarousel = null;
     modalBackdrop.classList.remove("open");
     modalBackdrop.setAttribute("aria-hidden", "true");
     modalBackdrop.setAttribute("inert", "");
@@ -431,10 +661,11 @@
   }
 
   function openProjectModal(projectId) {
-    const p = DATA.featuredProjects.find((item) => item.id === projectId);
-    if (!p) return;
+    const idx = DATA.featuredProjects.findIndex((item) => item.id === projectId);
+    if (idx === -1) return;
+    const p = DATA.featuredProjects[idx];
     openModal(
-      p.categoryLabel + " · " + p.year,
+      `${p.categoryLabel} · ${p.year} (${idx + 1}/${DATA.featuredProjects.length})`,
       p.title,
       `
       <div class="modal-case-grid">
@@ -461,15 +692,17 @@
           </div>
         </div>
       </div>
-      `
+      `,
+      { type: "project", index: idx }
     );
   }
 
   function openCertModal(certId) {
-    const c = DATA.certificates.find((item) => item.id === certId);
-    if (!c) return;
+    const idx = DATA.certificates.findIndex((item) => item.id === certId);
+    if (idx === -1) return;
+    const c = DATA.certificates[idx];
     openModal(
-      `${c.issuer} · ${c.date}`,
+      `${c.issuer} · ${c.date} (${idx + 1}/${DATA.certificates.length})`,
       c.title,
       `
       <img src="${c.preview}" alt="${c.title}" style="width:100%;border-radius:14px;border:1px solid var(--border);margin-bottom:1rem;background:var(--surface-alt);" />
@@ -477,9 +710,26 @@
         <div class="mono" style="font-size:0.78rem;color:var(--text-muted);">Credential Ref: ${c.credentialId}</div>
         <a class="btn btn-primary btn-sm" href="${encodeURI(c.pdf)}" target="_blank" rel="noopener">Open Official PDF ↗</a>
       </div>
-      `
+      `,
+      { type: "cert", index: idx }
     );
   }
+
+  function stepModal(delta) {
+    if (!modalCarousel) return;
+    if (modalCarousel.type === "project") {
+      const len = DATA.featuredProjects.length;
+      const nextIdx = (modalCarousel.index + delta + len) % len;
+      openProjectModal(DATA.featuredProjects[nextIdx].id);
+    } else if (modalCarousel.type === "cert") {
+      const len = DATA.certificates.length;
+      const nextIdx = (modalCarousel.index + delta + len) % len;
+      openCertModal(DATA.certificates[nextIdx].id);
+    }
+  }
+
+  if (modalPrevBtn) modalPrevBtn.addEventListener("click", () => stepModal(-1));
+  if (modalNextBtn) modalNextBtn.addEventListener("click", () => stepModal(1));
 
   document.addEventListener("click", (e) => {
     const projBtn = e.target.closest("[data-project-id]");
@@ -626,8 +876,11 @@
     }
   })();
 
-  // ─── SKILLS MATRIX ───
+  // ─── INTERACTIVE SKILLS & EVIDENCE INSPECTOR ───
   const skillsBento = $("#skills-bento");
+  const evidenceName = $("#evidence-skill-name");
+  const evidenceText = $("#evidence-skill-text");
+
   if (skillsBento) {
     skillsBento.innerHTML = DATA.skillsMatrix
       .map(
@@ -641,19 +894,33 @@
           ${group.items
             .map(
               (item, i) =>
-                `<span class="skill-chip ${group.accent === "amber" && i < 5 ? "highlight" : ""}">${item}</span>`
+                `<button type="button" class="skill-chip ${group.accent === "amber" && i < 5 ? "highlight" : ""}" data-skill="${item}">${item}</button>`
             )
             .join("")}
         </div>
       </div>`
       )
       .join("");
+
+    skillsBento.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-skill]");
+      if (!chip) return;
+      const skill = chip.getAttribute("data-skill");
+      $$(".skill-chip", skillsBento).forEach((c) => c.classList.remove("active-skill"));
+      chip.classList.add("active-skill");
+      if (evidenceName) evidenceName.textContent = skill;
+      if (evidenceText) {
+        evidenceText.textContent =
+          (DATA.skillEvidence && DATA.skillEvidence[skill]) ||
+          `Applied in client projects, internships, and coursework across Aryan’s 59+ repository engineering portfolio.`;
+      }
+    });
   }
 
   // ─── EXPERIENCE TIMELINE ───
   const expList = $("#experience-list");
   if (expList) {
-    expList.innerHTML = DATA.experiences
+    const cardsHtml = DATA.experiences
       .map(
         (exp) => `
       <article class="card exp-card">
@@ -676,6 +943,7 @@
       </article>`
       )
       .join("");
+    expList.insertAdjacentHTML("beforeend", cardsHtml);
   }
 
   // ─── AWARDS & RECOGNITION ───
@@ -837,13 +1105,14 @@
   const mobileCmdBtn = $("#mobile-cmd-btn");
 
   const cmdActions = [
-    { label: "Jump to AI Automations", sub: "Section 01", run: () => location.hash = "#automations" },
-    { label: "Jump to Selected Projects & GitHub", sub: "Section 02", run: () => location.hash = "#work" },
-    { label: "Jump to Technical Skills", sub: "Section 03", run: () => location.hash = "#skills" },
-    { label: "Jump to Experience & Education", sub: "Section 04", run: () => location.hash = "#experience" },
-    { label: "Jump to Awards & YouTube", sub: "Section 05", run: () => location.hash = "#awards" },
-    { label: "Jump to Verified Credentials", sub: "Section 06", run: () => location.hash = "#credentials" },
-    { label: "Jump to Contact", sub: "Section 07", run: () => location.hash = "#contact" },
+    { label: "Jump to Builder’s Story", sub: "Section 01", run: () => location.hash = "#story" },
+    { label: "Jump to AI Automations", sub: "Section 02", run: () => location.hash = "#automations" },
+    { label: "Jump to Selected Projects & GitHub", sub: "Section 03", run: () => location.hash = "#work" },
+    { label: "Jump to Technical Skills", sub: "Section 04", run: () => location.hash = "#skills" },
+    { label: "Jump to Experience & Education", sub: "Section 05", run: () => location.hash = "#experience" },
+    { label: "Jump to Awards & YouTube", sub: "Section 06", run: () => location.hash = "#awards" },
+    { label: "Jump to Verified Credentials", sub: "Section 07", run: () => location.hash = "#credentials" },
+    { label: "Jump to Contact", sub: "Section 08", run: () => location.hash = "#contact" },
     { label: "Open Software Development CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Software-Development-CV.pdf", "_blank", "noopener") },
     { label: "Open Cybersecurity CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Cybersecurity-CV.pdf", "_blank", "noopener") },
     { label: "Open Cloud Engineering CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Cloud-Engineering-CV.pdf", "_blank", "noopener") },
@@ -942,6 +1211,18 @@
       if (modalBackdrop?.classList.contains("open")) closeModal();
       if (drawer?.classList.contains("open")) setDrawer(false);
       return;
+    }
+    if (modalBackdrop?.classList.contains("open") && modalCarousel) {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepModal(-1);
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepModal(1);
+        return;
+      }
     }
     if (cmdPalette?.classList.contains("open") && filteredCmds.length > 0) {
       if (e.key === "ArrowDown") {

@@ -26,6 +26,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link" href="#story">Story</a>
         <a class="nav-link" href="#automations">Automations</a>
         <a class="nav-link" href="#work">Projects</a>
         <a class="nav-link" href="#skills">Skills</a>
@@ -65,6 +66,13 @@
     </div>
   </header>
 
+  <!-- FLOATING CHAPTER HUD -->
+  <div class="chapter-hud" id="chapter-hud" aria-live="polite">
+    <span class="chapter-hud-dot" aria-hidden="true"></span>
+    <span id="chapter-hud-label">Overview</span>
+    <button class="chapter-top-btn" type="button" id="chapter-top-btn">Top ↑</button>
+  </div>
+
   <!-- MOBILE DRAWER -->
   <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
     <div>
@@ -78,6 +86,7 @@
         </button>
       </div>
       <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+        <a href="#story">Builder’s Story</a>
         <a href="#automations">AI Automations</a>
         <a href="#work">Selected Projects</a>
         <a href="#skills">Technical Skills</a>
@@ -98,30 +107,36 @@
     <section class="hero">
       <div class="container">
         <div class="hero-top">
-          <div class="hero-meta-row">
+          <div class="hero-meta-row hero-enter" style="--enter-delay:0ms;">
             <span class="pill pill-green"><span class="live-dot"></span>Open for Full-Time &amp; Internships · 8th Sem B.E.</span>
             <span class="pill" id="ist-clock-pill">Gandhinagar · IST --:--</span>
           </div>
 
-          <h1 class="hero-h1">
+          <h1 class="hero-h1 hero-enter" style="--enter-delay:55ms;">
             Engineering clean software, <span class="accent-word">AI automations</span>, and resilient systems.
           </h1>
 
-          <p class="hero-sub">
+          <p class="hero-sub hero-enter" style="--enter-delay:115ms;">
             I’m <strong>Aryan Patel</strong> — final-year Computer Engineering student at <strong>SVBIT, Gandhinagar</strong> and <strong>Diploma Rank 1 (9.02 CGPA)</strong>. I deliver production websites, SEO optimization, and AI workflows using <strong>Claude, GLM &amp; Antigravity</strong>, while advancing in <strong>Python, Cybersecurity, and Cloud Computing</strong>.
           </p>
 
-          <div class="hero-actions">
-            <a href="#work" class="btn btn-primary">Explore Selected Work</a>
-            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          <div class="hero-actions hero-enter" style="--enter-delay:165ms;">
+            <a href="#story" class="btn btn-primary">Read My Story ↓</a>
+            <a href="#work" class="btn btn-ghost">Explore Selected Work</a>
             <a href="https://github.com/codewitharyan-01" target="_blank" rel="noopener" class="btn btn-ghost">GitHub (59+ Repos) ↗</a>
+          </div>
+
+          <div class="focus-strip hero-enter" style="--enter-delay:210ms;" id="hero-focus-strip" role="group" aria-label="Highlight Role Track">
+            <button class="focus-btn active" type="button" data-focus="all">Overview</button>
+            <button class="focus-btn" type="button" data-focus="ai">AI &amp; Full-Stack</button>
+            <button class="focus-btn" type="button" data-focus="security">Security &amp; Cloud</button>
+            <button class="focus-btn" type="button" data-focus="leadership">Awards &amp; Media</button>
           </div>
         </div>
 
         <!-- APPLE-STYLE INFORMATIVE BENTO OVERVIEW -->
         <div class="bento-overview">
-          <!-- Profile Tile -->
-          <div class="bento-tile bento-profile">
+          <div class="bento-tile bento-profile hero-enter" style="--enter-delay:240ms;" data-domains="all ai security leadership">
             <div class="bento-identity-row">
               <img src="assets/aryan-github.jpg" alt="Aryan Patel" class="bento-avatar" width="68" height="68" />
               <div>
@@ -141,30 +156,27 @@
             </div>
           </div>
 
-          <!-- Award Highlight Tile -->
-          <div class="bento-tile bento-award">
+          <div class="bento-tile bento-award hero-enter" style="--enter-delay:280ms;" data-domains="all leadership">
             <span class="pill pill-amber" style="align-self:flex-start;">Ideathon &amp; Honors</span>
             <div>
-              <div class="bento-big-num">₹30,000 Prize</div>
+              <div class="bento-big-num" data-count-to="30000" data-prefix="₹" data-suffix=" Prize">₹30,000 Prize</div>
               <p class="bento-copy" style="margin-top:0.35rem;">
                 2nd Runner-Up at <strong>Times of India &amp; Talrop Ideathon</strong>, 1st Place at Technovations SVBIT, and Govt. SSIP Startup Support for Wispa AI.
               </p>
             </div>
           </div>
 
-          <!-- YouTube Creator Tile -->
-          <div class="bento-tile bento-youtube">
+          <div class="bento-tile bento-youtube hero-enter" style="--enter-delay:315ms;" data-domains="all leadership">
             <span class="pill pill-coral" style="align-self:flex-start;">YouTube Tech</span>
             <div>
-              <div class="bento-big-num">100K+ Views</div>
+              <div class="bento-big-num" data-count-to="100" data-suffix="K+ Views">100K+ Views</div>
               <p class="bento-copy" style="margin-top:0.35rem;">
                 <strong>1,000+ Subscribers</strong> learning coding, web development &amp; AI tools.
               </p>
             </div>
           </div>
 
-          <!-- Career Track: Security & Cloud -->
-          <div class="bento-tile bento-security">
+          <div class="bento-tile bento-security hero-enter" style="--enter-delay:345ms;" data-domains="all security">
             <span class="pill pill-green" style="align-self:flex-start;">Security · Cloud · Python</span>
             <div>
               <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;">178h Ops + MeitY ISEA + Tata IAM</div>
@@ -174,19 +186,17 @@
             </div>
           </div>
 
-          <!-- AI Automations & Client Delivery -->
-          <div class="bento-tile bento-ai">
+          <div class="bento-tile bento-ai hero-enter" style="--enter-delay:370ms;" data-domains="all ai">
             <span class="pill pill-indigo" style="align-self:flex-start;">AI &amp; Client Delivery</span>
             <div>
-              <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;">59+ Repos &amp; AI Workflows</div>
+              <div class="bento-big-num" style="font-size:1.35rem;" data-count-to="59" data-suffix="+ Repos & AI Flows">59+ Repos &amp; AI Flows</div>
               <p class="bento-copy" style="margin-top:0.35rem;">
                 Built AI lead generation, stock algo trading bots, LinkedIn automations, and full client websites with technical SEO &amp; updates.
               </p>
             </div>
           </div>
 
-          <!-- Role-Tailored CV Switcher -->
-          <div class="bento-tile bento-cv" aria-label="Role-Based Resume Switcher">
+          <div class="bento-tile bento-cv hero-enter" style="--enter-delay:390ms;" data-domains="all ai security leadership" aria-label="Role-Based Resume Switcher">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span class="bento-kicker" style="color:var(--blue);">Tailored Resumes</span>
               <span class="mono" style="font-size:0.71rem;color:var(--text-dim);">3 Tracks</span>
@@ -206,12 +216,36 @@
       </div>
     </section>
 
-    <!-- 01 / AI AUTOMATIONS & CLIENT SYSTEMS -->
-    <section id="automations" class="section section-subtle">
+    <!-- 01 / SCROLL STORYTELLING: THE BUILDER'S ARC -->
+    <section id="story" class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">01 · Automation &amp; Systems Architecture</div>
+            <div class="section-eyebrow">01 · The Builder’s Story</div>
+            <h2 class="section-title">From Diploma Rank 1 to AI, Client Systems &amp; Security</h2>
+          </div>
+          <p class="section-lead">
+            Scroll through or click any chapter to trace how academic rigor turned into client shipping, AI automation, and security engineering.
+          </p>
+        </div>
+
+        <div class="story-layout reveal">
+          <div class="story-sticky-stage" id="story-sticky-stage">
+            <div class="story-stage-content" id="story-stage-content"></div>
+            <div class="story-progress-dots" id="story-progress-dots" aria-label="Story Chapters"></div>
+          </div>
+
+          <div class="story-chapters-list" id="story-chapters-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / AI AUTOMATIONS & CLIENT SYSTEMS -->
+    <section id="automations" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">02 · Automation &amp; Systems Architecture</div>
             <h2 class="section-title">How I Engineer AI Workflows &amp; Client Solutions</h2>
           </div>
           <p class="section-lead">
@@ -221,17 +255,17 @@
 
         <div class="lab-shell reveal">
           <div class="lab-tabs-bar" id="lab-tabs" role="tablist" aria-label="Automation Architectures"></div>
-          <div id="lab-stage" aria-live="polite"></div>
+          <div class="lab-stage-panel" id="lab-stage" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
-    <!-- 02 / SELECTED WORKS & LIVE GITHUB EXPLORER -->
-    <section id="work" class="section">
+    <!-- 03 / SELECTED WORKS & LIVE GITHUB EXPLORER -->
+    <section id="work" class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">02 · Selected Works &amp; Open Source</div>
+            <div class="section-eyebrow">03 · Selected Works &amp; Open Source</div>
             <h2 class="section-title">Shipped Products &amp; Client Websites</h2>
           </div>
           <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by category">
@@ -244,7 +278,6 @@
 
         <div class="projects-grid reveal" id="projects-grid"></div>
 
-        <!-- LIVE GITHUB REPOSITORY EXPLORER -->
         <div class="card github-panel reveal">
           <div class="github-toolbar">
             <div>
@@ -281,29 +314,37 @@
       </div>
     </section>
 
-    <!-- 03 / TECHNICAL SPECIFICATIONS & CAREER TRACK -->
-    <section id="skills" class="section section-subtle">
+    <!-- 04 / INTERACTIVE SKILLS & EVIDENCE INSPECTOR -->
+    <section id="skills" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">03 · Technical Capabilities</div>
+            <div class="section-eyebrow">04 · Technical Capabilities</div>
             <h2 class="section-title">Stack, AI Tooling &amp; Career Focus</h2>
           </div>
           <p class="section-lead">
-            Built on practical React, TypeScript, PHP, MySQL, and SEO delivery — actively expanding into <strong>Python, Cybersecurity, and Cloud Computing</strong>.
+            Click any skill pill below to inspect real project, internship, or certification proof — spanning React, TypeScript, PHP, SEO, <strong>Python, Cybersecurity, and Cloud</strong>.
           </p>
+        </div>
+
+        <div class="skill-evidence-banner reveal" id="skill-evidence-banner" aria-live="polite">
+          <div>
+            <strong id="evidence-skill-name">Interactive Skill Inspector</strong>
+            <span style="color:var(--text-muted);margin-left:0.5rem;" id="evidence-skill-text">Select any skill chip below to view where it has been applied in production or certified.</span>
+          </div>
+          <span class="pill pill-blue">Verified Evidence</span>
         </div>
 
         <div class="skills-bento reveal" id="skills-bento"></div>
       </div>
     </section>
 
-    <!-- 04 / EXPERIENCE & ACADEMIC PEDIGREE -->
-    <section id="experience" class="section">
+    <!-- 05 / EXPERIENCE & ACADEMIC PEDIGREE -->
+    <section id="experience" class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">04 · Experience &amp; Education</div>
+            <div class="section-eyebrow">05 · Experience &amp; Education</div>
             <h2 class="section-title">Internships, Client Work &amp; Academics</h2>
           </div>
           <p class="section-lead">
@@ -312,7 +353,11 @@
         </div>
 
         <div class="exp-edu-grid">
-          <div class="timeline-list reveal" id="experience-list"></div>
+          <div class="timeline-list reveal" id="experience-list">
+            <div class="timeline-track" aria-hidden="true">
+              <div class="timeline-fill" id="timeline-fill"></div>
+            </div>
+          </div>
 
           <div class="edu-stack reveal">
             <div class="card edu-card">
@@ -346,12 +391,12 @@
       </div>
     </section>
 
-    <!-- 05 / RECOGNITION & LEADERSHIP -->
-    <section id="awards" class="section section-subtle">
+    <!-- 06 / RECOGNITION & LEADERSHIP -->
+    <section id="awards" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">05 · Recognition &amp; Leadership</div>
+            <div class="section-eyebrow">06 · Recognition &amp; Leadership</div>
             <h2 class="section-title">Awards, Hackathons &amp; Community Impact</h2>
           </div>
           <p class="section-lead">
@@ -363,12 +408,12 @@
       </div>
     </section>
 
-    <!-- 06 / VERIFIED CREDENTIAL VAULT -->
-    <section id="credentials" class="section">
+    <!-- 07 / VERIFIED CREDENTIAL VAULT -->
+    <section id="credentials" class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">06 · Verified Credentials</div>
+            <div class="section-eyebrow">07 · Verified Credentials</div>
             <h2 class="section-title">Certificates &amp; Experience Letters</h2>
           </div>
 
@@ -410,12 +455,12 @@
       </div>
     </section>
 
-    <!-- 07 / CONTACT -->
-    <section id="contact" class="section section-subtle">
+    <!-- 08 / CONTACT -->
+    <section id="contact" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">07 · Contact</div>
+            <div class="section-eyebrow">08 · Contact</div>
             <h2 class="section-title">Let’s Work Together</h2>
           </div>
           <p class="section-lead">
@@ -526,7 +571,7 @@
     </div>
   </footer>
 
-  <!-- MODAL -->
+  <!-- MODAL WITH PREV/NEXT NAVIGATION -->
   <div class="modal-backdrop" id="detail-modal" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
       <div class="modal-head">
@@ -534,12 +579,16 @@
           <div class="section-eyebrow" id="modal-eyebrow" style="margin-bottom:0.2rem;"></div>
           <h3 id="modal-title" style="font-family:var(--font-display);font-size:1.18rem;"></h3>
         </div>
-        <button class="icon-btn" id="modal-close-btn" type="button" aria-label="Close Modal">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+        <div style="display:flex;align-items:center;gap:0.4rem;">
+          <button class="icon-btn" id="modal-prev-btn" type="button" aria-label="Previous Item" title="Previous (Left Arrow)" hidden>←</button>
+          <button class="icon-btn" id="modal-next-btn" type="button" aria-label="Next Item" title="Next (Right Arrow)" hidden>→</button>
+          <button class="icon-btn" id="modal-close-btn" type="button" aria-label="Close Modal">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
       <div class="modal-body" id="modal-body"></div>
     </div>

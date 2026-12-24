@@ -32,6 +32,72 @@ window.PORTFOLIO_DATA = {
     "Technical SEO & Client Builder"
   ],
 
+  storyChapters: [
+    {
+      id: "foundation",
+      num: "01",
+      tag: "2019 – 2022 · Foundation",
+      title: "University Rank 1 & First Production Code",
+      metric: "9.02 CGPA",
+      metricLabel: "Rank 1 · Diploma Computer Engineering",
+      summary: "Built my engineering fundamentals at Atul Polytechnic, graduating First Class with Distinction and University Rank 1 while earning 3 faculty Letters of Recommendation. Shipped my first civic full-stack portal (Smart City) and started delivering live PHP/WordPress client websites.",
+      highlights: ["GTU University Rank 1 (9.02 CGPA)", "1st Place — Technovations Smart City Portal", "Production PHP & Billing System @ Iclerisy"]
+    },
+    {
+      id: "delivery",
+      num: "02",
+      tag: "2023 – 2025 · Client & Product Craft",
+      title: "From Client SEO Websites to Quick-Commerce Platforms",
+      metric: "59+ Repos",
+      metricLabel: "TypeScript, React, PHP & SEO Builds",
+      summary: "Expanded from frontend & backup engineering at Webito Infotech into end-to-end client delivery through ForbTech Solutions — building high-speed websites, technical SEO, and full platforms like NearKart (4-app order engine), Community OS, Riddhi Soil Care, and Anaya Dental Care.",
+      highlights: ["22+ Live Deployments on Vercel & GitHub Pages", "₹30,000 Winner — Times of India & Talrop Ideathon", "16-Day On-Site R&D Internship in Kerala (Talrop)"]
+    },
+    {
+      id: "intelligence",
+      num: "03",
+      tag: "2025 – 2026 · AI & Community",
+      title: "Engineering AI Automations & Teaching 100K+ Viewers",
+      metric: "100K+ Views",
+      metricLabel: "1,000+ Subscribers · Google Ambassador",
+      summary: "Selected as Google Student Ambassador (2025 & 2026) and interned at PING Digital Broadcast. Built autonomous AI lead generation, stock market algorithmic signal workflows, and LinkedIn content agents with Claude, GLM, and Antigravity — alongside Govt. SSIP support for Wispa AI.",
+      highlights: ["AI Lead Gen, Algo Trading & LinkedIn Bots", "Govt. of India SSIP Startup Selection (Wispa AI)", "Google Cloud Gen AI Exchange Hackathon"]
+    },
+    {
+      id: "frontier",
+      num: "04",
+      tag: "Present · 8th Semester & Next Chapter",
+      title: "Scaling Into Python, Cybersecurity & Cloud Operations",
+      metric: "178 hrs",
+      metricLabel: "International Remote IT Ops (Singapore)",
+      summary: "Currently in my final (8th) semester of B.E. Computer Engineering at SVBIT, Gandhinagar. Combining 178 hours of remote IT operations with MeitY ISEA Cyber Hygiene, Email Security, and Tata Cybersecurity Analyst training — ready to bring full ownership to an ambitious engineering team.",
+      highlights: ["MeitY ISEA Cyber Hygiene & Email Security (80%)", "Tata & Forage Cybersecurity Analyst IAM Simulation", "Actively seeking Software, AI, Security & Cloud roles"]
+    }
+  ],
+
+  skillEvidence: {
+    "TypeScript": "Used across NearKart (4-app quick-commerce), ForbTech Solutions, Community OS & Riddhi Soil Care.",
+    "React.js": "Production UI development at Webito Infotech, YuvaIntern & modern client web portals.",
+    "Next.js": "Used for high-speed SEO-ready client builds and modular boilerplate architecture.",
+    "JavaScript (ES6+)": "Interactive healthcare booking (Anaya Dental), OET Prep, Shiftly & portfolio engineering.",
+    "PHP": "Custom invoice/tax billing system at Iclerisy Technologies & 1st Place Smart City Portal.",
+    "MySQL": "Relational backend schemas for Smart City Citizen Portal, Life Fitness & Billing Systems.",
+    "Technical SEO": "Core Web Vitals, JSON-LD schema, OpenGraph & local search optimization for SME clients.",
+    "Claude": "Prompt engineering, code architecture & AI automation synthesis pipelines.",
+    "GLM": "Integrated into multi-model AI lead scoring and content generation workflows.",
+    "Antigravity": "Agentic development workflows, rapid full-stack prototyping & automation orchestration.",
+    "AI Lead Generation": "Automated prospect discovery, site auditing & LLM intent scoring pipelines.",
+    "Algo Trading Bots": "Rule-based market signal ingestion, risk/stop-loss guards & webhook execution alerts.",
+    "LinkedIn Automation": "Topic radar, commit-to-post synthesis & targeted outreach workflows.",
+    "Python (Learning & Automation)": "TOPS Python with AI certified; applying Python to security scripting & algo automation.",
+    "Cybersecurity Ops (IAM / SecOps)": "Tata & Forage Cybersecurity Analyst IAM job simulation + B.E. InfoSec coursework.",
+    "Cyber Hygiene (MeitY ISEA)": "Verified Certified Cyber Hygiene Practitioner (CDACHYD/ISEA/CHP/133597).",
+    "Email Security": "Scored 80% in MeitY ISEA Phase-II National Cyber Security Awareness certification.",
+    "Cloud Computing Basics": "Google Cloud Gen AI Exchange Hackathon & remote infrastructure operations.",
+    "Backup & Recovery": "Implemented data backup & business continuity strategies at Webito Infotech.",
+    "Git & GitHub (59+ Repos)": "59+ public repositories, branch workflows, Vercel & GitHub Pages CI deployments."
+  },
+
   cvTracks: [
     {
       id: "software",
