@@ -715,59 +715,11 @@
         if (mobileDock && activeDock) positionThumb(mobileDock, ".dock-thumb", activeDock, false);
       }
 
-      const bgKey = y < 240 ? "top" : cur;
-      switchBgVideo(bgKey);
-
       updateCareerStack();
       scrollTick = false;
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-
-  // ─── SCROLL-SWITCHED A/B CROSSFADE BACKGROUND VIDEOS (6 SCENES) ───
-  const bgVidA = $("#bg-video-a");
-  const bgVidB = $("#bg-video-b");
-  const bgVideoMap = {
-    top: "assets/bg-tech.mp4",
-    story: "assets/bg-story.mp4",
-    systems: "assets/bg-systems.mp4",
-    work: "assets/bg-work.mp4",
-    skills: "assets/bg-skills.mp4",
-    honors: "assets/bg-vault.mp4",
-    vault: "assets/bg-vault.mp4",
-    contact: "assets/bg-vault.mp4"
-  };
-  let activeBgSlot = 0; // 0 = A, 1 = B
-  let activeBgSrc = "assets/bg-tech.mp4";
-
-  function switchBgVideo(sectionKey) {
-    if (prefersReduced || !bgVidA || !bgVidB) return;
-    const nextSrc = bgVideoMap[sectionKey] || "assets/bg-tech.mp4";
-    if (nextSrc === activeBgSrc) return;
-    activeBgSrc = nextSrc;
-
-    const incoming = activeBgSlot === 0 ? bgVidB : bgVidA;
-    const outgoing = activeBgSlot === 0 ? bgVidA : bgVidB;
-    activeBgSlot = activeBgSlot === 0 ? 1 : 0;
-
-    const activate = () => {
-      if (activeBgSrc !== nextSrc) return;
-      incoming.play().catch(() => {});
-      incoming.classList.add("is-active");
-      outgoing.classList.remove("is-active");
-      setTimeout(() => {
-        if (!outgoing.classList.contains("is-active")) outgoing.pause();
-      }, 680);
-    };
-
-    if (incoming.getAttribute("src") !== nextSrc) {
-      incoming.src = nextSrc;
-      incoming.load();
-      incoming.addEventListener("canplay", activate, { once: true });
-    } else {
-      activate();
-    }
-  }
 
   // ─── MOBILE STICKY UNDERFLOW / OVERFLOW STACK (02 · SYSTEMS, 04 · CAPABILITIES, 05 · HONORS) ───
   function getOrderedStackCards(container) {
@@ -2815,18 +2767,144 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
-  // ─── MAGNETIC FIELD / NEURAL CONSTELLATION CANVAS (60FPS, ZERO LAG) ───
+  // ─── FLOATING SCIENCE, TECH, CODE, VECTOR ART & PORTFOLIO UNIVERSE (60FPS) ───
   const bgCanvas = $("#bg-constellation");
   if (bgCanvas && !prefersReduced) {
     const ctx = bgCanvas.getContext("2d", { alpha: true });
     if (ctx) {
       let cw = 0, ch = 0, dpr = 1;
       const nodes = [];
-      const colors = ["rgba(0, 113, 227, ", "rgba(94, 92, 230, ", "rgba(15, 163, 124, "];
+      const floaters = [];
+      const colors = ["rgba(0, 113, 227, ", "rgba(94, 92, 230, ", "rgba(15, 163, 124, ", "rgba(217, 119, 6, "];
+      const artKinds = ["atom", "dna", "chip", "cloud", "shield", "hex", "git", "term", "wave", "rocket", "gear", "brackets"];
+      const codeAndScience = [
+        "async def", "SHA-256", "AI.agent()", "TypeScript", "React.tsx", "Node.js",
+        "Python 3.12", "git push", "TLS 1.3", "IAM.auth()", "0x7F", "O(log n)",
+        "await llm()", "HTTP/3", "Docker", "REST API", "E = mc²", "F = ma",
+        "∇ × B", "λ = h/p", "ΔS ≥ 0", "π ≈ 3.14", "e^(iπ)+1=0", "∑ i²",
+        "H₂O", "60 Hz", "Aryan Patel", "ForbTech", "SVBIT", "Cloud",
+        "SecOps", "Cyber", "SEO", "Algo", "@Gsa-3", "< />", "{ }", "01101"
+      ];
       const pointer = { x: -9999, y: -9999, active: false };
       let scrollImpulse = 0;
       let lastSy = window.scrollY || 0;
       let bgRaf = null;
+
+      function makeFloater(i) {
+        const isArt = i % 3 !== 0;
+        const depth = 0.45 + Math.random() * 0.8;
+        return {
+          isArt,
+          kind: artKinds[i % artKinds.length],
+          text: codeAndScience[i % codeAndScience.length],
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          vx: (Math.random() - 0.5) * 0.36 * depth,
+          vy: (Math.random() - 0.5) * 0.32 * depth - 0.06,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.006,
+          size: (isArt ? 10 + Math.random() * 9 : 10 + Math.random() * 3) * depth,
+          alpha: 0.14 + depth * 0.12,
+          ci: i % colors.length,
+          depth
+        };
+      }
+
+      function drawVectorArt(kind, s) {
+        ctx.beginPath();
+        if (kind === "atom") {
+          ctx.arc(0, 0, s * 0.18, 0, Math.PI * 2);
+          ctx.fill();
+          for (let a = 0; a < 3; a++) {
+            ctx.save();
+            ctx.rotate((a * Math.PI) / 3);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, s * 0.85, s * 0.32, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+        } else if (kind === "dna") {
+          for (let k = -2; k <= 2; k++) {
+            const yy = k * s * 0.32;
+            const xx = Math.sin(k * 0.9) * s * 0.42;
+            ctx.moveTo(-xx, yy);
+            ctx.lineTo(xx, yy);
+          }
+          ctx.stroke();
+        } else if (kind === "chip") {
+          const r = s * 0.48;
+          ctx.rect(-r, -r, r * 2, r * 2);
+          for (let p = -1; p <= 1; p++) {
+            const off = p * r * 0.55;
+            ctx.moveTo(off, -r); ctx.lineTo(off, -r * 1.45);
+            ctx.moveTo(off, r); ctx.lineTo(off, r * 1.45);
+            ctx.moveTo(-r, off); ctx.lineTo(-r * 1.45, off);
+            ctx.moveTo(r, off); ctx.lineTo(r * 1.45, off);
+          }
+          ctx.stroke();
+        } else if (kind === "cloud") {
+          ctx.arc(-s * 0.25, s * 0.1, s * 0.34, Math.PI * 0.5, Math.PI * 1.5);
+          ctx.arc(s * 0.05, -s * 0.15, s * 0.4, Math.PI, Math.PI * 2);
+          ctx.arc(s * 0.38, s * 0.1, s * 0.3, -Math.PI * 0.5, Math.PI * 0.5);
+          ctx.closePath();
+          ctx.stroke();
+        } else if (kind === "shield") {
+          ctx.moveTo(0, -s * 0.78);
+          ctx.lineTo(s * 0.62, -s * 0.45);
+          ctx.lineTo(s * 0.52, s * 0.25);
+          ctx.lineTo(0, s * 0.82);
+          ctx.lineTo(-s * 0.52, s * 0.25);
+          ctx.lineTo(-s * 0.62, -s * 0.45);
+          ctx.closePath();
+          ctx.stroke();
+        } else if (kind === "hex") {
+          for (let k = 0; k < 6; k++) {
+            const a = (k * Math.PI) / 3;
+            const px = Math.cos(a) * s * 0.72, py = Math.sin(a) * s * 0.72;
+            if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        } else if (kind === "git") {
+          ctx.moveTo(-s * 0.3, -s * 0.6); ctx.lineTo(-s * 0.3, s * 0.6);
+          ctx.moveTo(-s * 0.3, 0); ctx.quadraticCurveTo(s * 0.3, 0, s * 0.35, -s * 0.45);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(-s * 0.3, -s * 0.6, s * 0.14, 0, Math.PI * 2);
+          ctx.arc(-s * 0.3, s * 0.6, s * 0.14, 0, Math.PI * 2);
+          ctx.arc(s * 0.35, -s * 0.45, s * 0.14, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (kind === "term") {
+          ctx.moveTo(-s * 0.55, -s * 0.35); ctx.lineTo(-s * 0.15, 0); ctx.lineTo(-s * 0.55, s * 0.35);
+          ctx.moveTo(0, s * 0.35); ctx.lineTo(s * 0.55, s * 0.35);
+          ctx.stroke();
+        } else if (kind === "wave") {
+          for (let w = -8; w <= 8; w++) {
+            const wx = (w / 8) * s * 0.9;
+            const wy = Math.sin((w / 8) * Math.PI * 1.5) * s * 0.4;
+            if (w === -8) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+          }
+          ctx.stroke();
+        } else if (kind === "rocket") {
+          ctx.moveTo(0, -s * 0.8);
+          ctx.quadraticCurveTo(s * 0.45, -s * 0.2, s * 0.25, s * 0.5);
+          ctx.lineTo(-s * 0.25, s * 0.5);
+          ctx.quadraticCurveTo(-s * 0.45, -s * 0.2, 0, -s * 0.8);
+          ctx.stroke();
+        } else if (kind === "gear") {
+          ctx.arc(0, 0, s * 0.42, 0, Math.PI * 2);
+          for (let g = 0; g < 6; g++) {
+            const a = (g * Math.PI) / 3;
+            ctx.moveTo(Math.cos(a) * s * 0.42, Math.sin(a) * s * 0.42);
+            ctx.lineTo(Math.cos(a) * s * 0.72, Math.sin(a) * s * 0.72);
+          }
+          ctx.stroke();
+        } else {
+          ctx.moveTo(-s * 0.25, -s * 0.5); ctx.lineTo(-s * 0.6, 0); ctx.lineTo(-s * 0.25, s * 0.5);
+          ctx.moveTo(s * 0.25, -s * 0.5); ctx.lineTo(s * 0.6, 0); ctx.lineTo(s * 0.25, s * 0.5);
+          ctx.stroke();
+        }
+      }
 
       function resizeCanvas() {
         dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -2836,18 +2914,22 @@
         bgCanvas.height = Math.floor(ch * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const targetCount = cw < 680 ? 18 : 30;
-        while (nodes.length < targetCount) {
+        const nodeCount = cw < 680 ? 16 : 26;
+        while (nodes.length < nodeCount) {
           nodes.push({
             x: Math.random() * cw,
             y: Math.random() * ch,
             vx: (Math.random() - 0.5) * 0.34,
             vy: (Math.random() - 0.5) * 0.34,
-            r: 1.8 + Math.random() * 1.7,
+            r: 1.8 + Math.random() * 1.6,
             ci: nodes.length % colors.length
           });
         }
-        if (nodes.length > targetCount) nodes.length = targetCount;
+        if (nodes.length > nodeCount) nodes.length = nodeCount;
+
+        const floaterCount = cw < 680 ? 58 : 115;
+        while (floaters.length < floaterCount) floaters.push(makeFloater(floaters.length));
+        if (floaters.length > floaterCount) floaters.length = floaterCount;
       }
 
       window.addEventListener("resize", resizeCanvas, { passive: true });
@@ -2868,6 +2950,15 @@
             n.vy += (dy / dist) * push;
           }
         }
+        for (const fl of floaters) {
+          const dx = fl.x - px, dy = fl.y - py;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 1 && dist < 150) {
+            const push = ((150 - dist) / 150) * 1.1;
+            fl.vx += (dx / dist) * push;
+            fl.vy += (dy / dist) * push;
+          }
+        }
       }, { passive: true });
       window.addEventListener("scroll", () => {
         const sy = window.scrollY || 0;
@@ -2879,14 +2970,58 @@
         if (document.hidden) { bgRaf = null; return; }
         ctx.clearRect(0, 0, cw, ch);
 
-        const maxDist = cw < 680 ? 115 : 140;
+        const maxDist = cw < 680 ? 110 : 135;
         scrollImpulse *= 0.9;
 
+        // 1. Update & draw 115+ floating science/tech/code vector arts & texts
+        ctx.lineWidth = 1.25;
+        ctx.textBaseline = "middle";
+        for (const fl of floaters) {
+          if (pointer.active) {
+            const dx = fl.x - pointer.x, dy = fl.y - pointer.y;
+            const d = Math.hypot(dx, dy);
+            if (d > 8 && d < 120) {
+              const rep = ((120 - d) / 120) * 0.025;
+              fl.vx += (dx / d) * rep;
+              fl.vy += (dy / d) * rep;
+            }
+          }
+          fl.vx *= 0.992;
+          fl.vy *= 0.992;
+          if (Math.hypot(fl.vx, fl.vy) < 0.16) {
+            fl.vx += (Math.random() - 0.5) * 0.02;
+            fl.vy += (Math.random() - 0.5) * 0.02;
+          }
+          fl.x += fl.vx;
+          fl.y += fl.vy + scrollImpulse * fl.depth;
+          fl.rot += fl.vrot;
+
+          if (fl.x < -30) fl.x = cw + 30;
+          else if (fl.x > cw + 30) fl.x = -30;
+          if (fl.y < -30) fl.y = ch + 30;
+          else if (fl.y > ch + 30) fl.y = -30;
+
+          const colStr = `${colors[fl.ci]}${fl.alpha.toFixed(2)})`;
+          ctx.strokeStyle = colStr;
+          ctx.fillStyle = colStr;
+          ctx.save();
+          ctx.translate(fl.x, fl.y);
+          if (fl.isArt) {
+            ctx.rotate(fl.rot);
+            drawVectorArt(fl.kind, fl.size);
+          } else {
+            ctx.rotate(Math.sin(fl.rot) * 0.18);
+            ctx.font = `700 ${Math.round(fl.size)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+            ctx.fillText(fl.text, 0, 0);
+          }
+          ctx.restore();
+        }
+
+        // 2. Magnetic constellation nodes & threads
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
           if (pointer.active) {
-            const dx = pointer.x - n.x;
-            const dy = pointer.y - n.y;
+            const dx = pointer.x - n.x, dy = pointer.y - n.y;
             const d = Math.hypot(dx, dy);
             if (d > 14 && d < 165) {
               const pull = ((165 - d) / 165) * 0.022;
@@ -2894,25 +3029,20 @@
               n.vy += (dy / d) * pull;
             }
           }
-
           n.vx *= 0.988;
           n.vy *= 0.988;
-          // Gentle minimum drift so constellation never stalls
           if (Math.hypot(n.vx, n.vy) < 0.14) {
             n.vx += (Math.random() - 0.5) * 0.02;
             n.vy += (Math.random() - 0.5) * 0.02;
           }
-
           n.x += n.vx;
           n.y += n.vy + scrollImpulse;
-
           if (n.x < -10) n.x = cw + 10;
           else if (n.x > cw + 10) n.x = -10;
           if (n.y < -10) n.y = ch + 10;
           else if (n.y > ch + 10) n.y = -10;
         }
 
-        // Hairline magnetic field connections
         ctx.lineWidth = 1;
         for (let i = 0; i < nodes.length; i++) {
           const a = nodes[i];
@@ -2920,7 +3050,7 @@
             const b = nodes[j];
             const dist = Math.hypot(a.x - b.x, a.y - b.y);
             if (dist < maxDist) {
-              const alpha = (1 - dist / maxDist) * 0.22;
+              const alpha = (1 - dist / maxDist) * 0.2;
               ctx.strokeStyle = `${colors[a.ci]}${alpha.toFixed(3)})`;
               ctx.beginPath();
               ctx.moveTo(a.x, a.y);
@@ -2928,23 +3058,10 @@
               ctx.stroke();
             }
           }
-          // Subtle pointer tether
-          if (pointer.active) {
-            const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-            if (pd < maxDist) {
-              const pAlpha = (1 - pd / maxDist) * 0.26;
-              ctx.strokeStyle = `rgba(0, 113, 227, ${pAlpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(pointer.x, pointer.y);
-              ctx.stroke();
-            }
-          }
         }
 
-        // Crisp glowing nodes
         for (const n of nodes) {
-          ctx.fillStyle = `${colors[n.ci]}0.36)`;
+          ctx.fillStyle = `${colors[n.ci]}0.34)`;
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
           ctx.fill();
