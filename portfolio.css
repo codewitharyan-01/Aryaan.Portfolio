@@ -927,9 +927,14 @@ img { display: block; max-width: 100%; }
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 0.72rem;
   flex: 1;
   position: relative;
+  padding: 0.68rem;
+  border-radius: 30px;
+  background: rgba(15, 23, 42, 0.042);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
 .widget-profile {
@@ -1038,16 +1043,19 @@ a.kpi-widget { color: inherit; }
   line-height: 1.3;
 }
 
-/* Clickable Verified Proof Strip */
+/* Clickable Verified Proof Strip (Pill-in-Tray) */
 .signal-strip {
   margin-top: 1rem;
   padding: 0.44rem;
   border-radius: var(--r-pill);
+  background: rgba(15, 23, 42, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.3rem;
+  gap: 0.36rem;
 }
 
 .signal-item {
@@ -1055,10 +1063,11 @@ a.kpi-widget { color: inherit; }
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.46rem 0.78rem;
-  border: 1px solid transparent;
+  padding: 0.46rem 0.82rem;
+  border: 1px solid rgba(255, 255, 255, 0.96);
   border-radius: var(--r-pill);
-  background: transparent;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(242, 247, 255, 0.86));
+  box-shadow: inset 0 1px 0 #fff, 0 3px 9px -4px rgba(24, 42, 92, 0.14);
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--ink-secondary);
@@ -1081,19 +1090,23 @@ a.kpi-widget { color: inherit; }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* ─── 01 · BUILDER STORY ─── */
+/* ─── 01 · BUILDER STORY (NESTED PILL-IN-TRAY CAPSULES) ─── */
 .story-shell {
-  padding: clamp(1.2rem, 2.5vw, 1.7rem);
+  padding: clamp(0.8rem, 1.8vw, 1.05rem);
+  border-radius: 34px;
+  background: rgba(15, 23, 42, 0.042);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 0.85rem;
 }
 
 .story-body {
   display: grid;
   grid-template-columns: 0.82fr 1.18fr;
-  gap: 1.35rem;
-  align-items: center;
+  gap: 0.85rem;
+  align-items: stretch;
   transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-spring);
 }
 
@@ -1103,13 +1116,14 @@ a.kpi-widget { color: inherit; }
 }
 
 .story-stat-block {
-  padding: 1.3rem;
-  border-radius: var(--r-md);
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.42));
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: inset 0 1px 0 #fff, 0 10px 24px -14px rgba(24, 42, 92, 0.14);
+  padding: 1.35rem;
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(242, 247, 255, 0.88));
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 0.35rem;
 }
 
@@ -1123,71 +1137,122 @@ a.kpi-widget { color: inherit; }
 }
 
 .story-metric-label { font-size: 0.8rem; font-weight: 600; color: var(--ink-tertiary); }
-.story-content { display: flex; flex-direction: column; gap: 0.65rem; }
+
+.story-content {
+  padding: 1.35rem 1.45rem;
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(242, 247, 255, 0.88));
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.68rem;
+}
 .story-headline { font-family: var(--font-display); font-size: clamp(1.22rem, 2vw, 1.56rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.18; }
 .story-text { font-size: 0.91rem; color: var(--ink-secondary); line-height: 1.55; max-width: 60ch; }
 .story-pills-row { display: flex; flex-wrap: wrap; gap: 0.42rem; }
-.story-nav-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; padding-top: 0.85rem; border-top: 1px solid var(--glass-hairline); }
+.story-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(242, 247, 255, 0.84));
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: var(--glass-rim), 0 6px 16px -10px rgba(24, 42, 92, 0.14);
+}
 
-/* ─── 02 · SYSTEMS & AI (2×2 GLASS BENTO — NO TERMINALS) ─── */
+/* ─── 02 · SYSTEMS & AI (NESTED PILL-IN-TRAY 2×2 BENTO) ─── */
 .systems-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.85rem;
+  padding: 0.78rem;
+  border-radius: 34px;
+  background: rgba(15, 23, 42, 0.042);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
 .system-card {
-  padding: 1.28rem;
+  padding: 1.25rem;
+  border-radius: 26px;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.82rem;
 }
 
 .system-title-group { display: flex; align-items: center; gap: 0.72rem; min-width: 0; }
-.system-icon-box { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; flex-shrink: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+.system-icon-box { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 4px 10px -4px rgba(24, 42, 92, 0.14); }
 .system-title { font-family: var(--font-display); font-size: 1.03rem; font-weight: 800; letter-spacing: -0.025em; }
 .system-sub { font-size: 0.76rem; font-weight: 600; color: var(--ink-tertiary); }
 .system-desc { font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.48; }
-.system-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.44rem; }
+.system-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.38rem;
+  padding: 0.36rem;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.048);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+}
 
 .flow-step {
-  padding: 0.56rem 0.6rem;
-  border-radius: var(--r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.86);
-  background: rgba(255, 255, 255, 0.5);
+  padding: 0.54rem 0.58rem;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(242, 247, 255, 0.78));
+  box-shadow: inset 0 1px 0 #fff, 0 2px 6px -3px rgba(24, 42, 92, 0.12);
   text-align: left;
   cursor: pointer;
   transition: transform 150ms var(--ease-spring), background-color 160ms ease, border-color 160ms ease;
 }
 
 .flow-step:not(.rubber):active { transform: scale(0.94); }
-.flow-step.active { background: rgba(255, 255, 255, 0.96); border-color: rgba(0, 113, 227, 0.36); box-shadow: 0 6px 14px -6px rgba(0, 113, 227, 0.25); }
+.flow-step.active { background: linear-gradient(180deg, #ffffff, rgba(235, 244, 255, 0.96)); border-color: rgba(0, 113, 227, 0.42); box-shadow: 0 6px 14px -6px rgba(0, 113, 227, 0.25), inset 0 1px 0 #fff; }
 .flow-num { display: block; font-size: 0.65rem; font-weight: 800; color: var(--accent); margin-bottom: 0.14rem; }
 .flow-label { display: block; font-size: 0.73rem; font-weight: 700; color: var(--ink); line-height: 1.22; }
-.flow-detail { font-size: 0.79rem; font-weight: 500; color: var(--ink-secondary); padding: 0.52rem 0.78rem; border-radius: var(--r-sm); background: rgba(15, 23, 42, 0.038); }
+.flow-detail {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  padding: 0.6rem 0.85rem;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(242, 247, 255, 0.82));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 10px -6px rgba(24, 42, 92, 0.12);
+}
 
-/* ─── 03 · REDESIGNED PRODUCTS & LIVE BUILDS (AIR SPOTLIGHT STAGE + DOCK) ─── */
+/* ─── 03 · REDESIGNED PRODUCTS & LIVE BUILDS (PILL-IN-TRAY FILTERS) ─── */
 .filter-pills {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.38rem;
+  gap: 0.34rem;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  max-width: 100%;
 }
 
 .pill-btn {
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  background: rgba(255, 255, 255, 0.72);
-  padding: 0.38rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(242, 247, 255, 0.86));
+  padding: 0.36rem 0.88rem;
   border-radius: var(--r-pill);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink-secondary);
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 3px 8px -5px rgba(24, 42, 92, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 3px 8px -5px rgba(24, 42, 92, 0.14);
   transition: transform 150ms var(--ease-spring), background-color 160ms ease, color 160ms ease;
 }
-
-.pill-btn:not(.rubber):active { transform: scale(0.93); }
 .pill-btn.active { background: var(--ink); border-color: var(--ink); color: #ffffff; box-shadow: 0 8px 18px -6px rgba(13, 18, 32, 0.45); }
 
 .spotlight-stage {
@@ -1481,8 +1546,13 @@ a.kpi-widget { color: inherit; }
 .cap-rings {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 0.72rem;
   margin-bottom: 1rem;
+  padding: 0.68rem;
+  border-radius: 30px;
+  background: rgba(15, 23, 42, 0.042);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
 .ring-card {
@@ -1532,107 +1602,434 @@ a.kpi-widget { color: inherit; }
   overflow: hidden;
 }
 
-/* ─── 04 · APPLE WATCH HONEYCOMB BUBBLE CLUSTER ─── */
-.honeycomb-stage {
-  position: relative;
-  height: clamp(290px, 38vw, 370px);
-  border-radius: 26px;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.72) 0%, rgba(226, 236, 252, 0.42) 68%, rgba(203, 218, 244, 0.35) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.88);
-  box-shadow: inset 0 2px 10px rgba(24, 42, 92, 0.06);
-  overflow: hidden;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: grab;
-  -webkit-mask-image: radial-gradient(ellipse 96% 94% at 50% 50%, #000 72%, transparent 100%);
-  mask-image: radial-gradient(ellipse 96% 94% at 50% 50%, #000 72%, transparent 100%);
-}
-
-.honeycomb-stage.dragging { cursor: grabbing; }
-
-.honeycomb-hint {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4;
-  padding: 0.22rem 0.7rem;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.98);
-  box-shadow: 0 4px 12px -4px rgba(24, 42, 92, 0.14);
-  font-size: 0.67rem;
-  font-weight: 700;
-  color: var(--ink-tertiary);
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.honeycomb-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.watch-bubble {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 96px;
-  height: 96px;
-  margin-left: -48px;
-  margin-top: -48px;
-  padding: 0.45rem;
-  border-radius: 50%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(238, 244, 254, 0.9) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.99);
-  box-shadow: inset 0 1.5px 0 #fff, 0 10px 24px -10px rgba(24, 42, 92, 0.22);
+/* ─── 04 · METRO TRAIN TRANSIT MARQUEE ─── */
+.metro-network {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.26rem;
-  text-align: center;
-  cursor: pointer;
-  pointer-events: auto;
-  will-change: transform, opacity;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  gap: 0.85rem;
 }
 
-.bubble-dot {
-  width: 10px;
-  height: 10px;
+.metro-corridor {
+  padding: 0.72rem 0.78rem 0.82rem;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.042);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  overflow: hidden;
+}
+
+.metro-line-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.2rem;
+}
+
+.metro-line-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.66rem;
+  border-radius: var(--r-pill);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(242, 247, 255, 0.88));
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: inset 0 1px 0 #fff, 0 3px 8px -4px rgba(24, 42, 92, 0.14);
+}
+
+.metro-line-1 { color: var(--accent-deep); }
+.metro-line-2 { color: #09755a; }
+
+.metro-route-meta {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.metro-rail-bed {
+  position: relative;
+  padding: 1.05rem 0 0.85rem;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(226, 234, 246, 0.45) 0%, rgba(203, 213, 225, 0.25) 75%, rgba(148, 163, 184, 0.28) 100%);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+/* Overhead Catenary Power Wire + Dropper Hangers */
+.metro-catenary {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(71, 85, 105, 0.28), rgba(51, 65, 85, 0.56), rgba(71, 85, 105, 0.28));
+  pointer-events: none;
+}
+
+.metro-catenary::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, rgba(100, 116, 139, 0.28) 0 1px, transparent 1px 18px);
+}
+
+.metro-catenary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, rgba(71, 85, 105, 0.42) 0 2px, transparent 2px 92px);
+}
+
+/* Trackside Metro Signal Post */
+.metro-signal {
+  position: absolute;
+  bottom: 14px;
+  z-index: 2;
+  width: 11px;
+  height: 40px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #334155, #0f172a);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: grid;
+  place-items: start center;
+  padding-top: 5px;
+  pointer-events: none;
+}
+
+.metro-signal-left { left: 10px; }
+.metro-signal-right { right: 10px; }
+
+.sig-green, .sig-amber {
+  width: 5.5px;
+  height: 5.5px;
   border-radius: 50%;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.sig-green { background: #22c55e; box-shadow: 0 0 8px 2px rgba(34, 197, 94, 0.8); }
+.sig-amber { background: #fbbf24; box-shadow: 0 0 8px 2px rgba(251, 191, 36, 0.8); }
+
+/* Yellow Tactile Safety Line + Ballast Sleepers + Twin Gleaming Steel Rails */
+.metro-rail-bed::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 15px;
+  background:
+    linear-gradient(180deg, transparent 0 2px, rgba(250, 204, 21, 0.55) 2px 4.5px, transparent 4.5px 15px),
+    repeating-linear-gradient(90deg, rgba(30, 41, 59, 0.24) 0 4px, transparent 4px 16px);
+  pointer-events: none;
+}
+
+.metro-rail-bed::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  height: 4px;
+  background:
+    linear-gradient(180deg, #cbd5e1 0 1.5px, #475569 1.5px 3px, #94a3b8 3px 4px);
+  pointer-events: none;
+}
+
+.metro-track {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  width: max-content;
+  gap: 0;
+  will-change: transform;
+}
+
+/* Aerodynamic Brushed-Steel & Obsidian Metro Locomotive */
+.metro-engine {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 54px;
+  padding: 0.25rem 0.95rem 0.25rem 1.25rem;
+  border-radius: 38px 10px 8px 16px;
+  background: linear-gradient(180deg, #273454 0%, #11182c 62%, #070b14 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-top: 3px solid #38bdf8;
+  border-bottom: 4px solid #1e293b;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.34), 0 10px 20px -8px rgba(13, 18, 32, 0.55);
+  flex-shrink: 0;
+  margin-bottom: 3px;
+}
+
+.metro-engine-rev {
+  border-radius: 10px 38px 16px 8px;
+  padding: 0.25rem 1.25rem 0.25rem 0.95rem;
+  border-top-color: #34d399;
+  flex-direction: row-reverse;
+}
+
+/* Diamond Z-Pantograph + Contact Shoe */
+.engine-pantograph {
+  position: absolute;
+  top: -13px;
+  right: 18px;
+  width: 22px;
+  height: 13px;
+  border-top: 2.5px solid #475569;
+  border-left: 2px solid #64748b;
+  border-right: 2px solid #64748b;
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.metro-engine-rev .engine-pantograph {
+  right: auto;
+  left: 18px;
+  transform: skewX(20deg);
+}
+
+/* Rooftop HVAC Pod */
+.engine-hvac, .coach-hvac {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 4px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+  border: 0.5px solid rgba(15, 23, 42, 0.2);
+  pointer-events: none;
+}
+
+.engine-hvac { left: 42%; width: 24px; background: linear-gradient(180deg, #64748b, #334155); }
+
+/* Soft Headlight Beam Cone */
+.engine-beam {
+  position: absolute;
+  left: -46px;
+  top: 56%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 26px;
+  background: linear-gradient(270deg, rgba(253, 224, 71, 0.48), transparent);
+  clip-path: polygon(100% 35%, 0 0, 0 100%, 100% 65%);
+  pointer-events: none;
+}
+
+.metro-engine-rev .engine-beam {
+  left: auto;
+  right: -46px;
+  background: linear-gradient(90deg, rgba(253, 224, 71, 0.48), transparent);
+  clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 65%);
+}
+
+/* Locomotive Bogie Wheels */
+.metro-engine::before,
+.metro-engine::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 2px solid #cbd5e1;
+}
+
+.metro-engine::before { left: 16px; }
+.metro-engine::after { right: 14px; }
+
+.engine-headlight {
+  width: 7px;
+  height: 9px;
+  border-radius: 4px;
+  background: #fef08a;
+  box-shadow: 0 0 10px 2px rgba(253, 224, 71, 0.85);
   flex-shrink: 0;
 }
 
-.bubble-label {
+.engine-visor {
+  position: relative;
+  width: 17px;
+  height: 21px;
+  border-radius: 10px 3px 3px 3px;
+  background: linear-gradient(135deg, #7dd3fc 0%, #2563eb 55%, #0f172a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.engine-visor::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 1.5px;
+  height: 11px;
+  background: rgba(15, 23, 42, 0.7);
+  transform: rotate(-22deg);
+}
+
+.metro-engine-rev .engine-visor {
+  border-radius: 3px 10px 3px 3px;
+}
+
+.engine-led {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.05;
+  padding: 0.16rem 0.34rem;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+}
+
+.engine-code {
   font-family: var(--font-display);
   font-size: 0.7rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.engine-sub {
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+}
+
+.metro-engine-rev .engine-sub { color: #6ee7b7; }
+
+/* Flush Accordion Rubber Gangway Coupler */
+.metro-coupler {
+  width: 9px;
+  height: 36px;
+  margin: 0 -1px 7px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #334155 0 2px, #0f172a 2px 4px);
+  border-top: 2px solid #475569;
+  border-bottom: 2px solid #1e293b;
+  flex-shrink: 0;
+}
+
+/* Realistic Stainless-Steel & Glass Metro Passenger Coach */
+.metro-coach.skill-pill {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.18rem;
+  height: 54px;
+  padding: 0.34rem 0.88rem 0.36rem;
+  border-radius: 11px 11px 6px 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
   color: var(--ink);
-  max-width: 78px;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%);
+  border: 1px solid rgba(255, 255, 255, 0.99);
+  border-top: 4px solid var(--car-color, var(--accent));
+  border-bottom: 3.5px solid #334155;
+  box-shadow: inset 0 1px 0 #fff, 0 8px 16px -6px rgba(24, 42, 92, 0.22);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-bottom: 3px;
+  transition: transform 160ms var(--ease-spring), opacity 180ms ease, background-color 150ms ease, color 150ms ease;
 }
 
-.watch-bubble.is-dim { opacity: 0.28 !important; }
+.coach-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  width: 100%;
+  justify-content: space-between;
+}
 
-.watch-bubble.selected {
+.coach-num {
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: var(--ink-tertiary);
+  font-variant-numeric: tabular-nums;
+  padding: 0.04rem 0.28rem;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.06);
+  margin-left: 0.25rem;
+}
+
+.coach-windows {
+  display: flex;
+  align-items: center;
+  gap: 3.5px;
+  width: 100%;
+}
+
+.coach-windows i {
+  display: block;
+  height: 9px;
+  flex: 1;
+  min-width: 10px;
+  border-radius: 2.5px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(56, 189, 248, 0.44) 55%, rgba(14, 116, 144, 0.5) 100%);
+  border: 0.8px solid rgba(15, 23, 42, 0.22);
+}
+
+.coach-doors {
+  display: inline-block;
+  width: 9px;
+  height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.42) 46%, rgba(15, 23, 42, 0.45) 50%, rgba(148, 163, 184, 0.42) 54%);
+  border: 0.8px solid rgba(15, 23, 42, 0.26);
+  flex-shrink: 0;
+}
+
+/* Twin Steel Bogie Wheelsets Sitting Directly on Rail */
+.metro-coach.skill-pill::before,
+.metro-coach.skill-pill::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 2px solid #cbd5e1;
+}
+
+.metro-coach.skill-pill::before { left: 13px; }
+.metro-coach.skill-pill::after { right: 13px; }
+
+.skill-pill.is-dim { opacity: 0.34; }
+.skill-dot { width: 6.5px; height: 6.5px; border-radius: 50%; flex-shrink: 0; }
+.skill-pill:not(.rubber):active { transform: scale(0.92); }
+.metro-coach.skill-pill.selected {
   background: linear-gradient(180deg, #1b88f5 0%, #006ee0 100%);
-  border-color: rgba(255, 255, 255, 0.55);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.45), 0 14px 28px -8px rgba(0, 113, 227, 0.5);
+  border-color: rgba(255, 255, 255, 0.45);
+  border-top-color: #fde047;
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 18px -6px rgba(0, 113, 227, 0.48);
 }
-
-.watch-bubble.selected .bubble-dot { background: #ffffff !important; }
-.watch-bubble.selected .bubble-label { color: #ffffff; }
+.metro-coach.skill-pill.selected .skill-dot { background: #ffffff !important; }
+.metro-coach.skill-pill.selected .coach-num { color: rgba(255, 255, 255, 0.8); }
+.metro-coach.skill-pill.selected .coach-windows i { background: rgba(255, 255, 255, 0.55); border-color: transparent; }
 
 .skill-popover {
   display: flex;
@@ -1654,9 +2051,14 @@ a.kpi-widget { color: inherit; }
 .podium-grid {
   display: grid;
   grid-template-columns: 0.95fr 1.18fr 0.95fr;
-  gap: 1rem;
+  gap: 0.78rem;
   align-items: end;
-  margin-bottom: 1rem;
+  margin-bottom: 0.95rem;
+  padding: 0.72rem;
+  border-radius: 34px;
+  background: rgba(15, 23, 42, 0.042);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
 .podium-card {
@@ -1709,7 +2111,12 @@ a.kpi-widget { color: inherit; }
 .honors-ribbon {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.78rem;
+  gap: 0.68rem;
+  padding: 0.68rem;
+  border-radius: 30px;
+  background: rgba(15, 23, 42, 0.042);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
 .ribbon-card {
@@ -1727,24 +2134,28 @@ a.kpi-widget { color: inherit; }
 .honor-desc { font-size: 0.77rem; color: var(--ink-secondary); line-height: 1.42; margin-top: 0.3rem; }
 .honor-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; padding-top: 0.55rem; border-top: 1px solid var(--glass-hairline); }
 
-/* Floating Spine Timeline for Internships */
+/* Floating Spine Timeline for Internships (Pill-in-Tray) */
 .spine-grid {
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
-  padding-left: 1.65rem;
+  gap: 0.78rem;
+  padding: 0.78rem 0.78rem 0.78rem 2.2rem;
+  border-radius: 34px;
+  background: rgba(15, 23, 42, 0.042);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
 .spine-line {
   position: absolute;
-  left: 6px;
-  top: 0.85rem;
-  bottom: 0.85rem;
+  left: 1.05rem;
+  top: 1.35rem;
+  bottom: 1.35rem;
   width: 3px;
   border-radius: 99px;
   background: linear-gradient(180deg, var(--accent), var(--indigo), var(--mint));
-  opacity: 0.5;
+  opacity: 0.55;
 }
 
 .exp-card {
@@ -1769,15 +2180,24 @@ a.kpi-widget { color: inherit; }
   box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.16);
 }
 
-/* Education Cards */
-.edu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.95rem; }
+/* Education Cards (Pill-in-Tray) */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.78rem;
+  padding: 0.72rem;
+  border-radius: 34px;
+  background: rgba(15, 23, 42, 0.042);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
+}
 .edu-card { padding: 1.2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem; }
 .edu-big-num { font-family: var(--font-display); font-size: 1.85rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .edu-progress-bar { height: 7px; border-radius: var(--r-pill); background: rgba(15, 23, 42, 0.08); overflow: hidden; margin-top: 0.32rem; }
 .edu-progress-bar span { display: block; height: 100%; width: 0%; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--accent), var(--mint)); transition: width 900ms var(--ease-out); }
 .edu-progress-bar.filled span { width: 100%; }
-.creator-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; margin-top: 0.25rem; }
-.creator-stat { padding: 0.6rem 0.35rem; border-radius: var(--r-sm); background: rgba(255, 255, 255, 0.64); border: 1px solid rgba(255, 255, 255, 0.9); text-align: center; }
+.creator-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.38rem; margin-top: 0.25rem; padding: 4px; border-radius: 18px; background: rgba(15, 23, 42, 0.048); border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05); }
+.creator-stat { padding: 0.56rem 0.35rem; border-radius: 14px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(242, 247, 255, 0.86)); border: 1px solid rgba(255, 255, 255, 0.96); box-shadow: inset 0 1px 0 #fff, 0 3px 8px -4px rgba(24, 42, 92, 0.14); text-align: center; }
 .creator-stat b { display: block; font-family: var(--font-display); font-size: 0.96rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .creator-stat span { font-size: 0.66rem; font-weight: 600; color: var(--ink-tertiary); }
 
@@ -1863,7 +2283,7 @@ a.kpi-widget { color: inherit; }
 .footer-name { font-family: var(--font-display); font-size: 1.38rem; font-weight: 800; letter-spacing: -0.035em; display: inline-flex; align-items: center; gap: 0.52rem; }
 .footer-sub { font-size: 0.82rem; font-weight: 500; color: var(--ink-tertiary); }
 .footer-contacts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.48rem; }
-.footer-socials { display: inline-flex; align-items: center; gap: 0.38rem; padding-left: 0.52rem; border-left: 1px solid var(--glass-hairline); }
+.footer-socials { display: inline-flex; align-items: center; gap: 0.34rem; padding: 4px; border-radius: var(--r-pill); background: rgba(15, 23, 42, 0.05); border: 1px solid rgba(255, 255, 255, 0.84); box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05); }
 .footer-bottom { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.7rem; padding-top: 0.85rem; border-top: 1px solid var(--glass-hairline); font-size: 0.76rem; font-weight: 600; color: var(--ink-tertiary); }
 .footer-credit { justify-self: start; }
 .footer-company { color: var(--accent); font-weight: 700; }
@@ -1954,7 +2374,6 @@ a.kpi-widget { color: inherit; }
   .glass-nav { padding-left: 16px; }
   .story-body { grid-template-columns: minmax(0, 1fr); }
   .systems-grid, .spine-grid { grid-template-columns: minmax(0, 1fr); }
-  .footer-socials { border-left: 0; padding-left: 0; }
 }
 
 @media (max-width: 680px) {
@@ -2003,11 +2422,10 @@ a.kpi-widget { color: inherit; }
   .seg-btn { padding: 0.4rem 0.72rem; font-size: 0.75rem; }
   .footer-contacts { width: 100%; }
   .footer-contacts .btn { flex: 1 1 calc(50% - 0.3rem); }
-  .footer-socials { width: 100%; justify-content: space-between; padding-top: 0.65rem; border-top: 1px solid var(--glass-hairline); }
+  .footer-socials { width: 100%; justify-content: space-between; }
   .footer-bottom { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 0.55rem; }
   .footer-credit, .footer-copy, .footer-cv-links { justify-self: center; }
-  .honeycomb-stage { height: 280px; }
-  .watch-bubble { width: 84px; height: 84px; margin-left: -42px; margin-top: -42px; }
+  .metro-route-meta { display: none; }
   .footer-wrap { padding-bottom: calc(env(safe-area-inset-bottom) + 5.8rem); }
 }
 
