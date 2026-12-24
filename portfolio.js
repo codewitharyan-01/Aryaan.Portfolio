@@ -1805,10 +1805,10 @@
       const dim = activeCapGroup !== "all" && activeCapGroup !== it.gi ? "is-dim" : "";
       const sel = selectedSkillRaw === it.raw ? "selected" : "";
       const num = String(idx + 1).padStart(2, "0");
-      return `<button class="metro-coach skill-pill rubber ${dim} ${sel}" style="--car-color:${it.color};" type="button" data-cap-gi="${it.gi}" data-skill="${it.raw.replace(/"/g, "&quot;")}"><span class="coach-hvac" aria-hidden="true"></span><span class="coach-top"><span style="display:inline-flex;align-items:center;gap:0.34rem;"><span class="skill-dot" style="background:${it.color};"></span><span>${it.label}</span></span><span class="coach-num">C${num}</span></span><span class="coach-windows" aria-hidden="true"><i></i><span class="coach-doors"></span><i></i><i></i></span></button>`;
+      return `<button class="metro-coach skill-pill rubber ${dim} ${sel}" style="--car-color:${it.color};" type="button" data-cap-gi="${it.gi}" data-skill="${it.raw.replace(/"/g, "&quot;")}"><span class="coach-top"><span style="display:inline-flex;align-items:center;gap:0.34rem;"><span class="skill-dot" style="background:${it.color};"></span><span>${it.label}</span></span><span class="coach-num">${num}</span></span><span class="coach-window-bar" aria-hidden="true"></span></button>`;
     };
     const buildTrain = (items, code, sub, rev) => {
-      const engine = `<div class="metro-engine ${rev ? "metro-engine-rev" : ""}" aria-hidden="true"><span class="engine-pantograph"></span><span class="engine-hvac"></span><span class="engine-beam"></span><span class="engine-headlight"></span><span class="engine-visor"></span><span class="engine-led"><span class="engine-code">${code}</span><span class="engine-sub">${sub}</span></span></div>`;
+      const engine = `<div class="metro-engine ${rev ? "metro-engine-rev" : ""}" aria-hidden="true"><span class="engine-visor"></span><span class="engine-led"><span class="engine-code">${code}</span><span class="engine-sub">${sub}</span></span></div>`;
       const cars = items.map((it, idx) => coachHtml(it, idx)).join('<span class="metro-coupler" aria-hidden="true"></span>');
       return rev
         ? `${cars}<span class="metro-coupler" aria-hidden="true"></span>${engine}<span class="metro-coupler" aria-hidden="true"></span>`
