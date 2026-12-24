@@ -1820,19 +1820,82 @@
     capMarquee2.innerHTML = t2 + t2;
   }
 
-  // ─── REAL METRO TRAIN ACCELERATION / BRAKING PHYSICS ENGINE ───
+  // ─── AUTONOMOUS DUAL-TRAIN METRO PHYSICS (NEVER SAME SPEED, NO HOVER STOP) ───
   const metroState = {
     speedMode: "cruise",
-    hover1: false,
-    hover2: false,
     visible: false,
-    pos1: 40,
+    pos1: 36,
     pos2: null,
-    v1: 0,
-    v2: 0,
     raf: null,
-    last: 0
+    last: 0,
+    t1: { v: 0, targetV: 62, ramp: 1.4, phase: "starting", timer: 1.8 },
+    t2: { v: 0, targetV: 94, ramp: 2.0, phase: "cruising", timer: 3.6 }
   };
+
+  function advanceTrainState(tr, other, dt) {
+    tr.timer -= dt;
+    if (tr.timer <= 0) {
+      if (tr.phase === "stopped") {
+        // Slow traction departure
+        tr.phase = "starting";
+        tr.targetV = 28 + Math.random() * 14;
+        tr.ramp = 1.05;
+        tr.timer = 1.4 + Math.random() * 0.8;
+      } else if (tr.phase === "starting") {
+        // Accelerate into cruising or high-speed express surge
+        const high = Math.random() < 0.45;
+        tr.phase = high ? "sprint" : "cruising";
+        tr.targetV = high ? 122 + Math.random() * 44 : 52 + Math.random() * 32;
+        tr.ramp = high ? 1.8 : 1.5;
+        tr.timer = 2.6 + Math.random() * 2.4;
+      } else if (tr.phase === "sprint") {
+        // Brake down smoothly from high speed (either to station stop or cruise)
+        if (Math.random() < 0.55) {
+          tr.phase = "braking";
+          tr.targetV = 0;
+          tr.ramp = 2.6;
+          tr.timer = 1.6 + Math.random() * 0.6;
+        } else {
+          tr.phase = "cruising";
+          tr.targetV = 48 + Math.random() * 26;
+          tr.ramp = 1.6;
+          tr.timer = 2.4 + Math.random() * 2.0;
+        }
+      } else if (tr.phase === "braking") {
+        // Dwell briefly at station while the other train keeps moving
+        if (other.phase === "stopped" || other.phase === "braking") {
+          tr.phase = "starting";
+          tr.targetV = 34;
+          tr.ramp = 1.1;
+          tr.timer = 1.5;
+        } else {
+          tr.phase = "stopped";
+          tr.targetV = 0;
+          tr.ramp = 3.6;
+          tr.timer = 1.1 + Math.random() * 1.1;
+        }
+      } else {
+        // From cruising: either surge to high speed or brake to a stop
+        if (Math.random() < 0.52) {
+          tr.phase = "sprint";
+          tr.targetV = 128 + Math.random() * 42;
+          tr.ramp = 1.9;
+          tr.timer = 2.4 + Math.random() * 2.0;
+        } else {
+          tr.phase = "braking";
+          tr.targetV = 0;
+          tr.ramp = 2.4;
+          tr.timer = 1.5 + Math.random() * 0.6;
+        }
+      }
+
+      // Guarantee both trains NEVER share the same speed
+      if (tr.targetV > 0 && other.targetV > 0 && Math.abs(tr.targetV - other.targetV) < 22) {
+        tr.targetV += tr.targetV >= other.targetV ? 26 : -24;
+        if (tr.targetV < 24) tr.targetV = other.targetV + 28;
+      }
+    }
+  }
 
   function getMetroHalfWidth(trackEl) {
     return trackEl ? trackEl.scrollWidth / 2 : 0;
@@ -1848,7 +1911,6 @@
     const railW2 = capMarquee2?.parentElement?.clientWidth || 720;
     metroState.pos1 = 36;
     if (hw2 > 0) {
-      // Position M2 leading nose cleanly inside the right side of the station view
       metroState.pos2 = -(hw2 - Math.min(railW2 - 28, hw2));
     }
     paintMetroTracks();
@@ -1862,25 +1924,26 @@
     const dt = Math.min(0.04, Math.max(0.001, (now - metroState.last) / 1000));
     metroState.last = now;
 
-    const baseSpeed = metroState.speedMode === "express" ? 116 : metroState.speedMode === "pause" ? 0 : 52;
-    const targetV1 = metroState.hover1 ? 0 : baseSpeed;
-    const targetV2 = metroState.hover2 ? 0 : baseSpeed * 0.94;
-
-    // Smooth regenerative braking & traction motor ramp
-    const ramp1 = targetV1 === 0 ? 4.8 : 2.6;
-    const ramp2 = targetV2 === 0 ? 4.8 : 2.6;
-    metroState.v1 += (targetV1 - metroState.v1) * Math.min(1, dt * ramp1);
-    metroState.v2 += (targetV2 - metroState.v2) * Math.min(1, dt * ramp2);
+    if (metroState.speedMode === "pause") {
+      metroState.t1.v += (0 - metroState.t1.v) * Math.min(1, dt * 4.2);
+      metroState.t2.v += (0 - metroState.t2.v) * Math.min(1, dt * 4.2);
+    } else {
+      advanceTrainState(metroState.t1, metroState.t2, dt);
+      advanceTrainState(metroState.t2, metroState.t1, dt);
+      const mult = metroState.speedMode === "express" ? 1.55 : 1;
+      metroState.t1.v += (metroState.t1.targetV * mult - metroState.t1.v) * Math.min(1, dt * metroState.t1.ramp);
+      metroState.t2.v += (metroState.t2.targetV * mult - metroState.t2.v) * Math.min(1, dt * metroState.t2.ramp);
+    }
 
     const hw1 = getMetroHalfWidth(capMarquee1);
     const hw2 = getMetroHalfWidth(capMarquee2);
     if (hw1 > 0) {
-      metroState.pos1 -= metroState.v1 * dt;
+      metroState.pos1 -= metroState.t1.v * dt;
       if (metroState.pos1 <= -hw1) metroState.pos1 += hw1;
     }
     if (hw2 > 0) {
       if (metroState.pos2 === null) initMetroPositions();
-      metroState.pos2 += metroState.v2 * dt;
+      metroState.pos2 += metroState.t2.v * dt;
       if (metroState.pos2 >= 0) metroState.pos2 -= hw2;
     }
 
@@ -1905,11 +1968,6 @@
   } else {
     metroState.visible = true;
   }
-
-  capMarquee1?.closest(".metro-corridor")?.addEventListener("pointerenter", () => { metroState.hover1 = true; });
-  capMarquee1?.closest(".metro-corridor")?.addEventListener("pointerleave", () => { metroState.hover1 = false; });
-  capMarquee2?.closest(".metro-corridor")?.addEventListener("pointerenter", () => { metroState.hover2 = true; });
-  capMarquee2?.closest(".metro-corridor")?.addEventListener("pointerleave", () => { metroState.hover2 = false; });
 
   const metroSpeedSeg = $("#metro-speed-seg");
   metroSpeedSeg?.addEventListener("click", (e) => {
