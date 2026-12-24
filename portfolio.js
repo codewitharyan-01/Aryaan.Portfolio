@@ -304,6 +304,25 @@
   }
 
   const CARD_RUBBER_SEL = ".hero-main-card, .widget-profile, .kpi-widget, .signal-strip, .edu-card, .podium-card, .ribbon-card, .exp-card, .story-stat-block, .system-card, .repo-card";
+  const WATER_HOST_SEL = ".btn, .pill-btn, .flow-step, .signal-item, .nav-wordmark, .dock-tab, .work-tile, .ring-card, .hero-main-card, .widget-profile, .kpi-widget, .system-card, .podium-card, .ribbon-card, .exp-card, .edu-card, .story-stat-block";
+
+  function spawnWaterRipple(el, clientX, clientY) {
+    if (!el || prefersReduced || !el.matches(WATER_HOST_SEL)) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    el.classList.add("water-host");
+    const old = el.querySelector(".water-ripple");
+    if (old) old.remove();
+    const rip = document.createElement("span");
+    rip.className = "water-ripple";
+    const size = Math.min(260, Math.max(rect.width, rect.height) * 0.85);
+    rip.style.width = `${size.toFixed(0)}px`;
+    rip.style.height = `${size.toFixed(0)}px`;
+    rip.style.left = `${(clientX - rect.left).toFixed(1)}px`;
+    rip.style.top = `${(clientY - rect.top).toFixed(1)}px`;
+    el.appendChild(rip);
+    rip.addEventListener("animationend", () => rip.remove(), { once: true });
+  }
 
   let pressedEl = null;
   let pressedIsCard = false;
@@ -322,6 +341,7 @@
       const inner = e.target.closest("a, button, input, iframe, .segmented");
       if (inner && inner !== target && target.contains(inner)) return;
     }
+    spawnWaterRipple(target, e.clientX, e.clientY);
 
     pressedEl = target;
     pressedIsCard = isCard;
