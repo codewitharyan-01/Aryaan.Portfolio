@@ -738,31 +738,28 @@
   }
 
   function updateCareerStack() {
-    const mobile = window.innerWidth <= 768 && !prefersReduced;
+    if (window.innerWidth > 768 || prefersReduced) {
+      if (document.body.dataset.hasStack === "1") {
+        $$("#systems .system-card, #skills .ring-card, #honors .podium-card, #honors .ribbon-card, #honors .exp-card, #honors .edu-card").forEach((c) => {
+          if (c.dataset.stacked) { c.style.transform = ""; c.style.opacity = ""; delete c.dataset.stacked; }
+        });
+        delete document.body.dataset.hasStack;
+      }
+      return;
+    }
     const containers = $$("#systems .systems-grid, #skills .cap-rings, #honors .podium-grid, #honors .honors-ribbon, #honors .spine-grid, #honors .edu-grid");
     for (const box of containers) {
-      const cards = getOrderedStackCards(box);
-      if (!mobile || box.closest("[hidden]")) {
-        for (const c of cards) {
-          if (c.dataset.stacked) {
-            c.style.transform = "";
-            c.style.opacity = "";
-            delete c.dataset.stacked;
-          }
-        }
-        continue;
-      }
+      if (box.closest("[hidden]")) continue;
       const boxRect = box.getBoundingClientRect();
       if (boxRect.bottom < -120 || boxRect.top > window.innerHeight + 120) continue;
-
+      const cards = getOrderedStackCards(box);
       const baseTop = 88;
       for (let i = 0; i < cards.length; i++) {
         const card = cards[i];
         if (card.classList.contains("is-springing")) continue;
         const next = cards[i + 1];
         if (!next) {
-          card.style.transform = "";
-          card.style.opacity = "";
+          if (card.dataset.stacked) { card.style.transform = ""; card.style.opacity = ""; delete card.dataset.stacked; }
           continue;
         }
         const stickyTop = baseTop + i * 14;
@@ -778,6 +775,7 @@
           card.style.transform = `scale(${sc.toFixed(4)})`;
           card.style.opacity = op.toFixed(3);
           card.dataset.stacked = "1";
+          document.body.dataset.hasStack = "1";
         } else if (card.dataset.stacked) {
           card.style.transform = "";
           card.style.opacity = "";
@@ -2790,144 +2788,126 @@
       let lastSy = window.scrollY || 0;
       let bgRaf = null;
 
+      // Pre-render vector arts & text tokens into offscreen sprites once for <1ms/frame blitting
+      const spriteCache = new Map();
+      function getSprite(isArt, key, colorPrefix, alpha, size) {
+        const cacheKey = `${isArt ? "A" : "T"}:${key}:${colorPrefix}`;
+        if (spriteCache.has(cacheKey)) return spriteCache.get(cacheKey);
+        const off = document.createElement("canvas");
+        const octx = off.getContext("2d");
+        const s = Math.round(size);
+        if (isArt) {
+          const dim = Math.ceil(s * 2.4);
+          off.width = dim; off.height = dim;
+          octx.translate(dim / 2, dim / 2);
+          octx.strokeStyle = `${colorPrefix}${alpha.toFixed(2)})`;
+          octx.fillStyle = `${colorPrefix}${alpha.toFixed(2)})`;
+          octx.lineWidth = 1.3;
+          octx.beginPath();
+          if (key === "atom") {
+            octx.arc(0, 0, s * 0.18, 0, Math.PI * 2); octx.fill();
+            for (let a = 0; a < 3; a++) {
+              octx.save(); octx.rotate((a * Math.PI) / 3);
+              octx.beginPath(); octx.ellipse(0, 0, s * 0.85, s * 0.32, 0, 0, Math.PI * 2); octx.stroke(); octx.restore();
+            }
+          } else if (key === "dna") {
+            for (let k = -2; k <= 2; k++) { const yy = k * s * 0.32, xx = Math.sin(k * 0.9) * s * 0.42; octx.moveTo(-xx, yy); octx.lineTo(xx, yy); }
+            octx.stroke();
+          } else if (key === "chip") {
+            const r = s * 0.48; octx.rect(-r, -r, r * 2, r * 2);
+            for (let p = -1; p <= 1; p++) {
+              const offp = p * r * 0.55;
+              octx.moveTo(offp, -r); octx.lineTo(offp, -r * 1.4); octx.moveTo(offp, r); octx.lineTo(offp, r * 1.4);
+              octx.moveTo(-r, offp); octx.lineTo(-r * 1.4, offp); octx.moveTo(r, offp); octx.lineTo(r * 1.4, offp);
+            }
+            octx.stroke();
+          } else if (key === "cloud") {
+            octx.arc(-s * 0.25, s * 0.1, s * 0.34, Math.PI * 0.5, Math.PI * 1.5);
+            octx.arc(s * 0.05, -s * 0.15, s * 0.4, Math.PI, Math.PI * 2);
+            octx.arc(s * 0.38, s * 0.1, s * 0.3, -Math.PI * 0.5, Math.PI * 0.5);
+            octx.closePath(); octx.stroke();
+          } else if (key === "shield") {
+            octx.moveTo(0, -s * 0.78); octx.lineTo(s * 0.62, -s * 0.45); octx.lineTo(s * 0.52, s * 0.25);
+            octx.lineTo(0, s * 0.82); octx.lineTo(-s * 0.52, s * 0.25); octx.lineTo(-s * 0.62, -s * 0.45);
+            octx.closePath(); octx.stroke();
+          } else if (key === "hex") {
+            for (let k = 0; k < 6; k++) { const a = (k * Math.PI) / 3, px = Math.cos(a) * s * 0.72, py = Math.sin(a) * s * 0.72; if (k === 0) octx.moveTo(px, py); else octx.lineTo(px, py); }
+            octx.closePath(); octx.stroke();
+          } else if (key === "git") {
+            octx.moveTo(-s * 0.3, -s * 0.6); octx.lineTo(-s * 0.3, s * 0.6);
+            octx.moveTo(-s * 0.3, 0); octx.quadraticCurveTo(s * 0.3, 0, s * 0.35, -s * 0.45); octx.stroke();
+            octx.beginPath(); octx.arc(-s * 0.3, -s * 0.6, s * 0.14, 0, Math.PI * 2);
+            octx.arc(-s * 0.3, s * 0.6, s * 0.14, 0, Math.PI * 2); octx.arc(s * 0.35, -s * 0.45, s * 0.14, 0, Math.PI * 2); octx.fill();
+          } else if (key === "term") {
+            octx.moveTo(-s * 0.55, -s * 0.35); octx.lineTo(-s * 0.15, 0); octx.lineTo(-s * 0.55, s * 0.35);
+            octx.moveTo(0, s * 0.35); octx.lineTo(s * 0.55, s * 0.35); octx.stroke();
+          } else if (key === "wave") {
+            for (let w = -8; w <= 8; w++) { const wx = (w / 8) * s * 0.9, wy = Math.sin((w / 8) * Math.PI * 1.5) * s * 0.4; if (w === -8) octx.moveTo(wx, wy); else octx.lineTo(wx, wy); }
+            octx.stroke();
+          } else if (key === "rocket") {
+            octx.moveTo(0, -s * 0.8); octx.quadraticCurveTo(s * 0.45, -s * 0.2, s * 0.25, s * 0.5);
+            octx.lineTo(-s * 0.25, s * 0.5); octx.quadraticCurveTo(-s * 0.45, -s * 0.2, 0, -s * 0.8); octx.stroke();
+          } else if (key === "gear") {
+            octx.arc(0, 0, s * 0.42, 0, Math.PI * 2);
+            for (let g = 0; g < 6; g++) { const a = (g * Math.PI) / 3; octx.moveTo(Math.cos(a) * s * 0.42, Math.sin(a) * s * 0.42); octx.lineTo(Math.cos(a) * s * 0.72, Math.sin(a) * s * 0.72); }
+            octx.stroke();
+          } else {
+            octx.moveTo(-s * 0.25, -s * 0.5); octx.lineTo(-s * 0.6, 0); octx.lineTo(-s * 0.25, s * 0.5);
+            octx.moveTo(s * 0.25, -s * 0.5); octx.lineTo(s * 0.6, 0); octx.lineTo(s * 0.25, s * 0.5); octx.stroke();
+          }
+        } else {
+          octx.font = `700 ${s}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+          const tw = Math.ceil(octx.measureText(key).width) + 8;
+          const th = s + 8;
+          off.width = tw; off.height = th;
+          octx.font = `700 ${s}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+          octx.textBaseline = "middle";
+          octx.fillStyle = `${colorPrefix}${alpha.toFixed(2)})`;
+          octx.fillText(key, 4, th / 2);
+        }
+        spriteCache.set(cacheKey, off);
+        return off;
+      }
+
       function makeFloater(i) {
-        const isArt = i % 3 !== 0;
-        const depth = 0.45 + Math.random() * 0.8;
+        const isArt = i % 2 === 0;
+        const depth = 0.55 + Math.random() * 0.65;
+        const ci = i % colors.length;
+        const kind = artKinds[i % artKinds.length];
+        const text = codeAndScience[i % codeAndScience.length];
+        const size = (isArt ? 11 + (i % 5) * 2 : 10 + (i % 3)) * depth;
+        const alpha = 0.16 + depth * 0.1;
         return {
-          isArt,
-          kind: artKinds[i % artKinds.length],
-          text: codeAndScience[i % codeAndScience.length],
+          sprite: getSprite(isArt, isArt ? kind : text, colors[ci], alpha, size),
           x: Math.random() * cw,
           y: Math.random() * ch,
-          vx: (Math.random() - 0.5) * 0.36 * depth,
-          vy: (Math.random() - 0.5) * 0.32 * depth - 0.06,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.006,
-          size: (isArt ? 10 + Math.random() * 9 : 10 + Math.random() * 3) * depth,
-          alpha: 0.14 + depth * 0.12,
-          ci: i % colors.length,
+          vx: (Math.random() - 0.5) * 0.34 * depth,
+          vy: (Math.random() - 0.5) * 0.3 * depth - 0.05,
           depth
         };
       }
 
-      function drawVectorArt(kind, s) {
-        ctx.beginPath();
-        if (kind === "atom") {
-          ctx.arc(0, 0, s * 0.18, 0, Math.PI * 2);
-          ctx.fill();
-          for (let a = 0; a < 3; a++) {
-            ctx.save();
-            ctx.rotate((a * Math.PI) / 3);
-            ctx.beginPath();
-            ctx.ellipse(0, 0, s * 0.85, s * 0.32, 0, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
-          }
-        } else if (kind === "dna") {
-          for (let k = -2; k <= 2; k++) {
-            const yy = k * s * 0.32;
-            const xx = Math.sin(k * 0.9) * s * 0.42;
-            ctx.moveTo(-xx, yy);
-            ctx.lineTo(xx, yy);
-          }
-          ctx.stroke();
-        } else if (kind === "chip") {
-          const r = s * 0.48;
-          ctx.rect(-r, -r, r * 2, r * 2);
-          for (let p = -1; p <= 1; p++) {
-            const off = p * r * 0.55;
-            ctx.moveTo(off, -r); ctx.lineTo(off, -r * 1.45);
-            ctx.moveTo(off, r); ctx.lineTo(off, r * 1.45);
-            ctx.moveTo(-r, off); ctx.lineTo(-r * 1.45, off);
-            ctx.moveTo(r, off); ctx.lineTo(r * 1.45, off);
-          }
-          ctx.stroke();
-        } else if (kind === "cloud") {
-          ctx.arc(-s * 0.25, s * 0.1, s * 0.34, Math.PI * 0.5, Math.PI * 1.5);
-          ctx.arc(s * 0.05, -s * 0.15, s * 0.4, Math.PI, Math.PI * 2);
-          ctx.arc(s * 0.38, s * 0.1, s * 0.3, -Math.PI * 0.5, Math.PI * 0.5);
-          ctx.closePath();
-          ctx.stroke();
-        } else if (kind === "shield") {
-          ctx.moveTo(0, -s * 0.78);
-          ctx.lineTo(s * 0.62, -s * 0.45);
-          ctx.lineTo(s * 0.52, s * 0.25);
-          ctx.lineTo(0, s * 0.82);
-          ctx.lineTo(-s * 0.52, s * 0.25);
-          ctx.lineTo(-s * 0.62, -s * 0.45);
-          ctx.closePath();
-          ctx.stroke();
-        } else if (kind === "hex") {
-          for (let k = 0; k < 6; k++) {
-            const a = (k * Math.PI) / 3;
-            const px = Math.cos(a) * s * 0.72, py = Math.sin(a) * s * 0.72;
-            if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-          }
-          ctx.closePath();
-          ctx.stroke();
-        } else if (kind === "git") {
-          ctx.moveTo(-s * 0.3, -s * 0.6); ctx.lineTo(-s * 0.3, s * 0.6);
-          ctx.moveTo(-s * 0.3, 0); ctx.quadraticCurveTo(s * 0.3, 0, s * 0.35, -s * 0.45);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(-s * 0.3, -s * 0.6, s * 0.14, 0, Math.PI * 2);
-          ctx.arc(-s * 0.3, s * 0.6, s * 0.14, 0, Math.PI * 2);
-          ctx.arc(s * 0.35, -s * 0.45, s * 0.14, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (kind === "term") {
-          ctx.moveTo(-s * 0.55, -s * 0.35); ctx.lineTo(-s * 0.15, 0); ctx.lineTo(-s * 0.55, s * 0.35);
-          ctx.moveTo(0, s * 0.35); ctx.lineTo(s * 0.55, s * 0.35);
-          ctx.stroke();
-        } else if (kind === "wave") {
-          for (let w = -8; w <= 8; w++) {
-            const wx = (w / 8) * s * 0.9;
-            const wy = Math.sin((w / 8) * Math.PI * 1.5) * s * 0.4;
-            if (w === -8) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
-          }
-          ctx.stroke();
-        } else if (kind === "rocket") {
-          ctx.moveTo(0, -s * 0.8);
-          ctx.quadraticCurveTo(s * 0.45, -s * 0.2, s * 0.25, s * 0.5);
-          ctx.lineTo(-s * 0.25, s * 0.5);
-          ctx.quadraticCurveTo(-s * 0.45, -s * 0.2, 0, -s * 0.8);
-          ctx.stroke();
-        } else if (kind === "gear") {
-          ctx.arc(0, 0, s * 0.42, 0, Math.PI * 2);
-          for (let g = 0; g < 6; g++) {
-            const a = (g * Math.PI) / 3;
-            ctx.moveTo(Math.cos(a) * s * 0.42, Math.sin(a) * s * 0.42);
-            ctx.lineTo(Math.cos(a) * s * 0.72, Math.sin(a) * s * 0.72);
-          }
-          ctx.stroke();
-        } else {
-          ctx.moveTo(-s * 0.25, -s * 0.5); ctx.lineTo(-s * 0.6, 0); ctx.lineTo(-s * 0.25, s * 0.5);
-          ctx.moveTo(s * 0.25, -s * 0.5); ctx.lineTo(s * 0.6, 0); ctx.lineTo(s * 0.25, s * 0.5);
-          ctx.stroke();
-        }
-      }
-
       function resizeCanvas() {
-        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        dpr = 1;
         cw = window.innerWidth;
         ch = window.innerHeight;
-        bgCanvas.width = Math.floor(cw * dpr);
-        bgCanvas.height = Math.floor(ch * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        bgCanvas.width = cw;
+        bgCanvas.height = ch;
 
-        const nodeCount = cw < 680 ? 16 : 26;
+        const nodeCount = cw < 680 ? 12 : 20;
         while (nodes.length < nodeCount) {
           nodes.push({
             x: Math.random() * cw,
             y: Math.random() * ch,
-            vx: (Math.random() - 0.5) * 0.34,
-            vy: (Math.random() - 0.5) * 0.34,
-            r: 1.8 + Math.random() * 1.6,
+            vx: (Math.random() - 0.5) * 0.32,
+            vy: (Math.random() - 0.5) * 0.32,
+            r: 1.8 + Math.random() * 1.4,
             ci: nodes.length % colors.length
           });
         }
         if (nodes.length > nodeCount) nodes.length = nodeCount;
 
-        const floaterCount = cw < 680 ? 58 : 115;
+        const floaterCount = cw < 680 ? 24 : 46;
         while (floaters.length < floaterCount) floaters.push(makeFloater(floaters.length));
         if (floaters.length > floaterCount) floaters.length = floaterCount;
       }
@@ -2973,48 +2953,23 @@
         const maxDist = cw < 680 ? 110 : 135;
         scrollImpulse *= 0.9;
 
-        // 1. Update & draw 115+ floating science/tech/code vector arts & texts
-        ctx.lineWidth = 1.25;
-        ctx.textBaseline = "middle";
+        // 1. Blit cached science/tech/code sprites (<1ms/frame)
         for (const fl of floaters) {
-          if (pointer.active) {
-            const dx = fl.x - pointer.x, dy = fl.y - pointer.y;
-            const d = Math.hypot(dx, dy);
-            if (d > 8 && d < 120) {
-              const rep = ((120 - d) / 120) * 0.025;
-              fl.vx += (dx / d) * rep;
-              fl.vy += (dy / d) * rep;
-            }
-          }
           fl.vx *= 0.992;
           fl.vy *= 0.992;
-          if (Math.hypot(fl.vx, fl.vy) < 0.16) {
+          if (Math.abs(fl.vx) + Math.abs(fl.vy) < 0.16) {
             fl.vx += (Math.random() - 0.5) * 0.02;
             fl.vy += (Math.random() - 0.5) * 0.02;
           }
           fl.x += fl.vx;
           fl.y += fl.vy + scrollImpulse * fl.depth;
-          fl.rot += fl.vrot;
 
-          if (fl.x < -30) fl.x = cw + 30;
-          else if (fl.x > cw + 30) fl.x = -30;
-          if (fl.y < -30) fl.y = ch + 30;
-          else if (fl.y > ch + 30) fl.y = -30;
+          if (fl.x < -40) fl.x = cw + 40;
+          else if (fl.x > cw + 40) fl.x = -40;
+          if (fl.y < -40) fl.y = ch + 40;
+          else if (fl.y > ch + 40) fl.y = -40;
 
-          const colStr = `${colors[fl.ci]}${fl.alpha.toFixed(2)})`;
-          ctx.strokeStyle = colStr;
-          ctx.fillStyle = colStr;
-          ctx.save();
-          ctx.translate(fl.x, fl.y);
-          if (fl.isArt) {
-            ctx.rotate(fl.rot);
-            drawVectorArt(fl.kind, fl.size);
-          } else {
-            ctx.rotate(Math.sin(fl.rot) * 0.18);
-            ctx.font = `700 ${Math.round(fl.size)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
-            ctx.fillText(fl.text, 0, 0);
-          }
-          ctx.restore();
+          ctx.drawImage(fl.sprite, (fl.x | 0), (fl.y | 0));
         }
 
         // 2. Magnetic constellation nodes & threads
@@ -3097,16 +3052,11 @@
         curTx += (targetTx - curTx) * 0.1;
         curTy += (targetTy - curTy) * 0.1;
 
-        for (const { card, g } of glints) {
+        for (const { g } of glints) {
           const shiftX = curTx * 46;
           const shiftY = curTy * 28;
           const rotDeg = curTx * 8;
           g.style.transform = `translate3d(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 0) rotate(${rotDeg.toFixed(2)}deg)`;
-          if (!card.classList.contains("is-springing") && !card.classList.contains("hero-in")) {
-            const rx = (-curTy * 2.1).toFixed(2);
-            const ry = (curTx * 2.4).toFixed(2);
-            card.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-          }
         }
 
         if (Math.abs(targetTx - curTx) > 0.002 || Math.abs(targetTy - curTy) > 0.002) {

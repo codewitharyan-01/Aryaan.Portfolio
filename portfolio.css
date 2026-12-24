@@ -186,9 +186,9 @@ img { display: block; max-width: 100%; }
   align-items: center;
   justify-content: space-between;
   gap: 0.65rem;
-  background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: blur(18px) saturate(210%) brightness(1.03);
-  -webkit-backdrop-filter: blur(18px) saturate(210%) brightness(1.03);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.96);
   box-shadow: var(--glass-rim), 0 14px 32px -14px rgba(24, 42, 92, 0.2);
   transform-origin: center top;
@@ -386,9 +386,9 @@ img { display: block; max-width: 100%; }
   z-index: 65;
   padding: 5px;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(18px) saturate(190%);
-  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.96);
   box-shadow: var(--glass-rim), 0 18px 40px -12px rgba(20, 35, 70, 0.25);
   gap: 2px;
@@ -2263,7 +2263,7 @@ a.kpi-widget { color: inherit; }
 
 .sheet-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(15, 23, 42, 0.26); opacity: 0; pointer-events: none; transition: opacity 220ms var(--ease-out); }
 .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
-.sheet-drawer { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 96; padding: 0.75rem 1.1rem 1.25rem; border-radius: 28px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(18px) saturate(190%); -webkit-backdrop-filter: blur(18px) saturate(190%); border: 1px solid rgba(255, 255, 255, 0.98); box-shadow: var(--glass-rim), 0 24px 58px -12px rgba(15, 23, 42, 0.28); transform: translateY(112%); transform-origin: center bottom; transition: transform 360ms var(--ease-sheet); touch-action: none; }
+.sheet-drawer { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 96; padding: 0.75rem 1.1rem 1.25rem; border-radius: 28px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px) saturate(180%); -webkit-backdrop-filter: blur(12px) saturate(180%); border: 1px solid rgba(255, 255, 255, 0.98); box-shadow: var(--glass-rim), 0 24px 58px -12px rgba(15, 23, 42, 0.28); transform: translateY(112%); transform-origin: center bottom; transition: transform 360ms var(--ease-sheet); touch-action: none; }
 .sheet-drawer.is-dragging { transition: none; }
 .sheet-drawer.open { transform: translateY(0); }
 .sheet-handle { width: 40px; height: 4.5px; border-radius: 99px; background: rgba(15, 23, 42, 0.2); margin: 0 auto 0.8rem; cursor: grab; }
