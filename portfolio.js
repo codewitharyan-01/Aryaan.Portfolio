@@ -2734,12 +2734,28 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
-  // ─── FLOATING SCIENCE, TECH, CODE, VECTOR ART & PORTFOLIO UNIVERSE (60FPS) ───
+  // ─── STRICT ZOOM LOCK (NO PINCH, WHEEL, OR KEYBOARD ZOOM) ───
+  ["gesturestart", "gesturechange", "gestureend"].forEach((evt) => {
+    document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+  });
+  document.addEventListener("touchmove", (e) => {
+    if (e.touches && e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+  window.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || e.metaKey) e.preventDefault();
+  }, { passive: false });
+  window.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && ["+", "-", "=", "_", "0"].includes(e.key)) {
+      e.preventDefault();
+    }
+  });
+
+  // ─── FLOATING SCIENCE, TECH, CODE, VECTOR ART & PORTFOLIO UNIVERSE (60FPS, EVENLY SPACED) ───
   const bgCanvas = $("#bg-constellation");
   if (bgCanvas && !prefersReduced) {
     const ctx = bgCanvas.getContext("2d", { alpha: true });
     if (ctx) {
-      let cw = 0, ch = 0, cycleSeed = 0;
+      let cw = 0, ch = 0, dpr = 1, cycleSeed = 0, resizeTimer = null;
       const floaters = [];
       const colors = ["rgba(0, 113, 227, ", "rgba(94, 92, 230, ", "rgba(15, 163, 124, ", "rgba(217, 119, 6, "];
       const artKinds = ["atom", "dna", "chip", "cloud", "shield", "hex", "git", "term", "wave", "rocket", "gear", "brackets"];
@@ -2756,21 +2772,25 @@
       let cycleAlpha = 1;
       let cycleDir = 0; // 0 = steady, -1 = fading out, 1 = fading in
 
-      // Pre-render vector arts & text tokens into offscreen sprites once for <1ms/frame blitting
+      // Pre-render crisp DPR-scaled vector arts & text tokens into offscreen sprites
       const spriteCache = new Map();
       function getSprite(isArt, key, colorPrefix, alpha, size) {
-        const cacheKey = `${isArt ? "A" : "T"}:${key}:${colorPrefix}`;
+        const s = Math.round(size);
+        const aBucket = alpha.toFixed(2);
+        const cacheKey = `${isArt ? "A" : "T"}:${key}:${colorPrefix}:${s}:${aBucket}:${dpr}`;
         if (spriteCache.has(cacheKey)) return spriteCache.get(cacheKey);
         const off = document.createElement("canvas");
         const octx = off.getContext("2d");
-        const s = Math.round(size);
+        let w = 0, h = 0;
         if (isArt) {
-          const dim = Math.ceil(s * 2.4);
-          off.width = dim; off.height = dim;
-          octx.translate(dim / 2, dim / 2);
-          octx.strokeStyle = `${colorPrefix}${alpha.toFixed(2)})`;
-          octx.fillStyle = `${colorPrefix}${alpha.toFixed(2)})`;
-          octx.lineWidth = 1.3;
+          const dim = Math.ceil(s * 2.5);
+          w = dim; h = dim;
+          off.width = Math.ceil(w * dpr); off.height = Math.ceil(h * dpr);
+          octx.scale(dpr, dpr);
+          octx.translate(w / 2, h / 2);
+          octx.strokeStyle = `${colorPrefix}${aBucket})`;
+          octx.fillStyle = `${colorPrefix}${aBucket})`;
+          octx.lineWidth = 1.35;
           octx.beginPath();
           if (key === "atom") {
             octx.arc(0, 0, s * 0.18, 0, Math.PI * 2); octx.fill();
@@ -2810,7 +2830,7 @@
             octx.moveTo(-s * 0.55, -s * 0.35); octx.lineTo(-s * 0.15, 0); octx.lineTo(-s * 0.55, s * 0.35);
             octx.moveTo(0, s * 0.35); octx.lineTo(s * 0.55, s * 0.35); octx.stroke();
           } else if (key === "wave") {
-            for (let w = -8; w <= 8; w++) { const wx = (w / 8) * s * 0.9, wy = Math.sin((w / 8) * Math.PI * 1.5) * s * 0.4; if (w === -8) octx.moveTo(wx, wy); else octx.lineTo(wx, wy); }
+            for (let wIdx = -8; wIdx <= 8; wIdx++) { const wx = (wIdx / 8) * s * 0.9, wy = Math.sin((wIdx / 8) * Math.PI * 1.5) * s * 0.4; if (wIdx === -8) octx.moveTo(wx, wy); else octx.lineTo(wx, wy); }
             octx.stroke();
           } else if (key === "rocket") {
             octx.moveTo(0, -s * 0.8); octx.quadraticCurveTo(s * 0.45, -s * 0.2, s * 0.25, s * 0.5);
@@ -2824,58 +2844,90 @@
             octx.moveTo(s * 0.25, -s * 0.5); octx.lineTo(s * 0.6, 0); octx.lineTo(s * 0.25, s * 0.5); octx.stroke();
           }
         } else {
-          octx.font = `700 ${s}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
-          const tw = Math.ceil(octx.measureText(key).width) + 8;
-          const th = s + 8;
-          off.width = tw; off.height = th;
-          octx.font = `700 ${s}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+          const fontStr = `700 ${s}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+          octx.font = fontStr;
+          w = Math.ceil(octx.measureText(key).width) + 10;
+          h = s + 10;
+          off.width = Math.ceil(w * dpr); off.height = Math.ceil(h * dpr);
+          octx.scale(dpr, dpr);
+          octx.font = fontStr;
           octx.textBaseline = "middle";
-          octx.fillStyle = `${colorPrefix}${alpha.toFixed(2)})`;
-          octx.fillText(key, 4, th / 2);
+          octx.fillStyle = `${colorPrefix}${aBucket})`;
+          octx.fillText(key, 5, h / 2);
         }
-        spriteCache.set(cacheKey, off);
-        return off;
-      }
-
-      function makeFloater(i) {
-        const isArt = ((i + cycleSeed) % 2) === 0;
-        const depth = 0.45 + Math.random() * 0.75;
-        const ci = Math.floor(Math.random() * colors.length);
-        const kind = artKinds[Math.floor(Math.random() * artKinds.length)];
-        const text = codeAndScience[Math.floor(Math.random() * codeAndScience.length)];
-        const size = (isArt ? 9 + (i % 4) * 2 : 9 + (i % 3)) * depth;
-        const alpha = 0.08 + depth * 0.1;
-        return {
-          sprite: getSprite(isArt, isArt ? kind : text, colors[ci], alpha, size),
-          x: Math.random() * cw,
-          y: Math.random() * ch,
-          vx: (Math.random() - 0.5) * 0.48 * depth,
-          vy: (Math.random() - 0.5) * 0.44 * depth
-        };
+        const entry = { canvas: off, w, h };
+        spriteCache.set(cacheKey, entry);
+        return entry;
       }
 
       function populateFloaters() {
-        const count = cw < 680 ? 280 : 520;
         floaters.length = 0;
-        for (let i = 0; i < count; i++) floaters.push(makeFloater(i));
+        // Stratified jittered grid so items never clump or crowd each other
+        const isMobile = cw < 680;
+        const cellW = isMobile ? 114 : 138;
+        const cellH = isMobile ? 104 : 122;
+        const cols = Math.max(3, Math.ceil(cw / cellW));
+        const rows = Math.max(4, Math.ceil(ch / cellH));
+        const stepX = cw / cols;
+        const stepY = ch / rows;
+        let idx = 0;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const isArt = ((r + c + cycleSeed) % 2) === 0;
+            const depth = 0.72 + ((idx * 37) % 10) * 0.04;
+            const ci = Math.floor(Math.random() * colors.length);
+            const kind = artKinds[Math.floor(Math.random() * artKinds.length)];
+            const text = codeAndScience[Math.floor(Math.random() * codeAndScience.length)];
+            const size = isArt ? (isMobile ? 11 : 13) : (isMobile ? 10 : 11);
+            const alpha = isArt ? 0.14 : 0.12;
+            const sp = getSprite(isArt, isArt ? kind : text, colors[ci], alpha, size);
+            const jitterX = (Math.random() - 0.5) * stepX * 0.34;
+            const jitterY = (Math.random() - 0.5) * stepY * 0.34;
+            const staggerX = (r % 2 === 1 ? stepX * 0.22 : -stepX * 0.12);
+            const baseX = c * stepX + stepX / 2 + staggerX + jitterX - sp.w / 2;
+            const baseY = r * stepY + stepY / 2 + jitterY - sp.h / 2;
+            floaters.push({
+              sp,
+              baseX,
+              baseY,
+              ampX: (5 + Math.random() * 8) * depth,
+              ampY: (5 + Math.random() * 8) * depth,
+              freqX: 0.00028 + Math.random() * 0.00026,
+              freqY: 0.00024 + Math.random() * 0.00026,
+              phase: Math.random() * Math.PI * 2
+            });
+            idx++;
+          }
+        }
       }
 
-      function resizeCanvas() {
-        cw = window.innerWidth;
-        ch = window.innerHeight;
-        bgCanvas.width = cw;
-        bgCanvas.height = ch;
+      function resizeCanvas(force) {
+        const nextW = window.innerWidth;
+        const nextH = window.innerHeight;
+        // Skip mobile URL-bar height micro-shifts while scrolling
+        if (!force && Math.abs(nextW - cw) < 2 && Math.abs(nextH - ch) < 56) return;
+        cw = nextW;
+        ch = nextH;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        bgCanvas.width = Math.ceil(cw * dpr);
+        bgCanvas.height = Math.ceil(ch * dpr);
+        bgCanvas.style.width = `${cw}px`;
+        bgCanvas.style.height = `${ch}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         populateFloaters();
       }
 
-      window.addEventListener("resize", resizeCanvas, { passive: true });
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => resizeCanvas(false), 120);
+      }, { passive: true });
 
-      // Automatically switch & randomize all 520 background items every 10 seconds
+      // Automatically cross-fade & randomize the evenly spaced grid every 10 seconds
       setInterval(() => {
         if (!document.hidden) cycleDir = -1;
       }, 10000);
 
-      function tickConstellation() {
+      function tickConstellation(now) {
         if (document.hidden) { bgRaf = null; return; }
         ctx.clearRect(0, 0, cw, ch);
 
@@ -2894,13 +2946,9 @@
         ctx.globalAlpha = cycleAlpha;
         for (let i = 0; i < floaters.length; i++) {
           const fl = floaters[i];
-          fl.x += fl.vx;
-          fl.y += fl.vy;
-          if (fl.x < -36) fl.x = cw + 36;
-          else if (fl.x > cw + 36) fl.x = -36;
-          if (fl.y < -36) fl.y = ch + 36;
-          else if (fl.y > ch + 36) fl.y = -36;
-          ctx.drawImage(fl.sprite, (fl.x | 0), (fl.y | 0));
+          const x = fl.baseX + Math.sin(now * fl.freqX + fl.phase) * fl.ampX;
+          const y = fl.baseY + Math.cos(now * fl.freqY + fl.phase) * fl.ampY;
+          ctx.drawImage(fl.sp.canvas, x, y, fl.sp.w, fl.sp.h);
         }
         ctx.globalAlpha = 1;
 
@@ -2911,7 +2959,7 @@
         if (!document.hidden && !bgRaf) bgRaf = requestAnimationFrame(tickConstellation);
       });
 
-      resizeCanvas();
+      resizeCanvas(true);
       bgRaf = requestAnimationFrame(tickConstellation);
     }
   }
