@@ -346,7 +346,7 @@
           <span class="mono" style="font-size:0.72rem;color:var(--text-dim);">${ch.tag}</span>
         </div>
         <h3 style="font-family:var(--font-display);font-size:1.08rem;font-weight:700;">${ch.title}</h3>
-        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:0.35rem;">${ch.summary}</p>
+        <div style="font-size:0.82rem;color:var(--text-muted);margin-top:0.28rem;">${ch.metric} · ${ch.metricLabel}</div>
       </article>`
       )
       .join("");
@@ -586,7 +586,7 @@
             <button class="btn btn-ghost btn-sm" type="button" data-project-id="${p.id}">Case Study</button>
             <div style="display:flex;gap:0.42rem;">
               ${p.liveUrl ? `<a class="btn btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener">Live ↗</a>` : ""}
-              <a class="btn btn-ghost btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener">Code ↗</a>
+              ${p.repoUrl ? `<a class="btn btn-ghost btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener">Code ↗</a>` : ""}
             </div>
           </div>
         </div>
@@ -677,7 +677,7 @@
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
             ${p.liveUrl ? `<a class="btn btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener">Open Live Site ↗</a>` : ""}
-            <a class="btn btn-ghost btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener">View on GitHub ↗</a>
+            ${p.repoUrl ? `<a class="btn btn-ghost btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener">View on GitHub ↗</a>` : ""}
           </div>
         </div>
         <div style="display:grid;gap:0.8rem;">

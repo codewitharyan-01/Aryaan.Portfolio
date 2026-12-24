@@ -37,41 +37,41 @@ window.PORTFOLIO_DATA = {
       id: "foundation",
       num: "01",
       tag: "2019 – 2022 · Foundation",
-      title: "University Rank 1 & First Production Code",
-      metric: "9.02 CGPA",
-      metricLabel: "Rank 1 · Diploma Computer Engineering",
-      summary: "Built my engineering fundamentals at Atul Polytechnic, graduating First Class with Distinction and University Rank 1 while earning 3 faculty Letters of Recommendation. Shipped my first civic full-stack portal (Smart City) and started delivering live PHP/WordPress client websites.",
-      highlights: ["GTU University Rank 1 (9.02 CGPA)", "1st Place — Technovations Smart City Portal", "Production PHP & Billing System @ Iclerisy"]
+      title: "Strong CS Fundamentals & First Client Code",
+      metric: "Rank 1",
+      metricLabel: "Diploma Computer Engineering · 9.02 CGPA",
+      summary: "Built core software engineering discipline at Atul Polytechnic, graduating First Class with Distinction and earning 3 faculty recommendations while starting hands-on PHP and WordPress client delivery.",
+      highlights: ["Topped GTU Diploma rank list (9.02 CGPA)", "Built custom billing & inventory automation at Iclerisy", "Shipped responsive web builds for local businesses"]
     },
     {
       id: "delivery",
       num: "02",
       tag: "2023 – 2025 · Client & Product Craft",
-      title: "From Client SEO Websites to Quick-Commerce Platforms",
+      title: "Commercial E-Commerce & Multi-App Platforms",
       metric: "59+ Repos",
-      metricLabel: "TypeScript, React, PHP & SEO Builds",
-      summary: "Expanded from frontend & backup engineering at Webito Infotech into end-to-end client delivery through ForbTech Solutions — building high-speed websites, technical SEO, and full platforms like NearKart (4-app order engine), Community OS, Riddhi Soil Care, and Anaya Dental Care.",
-      highlights: ["22+ Live Deployments on Vercel & GitHub Pages", "₹30,000 Winner — Times of India & Talrop Ideathon", "16-Day On-Site R&D Internship in Kerala (Talrop)"]
+      metricLabel: "Production Client Sites & SaaS Builds",
+      summary: "Moved from frontend & backup engineering into end-to-end commercial delivery — launching live platforms like empire799.com (e-commerce), NearKart (4-app quick-commerce), Riddhi Soil Care, and ForbTech Solutions.",
+      highlights: ["Delivered live e-commerce & clinic platforms with technical SEO", "Won ₹30,000 at Times of India & Talrop Ideathon", "Completed 16-day on-site R&D training in Kerala"]
     },
     {
       id: "intelligence",
       num: "03",
       tag: "2025 – 2026 · AI & Community",
-      title: "Engineering AI Automations & Teaching 100K+ Viewers",
+      title: "Autonomous AI Workflows & Tech Education",
       metric: "100K+ Views",
-      metricLabel: "1,000+ Subscribers · Google Ambassador",
-      summary: "Selected as Google Student Ambassador (2025 & 2026) and interned at PING Digital Broadcast. Built autonomous AI lead generation, stock market algorithmic signal workflows, and LinkedIn content agents with Claude, GLM, and Antigravity — alongside Govt. SSIP support for Wispa AI.",
-      highlights: ["AI Lead Gen, Algo Trading & LinkedIn Bots", "Govt. of India SSIP Startup Selection (Wispa AI)", "Google Cloud Gen AI Exchange Hackathon"]
+      metricLabel: "YouTube Channel · Google Student Ambassador",
+      summary: "Designed AI lead generation, stock market algorithmic signal workflows, and LinkedIn outreach agents using Claude, GLM, and Antigravity — while mentoring students as a Google Student Ambassador and growing a 1K+ subscriber channel.",
+      highlights: ["Built AI Lead Gen, Algo Signal & LinkedIn workflows", "Google Student Ambassador (2025 & 2026) + PING internship", "Selected for Govt. SSIP startup support (Wispa AI)"]
     },
     {
       id: "frontier",
       num: "04",
       tag: "Present · 8th Semester & Next Chapter",
-      title: "Scaling Into Python, Cybersecurity & Cloud Operations",
+      title: "Python, Cybersecurity & Cloud Operations",
       metric: "178 hrs",
-      metricLabel: "International Remote IT Ops (Singapore)",
-      summary: "Currently in my final (8th) semester of B.E. Computer Engineering at SVBIT, Gandhinagar. Combining 178 hours of remote IT operations with MeitY ISEA Cyber Hygiene, Email Security, and Tata Cybersecurity Analyst training — ready to bring full ownership to an ambitious engineering team.",
-      highlights: ["MeitY ISEA Cyber Hygiene & Email Security (80%)", "Tata & Forage Cybersecurity Analyst IAM Simulation", "Actively seeking Software, AI, Security & Cloud roles"]
+      metricLabel: "International Remote IT Operations",
+      summary: "Completing final-semester B.E. Computer Engineering at SVBIT, Gandhinagar. Combining 178 hours of remote IT support for a Singapore team with MeitY ISEA security certifications and Tata IAM training.",
+      highlights: ["MeitY ISEA Cyber Hygiene & Email Security certified", "Tata & Forage Cybersecurity Analyst IAM simulation", "Ready to contribute full-time across Software, AI, Security & Cloud"]
     }
   ],
 
@@ -80,9 +80,10 @@ window.PORTFOLIO_DATA = {
     "React.js": "Production UI development at Webito Infotech, YuvaIntern & modern client web portals.",
     "Next.js": "Used for high-speed SEO-ready client builds and modular boilerplate architecture.",
     "JavaScript (ES6+)": "Interactive healthcare booking (Anaya Dental), OET Prep, Shiftly & portfolio engineering.",
-    "PHP": "Custom invoice/tax billing system at Iclerisy Technologies & 1st Place Smart City Portal.",
-    "MySQL": "Relational backend schemas for Smart City Citizen Portal, Life Fitness & Billing Systems.",
-    "Technical SEO": "Core Web Vitals, JSON-LD schema, OpenGraph & local search optimization for SME clients.",
+    "PHP": "Custom invoice/tax billing system at Iclerisy Technologies & backend client portals.",
+    "MySQL": "Relational database schemas for client e-commerce, billing & membership systems.",
+    "WordPress": "Commercial client storefronts, theme customization, updates & speed optimization.",
+    "Technical SEO": "Core Web Vitals, JSON-LD schema, OpenGraph & local search optimization for empire799.com and SME clients.",
     "Claude": "Prompt engineering, code architecture & AI automation synthesis pipelines.",
     "GLM": "Integrated into multi-model AI lead scoring and content generation workflows.",
     "Antigravity": "Agentic development workflows, rapid full-stack prototyping & automation orchestration.",
@@ -106,8 +107,8 @@ window.PORTFOLIO_DATA = {
       file: "assets/cv/Aryan-Patel-Software-Development-CV.pdf",
       summary: "Tailored for Full-Stack Developer, React/TypeScript Frontend, and Backend PHP/MySQL roles.",
       highlights: [
-        "15+ shipped web apps (NearKart 4-role engine, Smart City, Community OS)",
-        "Custom PHP/MySQL billing, tax & inventory systems for clients"
+        "15+ shipped web apps (NearKart, empire799.com, Community OS)",
+        "Custom PHP/MySQL billing, tax & e-commerce client systems"
       ]
     },
     {
@@ -362,20 +363,20 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
       repoUrl: "https://github.com/codewitharyan-01/Community-Os"
     },
     {
-      id: "smart-city",
-      title: "Smart City Citizen Portal — 1st Place Winner",
-      category: "fullstack",
-      categoryLabel: "PHP · MySQL · Civic Tech",
-      domain: "github.com/codewitharyan-01/smartcity",
-      year: "2024–2025",
-      outcome: "1st Place at Technovations SVBIT · 30% faster simulated issue resolution",
-      image: "assets/projects/smartcity.webp",
-      summary: "Award-winning civic issue reporting system (1st Place at Technovations, SVBIT) featuring distinct Citizen, Admin, and Field Worker modules with photo evidence and real-time resolution tracking.",
-      problem: "Municipal complaints lacked accountability and field-worker assignment visibility, slowing down urban maintenance.",
-      architecture: "Built a 3-tier PHP & MySQL backend with role-isolated workflows, photo upload verification, status transitions, and an analytics dashboard.",
-      stack: ["PHP", "MySQL", "JavaScript", "Role-Based Access", "CSS3"],
-      liveUrl: null,
-      repoUrl: "https://github.com/codewitharyan-01/smartcity"
+      id: "empire799",
+      title: "Empire799.com — Client E-Commerce Platform",
+      category: "client",
+      categoryLabel: "E-Commerce · Client Delivery",
+      domain: "empire799.com",
+      year: "2025–2026",
+      outcome: "Live production storefront for VJU Enterprise (Ahmedabad) with reward tiers",
+      image: "assets/projects/empire799.svg",
+      summary: "Production e-commerce platform built for VJU Enterprise (Ahmedabad), featuring curated ₹799 lifestyle, personal care, and tech essential collections, cart checkout flows, and promotional reward campaigns.",
+      problem: "Needed a fast, conversion-ready Indian e-commerce storefront capable of handling promotional reward draws alongside clear product discovery.",
+      architecture: "Delivered full storefront setup, mobile-first product catalog UX, promotional campaign sections, technical SEO metadata, and ongoing site updates & maintenance.",
+      stack: ["E-Commerce", "Web Development", "Technical SEO", "Site Updates", "Client Delivery"],
+      liveUrl: "https://empire799.com",
+      repoUrl: null
     },
     {
       id: "riddhi-soil",
@@ -492,11 +493,11 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
       certId: "technovate-toi"
     },
     {
-      title: "1st Place — Technovations Model Presentation",
+      title: "1st Place — Technovations Project Presentation",
       org: "SVBIT, Gandhinagar",
       highlight: "Gold · 1st Place",
       date: "Oct 2024",
-      desc: "First place for the Smart City Citizen Portal project presentation and technical depth.",
+      desc: "Awarded first place for technical architecture, UI clarity, and live engineering presentation.",
       certId: "technovations-1st"
     },
     {
@@ -648,7 +649,7 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
       issuer: "SVBIT Gandhinagar",
       date: "Oct 2024",
       category: "leadership",
-      credentialId: "Smart City Portal",
+      credentialId: "SVBIT Gold Award",
       preview: "assets/certificates/previews/Technovations-First-Place.webp",
       pdf: "assets/certificates/Technovations-First-Place.pdf"
     },
@@ -816,7 +817,6 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
     { name: "Bookmarkbrain", language: "TypeScript", description: "Manage bookmarks & shortcuts in one unified workspace.", html_url: "https://github.com/codewitharyan-01/Bookmarkbrain", homepage: null, updated_at: "2026-08-21T15:56:06Z" },
     { name: "anaya-dental-care", language: "JavaScript", description: "A modern digital healthcare portal and appointment booking system built for Anaya Dental Care.", html_url: "https://github.com/codewitharyan-01/anaya-dental-care", homepage: null, updated_at: "2026-08-19T17:42:26Z" },
     { name: "wispa", language: "HTML", description: "Production-ready frontend architecture for the Wispa Ai ecosystem.", html_url: "https://github.com/codewitharyan-01/wispa", homepage: null, updated_at: "2026-08-19T17:42:25Z" },
-    { name: "smartcity", language: "PHP", description: "User, Admin, and Worker civic issue reporting system built with PHP, MySQL, HTML, CSS, JS.", html_url: "https://github.com/codewitharyan-01/smartcity", homepage: null, updated_at: "2026-08-19T17:42:24Z" },
     { name: "om-real-estate", language: "JavaScript", description: "Real estate showcase and property listing portal.", html_url: "https://github.com/codewitharyan-01/om-real-estate", homepage: "https://om-real-estate-omega.vercel.app", updated_at: "2026-08-17T18:06:04Z" },
     { name: "Exam-lens", language: "HTML", description: "Search and compare PDFs and documents efficiently.", html_url: "https://github.com/codewitharyan-01/Exam-lens", homepage: null, updated_at: "2026-05-23T15:51:59Z" },
     { name: "easyytools.com", language: "HTML", description: "Browser utility suite for everyday productivity tools.", html_url: "https://github.com/codewitharyan-01/easyytools.com", homepage: "https://codewitharyan-01.github.io/easyytools.com/", updated_at: "2026-05-14T03:58:29Z" }
