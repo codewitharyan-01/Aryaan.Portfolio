@@ -95,7 +95,60 @@ body {
   line-height: 1.5;
   overflow-x: clip;
   touch-action: pan-x pan-y;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   position: relative;
+}
+
+::selection {
+  background: rgba(0, 113, 227, 0.16);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Ultra-slim iOS-style scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.18) transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(15, 23, 42, 0.3); background-clip: content-box; }
+
+/* Balanced headings + crisp justified body copy */
+h1, h2, h3, .hero-h1, .sec-title, .spotlight-title, .story-headline, .podium-title {
+  text-wrap: balance;
+}
+
+.hero-sub,
+.hero-mode-summary,
+.story-text,
+.system-desc,
+.flow-detail,
+.spotlight-summary,
+.repo-desc,
+.honor-desc,
+.footer-sub,
+.modal-body p {
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.btn .arrow-right {
+  transition: transform 200ms var(--ease-spring);
 }
 
 a { color: inherit; text-decoration: none; }
@@ -1067,8 +1120,7 @@ img { display: block; max-width: 100%; }
   font-size: clamp(0.95rem, 1.25vw, 1.05rem);
   font-weight: 500;
   color: var(--ink-secondary);
-  max-width: 52ch;
-  line-height: 1.5;
+  line-height: 1.54;
 }
 
 .hero-sub strong { color: var(--ink); font-weight: 700; }
@@ -1354,7 +1406,7 @@ a.kpi-widget { color: inherit; }
   gap: 0.68rem;
 }
 .story-headline { font-family: var(--font-display); font-size: clamp(1.22rem, 2vw, 1.56rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.18; }
-.story-text { font-size: 0.91rem; color: var(--ink-secondary); line-height: 1.55; max-width: 60ch; }
+.story-text { font-size: 0.91rem; color: var(--ink-secondary); line-height: 1.58; }
 .story-pills-row { display: flex; flex-wrap: wrap; gap: 0.42rem; }
 .story-nav-row {
   display: flex;
@@ -2467,7 +2519,7 @@ a.kpi-widget { color: inherit; }
   color: var(--ink-tertiary);
 }
 .footer-credit { justify-self: start; }
-.footer-company { color: var(--accent); font-weight: 700; }
+.footer-company { color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
 .footer-company:hover { text-decoration: underline; }
 .footer-copy { justify-self: center; text-align: center; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 .footer-loc { justify-self: end; color: var(--ink-tertiary); }
@@ -2525,6 +2577,8 @@ a.kpi-widget { color: inherit; }
   .signal-item:hover .signal-arrow { opacity: 1; transform: translate(1.5px, -1.5px); }
   .island-act:hover { background: rgba(255, 255, 255, 0.2); }
   .fan-nav-btn:hover { background: #ffffff; color: var(--ink); }
+  .footer-nav-pill:hover { background: #ffffff; color: var(--accent); transform: translateY(-1px); }
+  .hero-mode-chip:hover { background: #ffffff; border-color: rgba(0, 113, 227, 0.24); }
 }
 
 /* ─── RESPONSIVE BREAKPOINTS ─── */
