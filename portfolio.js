@@ -1694,11 +1694,11 @@
     }
   })();
 
-  // ─── 04 · REDESIGNED CAPABILITIES (ANIMATED SVG RINGS + 2 ANGLED MARQUEES) ───
+  // ─── 04 · CAPABILITIES (ANIMATED SVG RINGS + APPLE WATCH HONEYCOMB) ───
   const capRings = $("#cap-rings");
-  const capMarqueeStage = $("#cap-marquee-stage");
-  const capMarquee1 = $("#cap-marquee-1");
-  const capMarquee2 = $("#cap-marquee-2");
+  const honeycombStage = $("#honeycomb-stage");
+  const honeycombLayer = $("#honeycomb-layer");
+  const honeycombResetBtn = $("#honeycomb-reset-btn");
   const skillPopover = $("#skill-popover");
   const ringMeta = [
     { id: 0, label: "Full-Stack & Web", pct: 92, color: "#0fa37c" },
@@ -1711,7 +1711,7 @@
     "Cybersecurity Ops (IAM / SecOps)": "IAM / SecOps",
     "Cyber Hygiene (MeitY ISEA)": "Cyber Hygiene",
     "Cloud Computing Basics": "Cloud",
-    "Linux / Network Basics": "Linux & Networks",
+    "Linux / Network Basics": "Linux & Net",
     "Git & GitHub (59+ Repos)": "Git & GitHub",
     "Remote IT Support (178h)": "IT Support",
     "Project Management (CPM)": "Project Mgmt",
@@ -1725,139 +1725,204 @@
   let selectedSkillRaw = "";
   const circ = 2 * Math.PI * 24;
 
-  function renderCapMarquees() {
-    if (!capMarquee1 || !capMarquee2 || !Array.isArray(DATA.skillsMatrix)) return;
+  // Honeycomb 2D pan + watchOS spherical lens state
+  const hc = {
+    nodes: [],
+    panX: 0,
+    panY: 0,
+    vx: 0,
+    vy: 0,
+    minX: -180,
+    maxX: 180,
+    minY: -90,
+    maxY: 90,
+    raf: null
+  };
+
+  function buildHoneycomb() {
+    if (!honeycombLayer || !Array.isArray(DATA.skillsMatrix)) return;
     const allItems = [];
     DATA.skillsMatrix.forEach((g, gi) => {
       const col = ringMeta[gi]?.color || "#0071e3";
       g.items.forEach((s) => allItems.push({ raw: s, label: shortSkill(s), color: col, gi }));
     });
-    const row1 = allItems.filter((_, i) => i % 2 === 0);
-    const row2 = allItems.filter((_, i) => i % 2 === 1);
-    const coachHtml = (it, idx) => {
-      const dim = activeCapGroup !== "all" && activeCapGroup !== it.gi ? "is-dim" : "";
-      const sel = selectedSkillRaw === it.raw ? "selected" : "";
-      const num = String(idx + 1).padStart(2, "0");
-      return `<button class="metro-coach skill-pill rubber ${dim} ${sel}" style="--car-color:${it.color};" type="button" data-cap-gi="${it.gi}" data-skill="${it.raw.replace(/"/g, "&quot;")}"><span class="coach-hvac" aria-hidden="true"></span><span class="coach-top"><span style="display:inline-flex;align-items:center;gap:0.34rem;"><span class="skill-dot" style="background:${it.color};"></span><span>${it.label}</span></span><span class="coach-num">C${num}</span></span><span class="coach-windows" aria-hidden="true"><i></i><span class="coach-doors"></span><i></i><i></i></span></button>`;
-    };
-    const buildTrain = (items, code, sub, rev) => {
-      const engine = `<div class="metro-engine ${rev ? "metro-engine-rev" : ""}" aria-hidden="true"><span class="engine-pantograph"></span><span class="engine-hvac"></span><span class="engine-beam"></span><span class="engine-headlight"></span><span class="engine-visor"></span><span class="engine-led"><span class="engine-code">${code}</span><span class="engine-sub">${sub}</span></span></div>`;
-      const cars = items.map((it, idx) => coachHtml(it, idx)).join('<span class="metro-coupler" aria-hidden="true"></span>');
-      return rev
-        ? `${cars}<span class="metro-coupler" aria-hidden="true"></span>${engine}<span class="metro-coupler" aria-hidden="true"></span>`
-        : `${engine}<span class="metro-coupler" aria-hidden="true"></span>${cars}<span class="metro-coupler" aria-hidden="true"></span>`;
-    };
-    const t1 = buildTrain(row1, "M1", "EXP", false);
-    const t2 = buildTrain(row2, "M2", "RPD", true);
-    capMarquee1.innerHTML = t1 + t1;
-    capMarquee2.innerHTML = t2 + t2;
-  }
 
-  // ─── REAL METRO TRAIN ACCELERATION / BRAKING PHYSICS ENGINE ───
-  const metroState = {
-    speedMode: "cruise",
-    hover1: false,
-    hover2: false,
-    visible: false,
-    pos1: 40,
-    pos2: null,
-    v1: 0,
-    v2: 0,
-    raf: null,
-    last: 0
-  };
+    // Staggered 7-col hexagonal honeycomb layout centered at (0, 0)
+    const cols = 7;
+    const dx = 104;
+    const dy = 90;
+    const rows = Math.ceil(allItems.length / cols);
 
-  function getMetroHalfWidth(trackEl) {
-    return trackEl ? trackEl.scrollWidth / 2 : 0;
-  }
+    honeycombLayer.innerHTML = "";
+    hc.nodes = allItems.map((it, idx) => {
+      const r = Math.floor(idx / cols);
+      const c = idx % cols;
+      const inRow = r === rows - 1 ? allItems.length - r * cols : cols;
+      const rowOffset = (r % 2 === 1 ? dx * 0.5 : 0) - ((inRow - 1) * dx) / 2;
+      const x = rowOffset + c * dx - (r % 2 === 1 ? dx * 0.25 : 0);
+      const y = (r - (rows - 1) / 2) * dy;
 
-  function paintMetroTracks() {
-    if (capMarquee1) capMarquee1.style.transform = `translate3d(${metroState.pos1.toFixed(2)}px, 0, 0)`;
-    if (capMarquee2 && metroState.pos2 !== null) capMarquee2.style.transform = `translate3d(${metroState.pos2.toFixed(2)}px, 0, 0)`;
-  }
-
-  function initMetroPositions() {
-    const hw2 = getMetroHalfWidth(capMarquee2);
-    const railW2 = capMarquee2?.parentElement?.clientWidth || 720;
-    metroState.pos1 = 36;
-    if (hw2 > 0) {
-      // Position M2 leading nose cleanly inside the right side of the station view
-      metroState.pos2 = -(hw2 - Math.min(railW2 - 28, hw2));
-    }
-    paintMetroTracks();
-  }
-
-  function stepMetro(now) {
-    if (!metroState.visible || prefersReduced) {
-      metroState.raf = null;
-      return;
-    }
-    const dt = Math.min(0.04, Math.max(0.001, (now - metroState.last) / 1000));
-    metroState.last = now;
-
-    const baseSpeed = metroState.speedMode === "express" ? 116 : metroState.speedMode === "pause" ? 0 : 52;
-    const targetV1 = metroState.hover1 ? 0 : baseSpeed;
-    const targetV2 = metroState.hover2 ? 0 : baseSpeed * 0.94;
-
-    // Smooth regenerative braking & traction motor ramp
-    const ramp1 = targetV1 === 0 ? 4.8 : 2.6;
-    const ramp2 = targetV2 === 0 ? 4.8 : 2.6;
-    metroState.v1 += (targetV1 - metroState.v1) * Math.min(1, dt * ramp1);
-    metroState.v2 += (targetV2 - metroState.v2) * Math.min(1, dt * ramp2);
-
-    const hw1 = getMetroHalfWidth(capMarquee1);
-    const hw2 = getMetroHalfWidth(capMarquee2);
-    if (hw1 > 0) {
-      metroState.pos1 -= metroState.v1 * dt;
-      if (metroState.pos1 <= -hw1) metroState.pos1 += hw1;
-    }
-    if (hw2 > 0) {
-      if (metroState.pos2 === null) initMetroPositions();
-      metroState.pos2 += metroState.v2 * dt;
-      if (metroState.pos2 >= 0) metroState.pos2 -= hw2;
-    }
-
-    paintMetroTracks();
-    metroState.raf = requestAnimationFrame(stepMetro);
-  }
-
-  function startMetroLoop() {
-    if (prefersReduced || metroState.raf || !metroState.visible) return;
-    metroState.last = performance.now();
-    metroState.raf = requestAnimationFrame(stepMetro);
-  }
-
-  if (capMarqueeStage && "IntersectionObserver" in window) {
-    const mio = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        metroState.visible = en.isIntersecting;
-        if (metroState.visible) startMetroLoop();
-      });
-    }, { threshold: 0.05 });
-    mio.observe(capMarqueeStage);
-  } else {
-    metroState.visible = true;
-  }
-
-  capMarquee1?.closest(".metro-corridor")?.addEventListener("pointerenter", () => { metroState.hover1 = true; });
-  capMarquee1?.closest(".metro-corridor")?.addEventListener("pointerleave", () => { metroState.hover1 = false; });
-  capMarquee2?.closest(".metro-corridor")?.addEventListener("pointerenter", () => { metroState.hover2 = true; });
-  capMarquee2?.closest(".metro-corridor")?.addEventListener("pointerleave", () => { metroState.hover2 = false; });
-
-  const metroSpeedSeg = $("#metro-speed-seg");
-  metroSpeedSeg?.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-speed]");
-    if (!btn || !capMarqueeStage) return;
-    haptic(6);
-    metroState.speedMode = btn.getAttribute("data-speed") || "cruise";
-    $$(".seg-btn", metroSpeedSeg).forEach((b) => {
-      const act = b === btn;
-      b.classList.toggle("active", act);
-      b.setAttribute("aria-selected", String(act));
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "watch-bubble";
+      btn.setAttribute("data-cap-gi", String(it.gi));
+      btn.setAttribute("data-skill", it.raw);
+      btn.innerHTML = `<span class="bubble-dot" style="background:${it.color};"></span><span class="bubble-label">${it.label}</span>`;
+      honeycombLayer.appendChild(btn);
+      return { el: btn, x, y, item: it };
     });
-    positionThumb(metroSpeedSeg, ".seg-thumb", btn);
+
+    const halfSpanX = (cols * dx) / 2;
+    const halfSpanY = (rows * dy) / 2;
+    hc.minX = -Math.max(80, halfSpanX - 110);
+    hc.maxX = Math.max(80, halfSpanX - 110);
+    hc.minY = -Math.max(55, halfSpanY - 75);
+    hc.maxY = Math.max(55, halfSpanY - 75);
+    paintHoneycomb();
+  }
+
+  function paintHoneycomb() {
+    if (!honeycombStage || !hc.nodes.length) return;
+    const sw = honeycombStage.clientWidth || 640;
+    const sh = honeycombStage.clientHeight || 320;
+    const cx = sw / 2;
+    const cy = sh / 2;
+    const maxR = Math.hypot(cx, cy) * 0.92;
+
+    hc.nodes.forEach((n) => {
+      const px = cx + n.x + hc.panX;
+      const py = cy + n.y + hc.panY;
+      const dist = Math.hypot(px - cx, py - cy);
+      const t = Math.min(1, dist / Math.max(120, maxR));
+      // watchOS spherical lens: center bubbles pop (1.12), edge bubbles taper (0.56)
+      const scale = 1.12 - Math.pow(t, 1.45) * 0.56;
+      const op = Math.max(0.38, 1 - Math.pow(t, 1.8) * 0.62);
+      n.el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      n.el.style.opacity = op.toFixed(3);
+      n.el.style.zIndex = String(Math.round(20 - t * 15));
+    });
+  }
+
+  function stopHcSpring() {
+    if (hc.raf) { cancelAnimationFrame(hc.raf); hc.raf = null; }
+  }
+
+  function springHoneycombTo(tx, ty, ivx = 0, ivy = 0) {
+    stopHcSpring();
+    const cx = Math.max(hc.minX, Math.min(hc.maxX, tx));
+    const cy = Math.max(hc.minY, Math.min(hc.maxY, ty));
+    if (prefersReduced) {
+      hc.panX = cx; hc.panY = cy; paintHoneycomb(); return;
+    }
+    const omega = (2 * Math.PI) / 0.42;
+    const k = omega * omega;
+    const c = 2 * 0.84 * omega;
+    hc.vx = ivx; hc.vy = ivy;
+    let last = performance.now();
+
+    function frame(now) {
+      const dt = Math.min(0.032, (now - last) / 1000);
+      last = now;
+      hc.vx += (k * (cx - hc.panX) - c * hc.vx) * dt;
+      hc.vy += (k * (cy - hc.panY) - c * hc.vy) * dt;
+      hc.panX += hc.vx * dt;
+      hc.panY += hc.vy * dt;
+      paintHoneycomb();
+      if (Math.abs(cx - hc.panX) < 0.3 && Math.abs(cy - hc.panY) < 0.3 && Math.abs(hc.vx) < 2 && Math.abs(hc.vy) < 2) {
+        hc.panX = cx; hc.panY = cy; hc.vx = 0; hc.vy = 0;
+        paintHoneycomb();
+        hc.raf = null;
+        return;
+      }
+      hc.raf = requestAnimationFrame(frame);
+    }
+    hc.raf = requestAnimationFrame(frame);
+  }
+
+  if (honeycombStage) {
+    let dragging = false, pId = null, startX = 0, startY = 0, startPanX = 0, startPanY = 0, moved = false, hist = [];
+
+    honeycombStage.addEventListener("pointerdown", (e) => {
+      if (e.button && e.button !== 0) return;
+      stopHcSpring();
+      dragging = true; moved = false; pId = e.pointerId;
+      startX = e.clientX; startY = e.clientY;
+      startPanX = hc.panX; startPanY = hc.panY;
+      hist = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
+      honeycombStage.classList.add("dragging");
+      try { honeycombStage.setPointerCapture(pId); } catch {}
+    });
+
+    honeycombStage.addEventListener("pointermove", (e) => {
+      if (!dragging || e.pointerId !== pId) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!moved && Math.hypot(dx, dy) > 7) moved = true;
+      if (!moved) return;
+
+      const rawX = startPanX + dx;
+      const rawY = startPanY + dy;
+      hc.panX = rawX < hc.minX ? hc.minX - rubberband(hc.minX - rawX, 90, 0.5)
+        : rawX > hc.maxX ? hc.maxX + rubberband(rawX - hc.maxX, 90, 0.5) : rawX;
+      hc.panY = rawY < hc.minY ? hc.minY - rubberband(hc.minY - rawY, 70, 0.5)
+        : rawY > hc.maxY ? hc.maxY + rubberband(rawY - hc.maxY, 70, 0.5) : rawY;
+      paintHoneycomb();
+
+      const now = performance.now();
+      hist.push({ x: e.clientX, y: e.clientY, t: now });
+      while (hist.length > 5 || (hist.length > 2 && now - hist[0].t > 120)) hist.shift();
+    });
+
+    function endHcDrag(e) {
+      if (!dragging || (e.pointerId !== undefined && e.pointerId !== pId)) return;
+      dragging = false;
+      honeycombStage.classList.remove("dragging");
+
+      if (!moved) {
+        const bubble = document.elementFromPoint(e.clientX, e.clientY)?.closest?.(".watch-bubble");
+        if (bubble) {
+          const node = hc.nodes.find((n) => n.el === bubble);
+          const raw = bubble.getAttribute("data-skill");
+          const wasSel = selectedSkillRaw === raw;
+          selectedSkillRaw = wasSel ? "" : raw;
+          hc.nodes.forEach((n) => n.el.classList.toggle("selected", n.item.raw === selectedSkillRaw));
+          haptic(5);
+          if (node) springHoneycombTo(-node.x, -node.y);
+          if (wasSel && skillPopover) {
+            skillPopover.hidden = true;
+          } else if (skillPopover) {
+            const label = bubble.querySelector(".bubble-label")?.textContent || raw;
+            const note = (DATA.skillEvidence && DATA.skillEvidence[raw]) || "Applied across client projects, internships, and coursework.";
+            skillPopover.innerHTML = `<strong>${label}</strong><span>${note}</span>`;
+            skillPopover.hidden = false;
+            popElement(skillPopover, 0.96, 0.3, 0.6);
+          }
+        }
+        return;
+      }
+
+      let vx = 0, vy = 0;
+      if (hist.length >= 2) {
+        const a = hist[0], b = hist[hist.length - 1];
+        const dt = (b.t - a.t) / 1000;
+        if (dt > 0.008) { vx = (b.x - a.x) / dt; vy = (b.y - a.y) / dt; }
+      }
+      // Apple exponential momentum projection
+      const decel = 0.99;
+      const projX = hc.panX + ((vx / 1000) * decel / (1 - decel)) * 0.45;
+      const projY = hc.panY + ((vy / 1000) * decel / (1 - decel)) * 0.45;
+      springHoneycombTo(projX, projY, vx * 0.35, vy * 0.35);
+    }
+
+    honeycombStage.addEventListener("pointerup", endHcDrag);
+    honeycombStage.addEventListener("pointercancel", endHcDrag);
+    window.addEventListener("resize", () => requestAnimationFrame(paintHoneycomb));
+  }
+
+  honeycombResetBtn?.addEventListener("click", () => {
+    haptic(5);
+    springHoneycombTo(0, 0);
   });
-  enableThumbScrub(metroSpeedSeg, ".seg-thumb", ".seg-btn", (el) => el.click());
 
   if (capRings && Array.isArray(DATA.skillsMatrix)) {
     capRings.innerHTML = ringMeta
@@ -1880,8 +1945,7 @@
       })
       .join("");
 
-    renderCapMarquees();
-    requestAnimationFrame(initMetroPositions);
+    buildHoneycomb();
 
     // Animate SVG progress rings smoothly once visible
     if ("IntersectionObserver" in window && !prefersReduced) {
@@ -1908,28 +1972,10 @@
       const gi = Number(card.getAttribute("data-cap-group"));
       activeCapGroup = activeCapGroup === gi ? "all" : gi;
       $$(".ring-card", capRings).forEach((c) => c.classList.toggle("active", Number(c.getAttribute("data-cap-group")) === activeCapGroup));
-      $$(".skill-pill", capMarqueeStage || document).forEach((p) => {
-        const pgi = Number(p.getAttribute("data-cap-gi"));
-        p.classList.toggle("is-dim", activeCapGroup !== "all" && pgi !== activeCapGroup);
-      });
-    });
-
-    capMarqueeStage?.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-skill]");
-      if (!btn) return;
-      const raw = btn.getAttribute("data-skill");
-      const wasSel = selectedSkillRaw === raw;
-      selectedSkillRaw = wasSel ? "" : raw;
-      $$(".skill-pill", capMarqueeStage).forEach((p) => p.classList.toggle("selected", p.getAttribute("data-skill") === selectedSkillRaw));
-      if (wasSel && skillPopover) { skillPopover.hidden = true; return; }
-      haptic(5);
-      if (skillPopover) {
-        const label = btn.textContent.trim() || raw;
-        const note = (DATA.skillEvidence && DATA.skillEvidence[raw]) || "Applied across client projects, internships, and coursework.";
-        skillPopover.innerHTML = `<strong>${label}</strong><span>${note}</span>`;
-        skillPopover.hidden = false;
-        popElement(skillPopover, 0.96, 0.3, 0.6);
-      }
+      hc.nodes.forEach((n) => n.el.classList.toggle("is-dim", activeCapGroup !== "all" && n.item.gi !== activeCapGroup));
+      const firstMatch = activeCapGroup === "all" ? null : hc.nodes.find((n) => n.item.gi === activeCapGroup);
+      if (firstMatch) springHoneycombTo(-firstMatch.x, -firstMatch.y);
+      else springHoneycombTo(0, 0);
     });
   }
 

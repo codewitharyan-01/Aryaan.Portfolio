@@ -376,7 +376,7 @@
       </div>
     </section>
 
-    <!-- 04 · REDESIGNED CAPABILITIES (ANIMATED SVG RINGS + FLOATING SKILL CLOUD) -->
+    <!-- 04 · CAPABILITIES (SVG RINGS + APPLE WATCH HONEYCOMB CLUSTER) -->
     <section id="skills" class="section">
       <div class="container">
         <div class="sec-head">
@@ -384,40 +384,14 @@
             <div class="sec-kicker">04 · Capabilities</div>
             <h2 class="sec-title">Core Stack &amp; Proficiency</h2>
           </div>
-          <div class="segmented" id="metro-speed-seg" role="tablist" aria-label="Metro Train Speed">
-            <div class="seg-thumb" aria-hidden="true"></div>
-            <button class="seg-btn active" type="button" role="tab" aria-selected="true" data-speed="cruise">Cruise</button>
-            <button class="seg-btn" type="button" role="tab" aria-selected="false" data-speed="express">Express</button>
-            <button class="seg-btn" type="button" role="tab" aria-selected="false" data-speed="pause">Pause</button>
-          </div>
+          <button class="btn btn-glass btn-sm rubber" id="honeycomb-reset-btn" type="button">Center Cluster</button>
         </div>
 
         <div class="cap-rings reveal" id="cap-rings"></div>
         <div class="glass glass-strong cap-cloud-shell reveal">
-          <div class="metro-network" id="cap-marquee-stage" aria-label="Metro transit skills marquee">
-            <div class="metro-corridor">
-              <div class="metro-line-head">
-                <span class="metro-line-badge metro-line-1"><span class="status-dot" aria-hidden="true"></span>LINE 01 · FULL-STACK &amp; AI EXPRESS</span>
-                <span class="metro-route-meta">TS / REACT ↔ AI AGENTS</span>
-              </div>
-              <div class="metro-rail-bed">
-                <div class="metro-catenary" aria-hidden="true"></div>
-                <div class="metro-signal metro-signal-left" aria-hidden="true"><span class="sig-green"></span></div>
-                <div class="metro-track marquee-left" id="cap-marquee-1"></div>
-              </div>
-            </div>
-
-            <div class="metro-corridor">
-              <div class="metro-line-head">
-                <span class="metro-line-badge metro-line-2"><span class="status-dot" aria-hidden="true"></span>LINE 02 · PYTHON · SEC · CLOUD RAPID</span>
-                <span class="metro-route-meta">PYTHON / IAM ↔ CLOUD &amp; OPS</span>
-              </div>
-              <div class="metro-rail-bed">
-                <div class="metro-catenary" aria-hidden="true"></div>
-                <div class="metro-signal metro-signal-right" aria-hidden="true"><span class="sig-amber"></span></div>
-                <div class="metro-track marquee-right" id="cap-marquee-2"></div>
-              </div>
-            </div>
+          <div class="honeycomb-stage" id="honeycomb-stage" aria-label="Interactive Apple Watch skill cluster — drag to pan, tap any bubble">
+            <div class="honeycomb-hint" aria-hidden="true">Drag to explore · Tap bubble for proof</div>
+            <div class="honeycomb-layer" id="honeycomb-layer"></div>
           </div>
           <div class="skill-popover" id="skill-popover" hidden aria-live="polite"></div>
         </div>
