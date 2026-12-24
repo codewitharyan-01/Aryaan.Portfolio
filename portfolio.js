@@ -2622,18 +2622,31 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
-  // ─── MAGNETIC FIELD / NEURAL CONSTELLATION CANVAS (60FPS, ZERO LAG) ───
+  // ─── MAGNETIC FLUX STREAMLINES CANVAS (APPLE-WEATHER STYLE, 60FPS) ───
   const bgCanvas = $("#bg-constellation");
   if (bgCanvas && !prefersReduced) {
     const ctx = bgCanvas.getContext("2d", { alpha: true });
     if (ctx) {
       let cw = 0, ch = 0, dpr = 1;
-      const nodes = [];
+      const streams = [];
       const colors = ["rgba(0, 113, 227, ", "rgba(94, 92, 230, ", "rgba(15, 163, 124, "];
-      const pointer = { x: -9999, y: -9999, active: false };
-      let scrollImpulse = 0;
+      const pointer = { x: -9999, y: -9999, active: false, pulse: 0 };
+      let scrollKick = 0;
       let lastSy = window.scrollY || 0;
+      let phase = 0;
       let bgRaf = null;
+
+      function spawnStream(s, idx) {
+        s.x = Math.random() * cw;
+        s.y = Math.random() * ch;
+        s.trail = [];
+        s.speed = 0.85 + Math.random() * 0.75;
+        s.life = 80 + Math.random() * 140;
+        s.age = Math.random() * 60;
+        s.ci = idx % colors.length;
+        s.w = 1.2 + Math.random() * 1.1;
+        return s;
+      }
 
       function resizeCanvas() {
         dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -2643,18 +2656,9 @@
         bgCanvas.height = Math.floor(ch * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const targetCount = cw < 680 ? 18 : 30;
-        while (nodes.length < targetCount) {
-          nodes.push({
-            x: Math.random() * cw,
-            y: Math.random() * ch,
-            vx: (Math.random() - 0.5) * 0.34,
-            vy: (Math.random() - 0.5) * 0.34,
-            r: 1.8 + Math.random() * 1.7,
-            ci: nodes.length % colors.length
-          });
-        }
-        if (nodes.length > targetCount) nodes.length = targetCount;
+        const targetCount = cw < 680 ? 28 : 48;
+        while (streams.length < targetCount) streams.push(spawnStream({}, streams.length));
+        if (streams.length > targetCount) streams.length = targetCount;
       }
 
       window.addEventListener("resize", resizeCanvas, { passive: true });
@@ -2665,107 +2669,88 @@
       }, { passive: true });
       window.addEventListener("pointerleave", () => { pointer.active = false; }, { passive: true });
       window.addEventListener("pointerdown", (e) => {
-        const px = e.clientX, py = e.clientY;
-        for (const n of nodes) {
-          const dx = n.x - px, dy = n.y - py;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 1 && dist < 170) {
-            const push = ((170 - dist) / 170) * 1.65;
-            n.vx += (dx / dist) * push;
-            n.vy += (dy / dist) * push;
-          }
-        }
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+        pointer.pulse = 1;
       }, { passive: true });
       window.addEventListener("scroll", () => {
         const sy = window.scrollY || 0;
-        scrollImpulse = Math.max(-1.8, Math.min(1.8, (lastSy - sy) * 0.035));
+        scrollKick = Math.max(-2.2, Math.min(2.2, (lastSy - sy) * 0.04));
         lastSy = sy;
       }, { passive: true });
 
-      function tickConstellation() {
+      function tickFlux() {
         if (document.hidden) { bgRaf = null; return; }
         ctx.clearRect(0, 0, cw, ch);
 
-        const maxDist = cw < 680 ? 115 : 140;
-        scrollImpulse *= 0.9;
+        phase += 0.0045;
+        scrollKick *= 0.9;
+        pointer.pulse *= 0.92;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
 
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
+        for (let i = 0; i < streams.length; i++) {
+          const s = streams[i];
+          s.age += 1;
+          if (s.age > s.life || s.x < -40 || s.x > cw + 40 || s.y < -40 || s.y > ch + 40) {
+            spawnStream(s, i);
+          }
+
+          // Smooth vector curl field (magnetic flux lines)
+          const nx = s.x * 0.0028;
+          const ny = s.y * 0.0028;
+          let angle = Math.sin(nx + phase) * Math.cos(ny - phase * 0.8) * Math.PI * 1.85;
+          let vx = Math.cos(angle) * s.speed;
+          let vy = Math.sin(angle) * s.speed + scrollKick * 0.55;
+
+          // Live magnetic pole deflection around pointer / tap vortex
           if (pointer.active) {
-            const dx = pointer.x - n.x;
-            const dy = pointer.y - n.y;
-            const d = Math.hypot(dx, dy);
-            if (d > 14 && d < 165) {
-              const pull = ((165 - d) / 165) * 0.022;
-              n.vx += (dx / d) * pull;
-              n.vy += (dy / d) * pull;
+            const dx = s.x - pointer.x;
+            const dy = s.y - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 8 && dist < 190) {
+              const f = (1 - dist / 190);
+              // Tangential swirl + radial tap pulse
+              vx += (-dy / dist) * f * 1.45 + (dx / dist) * f * pointer.pulse * 2.4;
+              vy += (dx / dist) * f * 1.45 + (dy / dist) * f * pointer.pulse * 2.4;
             }
           }
 
-          n.vx *= 0.988;
-          n.vy *= 0.988;
-          // Gentle minimum drift so constellation never stalls
-          if (Math.hypot(n.vx, n.vy) < 0.14) {
-            n.vx += (Math.random() - 0.5) * 0.02;
-            n.vy += (Math.random() - 0.5) * 0.02;
-          }
+          s.x += vx;
+          s.y += vy;
+          s.trail.push({ x: s.x, y: s.y });
+          if (s.trail.length > 14) s.trail.shift();
 
-          n.x += n.vx;
-          n.y += n.vy + scrollImpulse;
-
-          if (n.x < -10) n.x = cw + 10;
-          else if (n.x > cw + 10) n.x = -10;
-          if (n.y < -10) n.y = ch + 10;
-          else if (n.y > ch + 10) n.y = -10;
-        }
-
-        // Hairline magnetic field connections
-        ctx.lineWidth = 1;
-        for (let i = 0; i < nodes.length; i++) {
-          const a = nodes[i];
-          for (let j = i + 1; j < nodes.length; j++) {
-            const b = nodes[j];
-            const dist = Math.hypot(a.x - b.x, a.y - b.y);
-            if (dist < maxDist) {
-              const alpha = (1 - dist / maxDist) * 0.22;
-              ctx.strokeStyle = `${colors[a.ci]}${alpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
-              ctx.stroke();
+          if (s.trail.length > 2) {
+            const lifeAlpha = Math.sin((s.age / s.life) * Math.PI);
+            const alpha = Math.max(0.02, lifeAlpha * 0.34);
+            ctx.strokeStyle = `${colors[s.ci]}${alpha.toFixed(3)})`;
+            ctx.lineWidth = s.w;
+            ctx.beginPath();
+            ctx.moveTo(s.trail[0].x, s.trail[0].y);
+            for (let k = 1; k < s.trail.length; k++) {
+              ctx.lineTo(s.trail[k].x, s.trail[k].y);
             }
-          }
-          // Subtle pointer tether
-          if (pointer.active) {
-            const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-            if (pd < maxDist) {
-              const pAlpha = (1 - pd / maxDist) * 0.26;
-              ctx.strokeStyle = `rgba(0, 113, 227, ${pAlpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(pointer.x, pointer.y);
-              ctx.stroke();
-            }
+            ctx.stroke();
+
+            // Luminous leading tip droplet
+            ctx.fillStyle = `${colors[s.ci]}${(alpha * 1.45).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.w * 0.95, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
 
-        // Crisp glowing nodes
-        for (const n of nodes) {
-          ctx.fillStyle = `${colors[n.ci]}0.36)`;
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        bgRaf = requestAnimationFrame(tickConstellation);
+        bgRaf = requestAnimationFrame(tickFlux);
       }
 
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && !bgRaf) bgRaf = requestAnimationFrame(tickConstellation);
+        if (!document.hidden && !bgRaf) bgRaf = requestAnimationFrame(tickFlux);
       });
 
       resizeCanvas();
-      bgRaf = requestAnimationFrame(tickConstellation);
+      bgRaf = requestAnimationFrame(tickFlux);
     }
   }
 
