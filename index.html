@@ -1,66 +1,58 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="prism">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2306b6d4'/%3E%3Cstop offset='0.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23f43f5e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='28' font-weight='700' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Ccircle cx='22' cy='22' r='8' fill='%230071e3'/%3E%3Ccircle cx='42' cy='22' r='8' fill='%23d93025'/%3E%3Ccircle cx='22' cy='42' r='8' fill='%23f9ab00'/%3E%3Ccircle cx='42' cy='42' r='8' fill='%23188038'/%3E%3C/svg%3E" />
 
-  <title>Aryan Patel — Prism Engineering Studio | AI Automations, Full-Stack &amp; Security</title>
-  <meta name="title" content="Aryan Patel — Prism Engineering Studio | AI Automations, Full-Stack &amp; Security" />
-  <meta name="description" content="Creative engineering portfolio of Aryan Patel (codewitharyan-01): AI Automation systems, Full-Stack platforms, Python, Cybersecurity, Cloud Computing, Google Student Ambassador, and Times of India Ideathon Winner." />
+  <title>Aryan Patel — AI Automation, Full-Stack &amp; Security Engineering</title>
+  <meta name="title" content="Aryan Patel — AI Automation, Full-Stack &amp; Security Engineering" />
+  <meta name="description" content="Portfolio of Aryan Patel (codewitharyan-01): Final-year Computer Engineering student at SVBIT Gandhinagar, building AI automations, client websites & SEO systems, and advancing in Python, Cybersecurity & Cloud Computing." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="portfolio.css" />
 </head>
 
 <body>
-  <!-- MULTI-SPECTRUM AURORA BACKDROP -->
-  <div class="aurora-bg" aria-hidden="true">
-    <div class="aurora-orb orb-1"></div>
-    <div class="aurora-orb orb-2"></div>
-    <div class="aurora-orb orb-3"></div>
-    <div class="aurora-orb orb-4"></div>
-  </div>
-  <div class="studio-backdrop" aria-hidden="true"></div>
-
-  <!-- TOP STUDIO BAR -->
+  <!-- APPLE-STYLE FROSTED GLASS NAVIGATION -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Aryan Patel Home">
-        <span class="brand-mark">AP</span>
-        <span>
-          Aryan Patel
-          <span class="brand-sub">/ codewitharyan-01</span>
-        </span>
+        <span class="brand-dot-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>Aryan Patel</span>
       </a>
 
-      <!-- 3-SPECTRUM THEME STUDIO SWITCHER -->
-      <div class="theme-switcher" id="theme-switcher" role="group" aria-label="Switch Color Theme">
-        <button class="theme-chip active" type="button" data-theme-pick="prism" title="Aurora Prism Dark">
-          <span class="swatch" style="background:linear-gradient(135deg,#06b6d4,#a855f7,#f43f5e);"></span>
-          <span>Prism</span>
-        </button>
-        <button class="theme-chip" type="button" data-theme-pick="synth" title="Cyber Synth Neon">
-          <span class="swatch" style="background:linear-gradient(135deg,#22d3ee,#ec4899,#a3e635);"></span>
-          <span>Synth</span>
-        </button>
-        <button class="theme-chip" type="button" data-theme-pick="gallery" title="Gallery Editorial Light">
-          <span class="swatch" style="background:linear-gradient(135deg,#2563eb,#e11d48,#d97706);"></span>
-          <span>Gallery</span>
-        </button>
-      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link" href="#automations">Automations</a>
+        <a class="nav-link" href="#work">Projects</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#awards">Awards</a>
+        <a class="nav-link" href="#credentials">Credentials</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
 
       <div class="header-actions">
-        <button class="cmd-trigger" id="open-cmd-btn" type="button" aria-label="Open Command Palette">
-          <span>Command</span>
+        <button class="cmd-trigger" id="open-cmd-btn" type="button" aria-label="Open Quick Jump">
+          <span>Search</span>
           <kbd>Ctrl K</kbd>
         </button>
 
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle Light or Dark Theme" title="Toggle Theme">
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
         <button class="icon-btn hamburger-btn" id="open-drawer-btn" type="button" aria-label="Open Navigation Menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
             <line x1="4" y1="17" x2="20" y2="17"></line>
@@ -73,293 +65,202 @@
     </div>
   </header>
 
-  <!-- FLOATING STUDIO DOCK -->
-  <nav class="floating-dock" id="floating-dock" aria-label="Floating Section Dock">
-    <a class="dock-link active" href="#top">Studio</a>
-    <a class="dock-link" href="#highlights">Impact</a>
-    <a class="dock-link" href="#automations">Automations</a>
-    <a class="dock-link" href="#work">Showcase</a>
-    <a class="dock-link" href="#skills">Radar</a>
-    <a class="dock-link" href="#experience">Journey</a>
-    <a class="dock-link" href="#credentials">Vault</a>
-    <a class="dock-link" href="#contact">Hire</a>
-  </nav>
-
   <!-- MOBILE DRAWER -->
   <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
     <div>
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <span class="brand"><span class="brand-mark">AP</span> Aryan Patel</span>
+        <span class="brand"><span class="brand-dot-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></span> Aryan Patel</span>
         <button class="icon-btn" id="close-drawer-btn" type="button" aria-label="Close Menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
       <nav class="mobile-nav-list" aria-label="Mobile Navigation">
-        <a href="#highlights">01 · Impact Mosaic</a>
-        <a href="#automations">02 · AI Automations Lab</a>
-        <a href="#work">03 · Spotlight &amp; GitHub</a>
-        <a href="#skills">04 · Capability Radar</a>
-        <a href="#experience">05 · Experience &amp; Education</a>
-        <a href="#awards">06 · Awards &amp; YouTube</a>
-        <a href="#credentials">07 · Certificate Vault</a>
-        <a href="#contact">08 · Hire / Contact</a>
+        <a href="#automations">AI Automations</a>
+        <a href="#work">Selected Projects</a>
+        <a href="#skills">Technical Skills</a>
+        <a href="#experience">Experience &amp; Education</a>
+        <a href="#awards">Awards &amp; YouTube</a>
+        <a href="#credentials">Certificates</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
     <div style="display:flex;flex-direction:column;gap:0.6rem;">
-      <a class="btn btn-prism" href="assets/cv/Aryan-Patel-Software-Development-CV.pdf" target="_blank" rel="noopener">Open Latest CV</a>
+      <a class="btn btn-primary" href="assets/cv/Aryan-Patel-Software-Development-CV.pdf" target="_blank" rel="noopener">Open Resume</a>
       <button class="btn btn-ghost" id="mobile-cmd-btn" type="button">Search Portfolio</button>
     </div>
   </aside>
 
   <main id="top">
-    <!-- SPLIT MAGAZINE HERO STAGE -->
+    <!-- KEYNOTE HERO + APPLE OVERVIEW BENTO -->
     <section class="hero">
-      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-
-      <div class="container hero-grid">
-        <div class="card prism-border hero-editorial">
-          <div>
-            <div class="hero-top-meta">
-              <span class="pill pill-live"><span class="live-dot"></span>Available · Final Year (8th Sem B.E.)</span>
-              <span class="pill" id="ist-clock-pill">Gandhinagar · IST --:--</span>
-            </div>
-
-            <div class="role-ticker-line">
-              <span>// ACTIVE_PROFILE:</span>
-              <span id="role-cycle-text">AI Automation Architect</span><span class="role-cursor" aria-hidden="true"></span>
-            </div>
-
-            <h1 class="hero-h1">
-              Designing <span class="prism-text">Clever Systems</span>, AI Workflows &amp; Full-Stack Products.
-            </h1>
-
-            <p class="hero-desc">
-              I'm <strong>Aryan Patel</strong> — Computer Engineering final-semester student at <strong>SVBIT, Gandhinagar</strong> and <strong>Diploma Rank 1 (9.02 CGPA)</strong>. I engineer client websites, SEO growth engines, and <strong>AI automations</strong> (Lead Gen, Stock Algo Bots, LinkedIn Agents) using <strong>Claude, GLM &amp; Antigravity</strong> — while advancing in <strong>Python, Cybersecurity, and Cloud Computing</strong>.
-            </p>
-
-            <div class="hero-domain-chips">
-              <span class="domain-chip dc-violet">AI Automations &amp; Agents</span>
-              <span class="domain-chip dc-cyan">Full-Stack &amp; Client SEO</span>
-              <span class="domain-chip dc-emerald">Cybersecurity &amp; Cloud</span>
-              <span class="domain-chip dc-amber">Python &amp; Algo Logic</span>
-              <span class="domain-chip dc-coral">1K+ Subs · 100K+ YT Views</span>
-            </div>
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-meta-row">
+            <span class="pill pill-green"><span class="live-dot"></span>Open for Full-Time &amp; Internships · 8th Sem B.E.</span>
+            <span class="pill" id="ist-clock-pill">Gandhinagar · IST --:--</span>
           </div>
 
-          <div class="hero-cta-row">
-            <a href="#automations" class="btn btn-prism">Run AI Simulator ▶</a>
-            <a href="#work" class="btn btn-primary">Explore 59+ Repos</a>
-            <a href="#contact" class="btn btn-ghost">Hire / Connect</a>
-          </div>
+          <h1 class="hero-h1">
+            Engineering clean software, <span class="accent-word">AI automations</span>, and resilient systems.
+          </h1>
 
-          <div class="hero-metrics">
-            <div class="metric-box">
-              <div class="metric-val" id="metric-repos" style="color:var(--c-cyan);">59</div>
-              <div class="metric-lbl">GitHub Repositories</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color:var(--c-emerald);">178 hrs</div>
-              <div class="metric-lbl">Singapore IT Ops</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color:var(--c-amber);">9.02</div>
-              <div class="metric-lbl">Rank 1 Diploma CGPA</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val" style="color:var(--c-coral);">100K+</div>
-              <div class="metric-lbl">YouTube Views</div>
-            </div>
+          <p class="hero-sub">
+            I’m <strong>Aryan Patel</strong> — final-year Computer Engineering student at <strong>SVBIT, Gandhinagar</strong> and <strong>Diploma Rank 1 (9.02 CGPA)</strong>. I deliver production websites, SEO optimization, and AI workflows using <strong>Claude, GLM &amp; Antigravity</strong>, while advancing in <strong>Python, Cybersecurity, and Cloud Computing</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">Explore Selected Work</a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+            <a href="https://github.com/codewitharyan-01" target="_blank" rel="noopener" class="btn btn-ghost">GitHub (59+ Repos) ↗</a>
           </div>
         </div>
 
-        <div class="hero-side">
-          <div class="card holo-id-card">
-            <div class="profile-avatar-ring">
-              <img src="assets/aryan-github.jpg" alt="Aryan Patel portrait" class="profile-avatar" width="72" height="72" />
-            </div>
-            <div class="profile-meta">
-              <h2>Aryan Patel</h2>
-              <p>SVBIT 8th Sem · Google Student Ambassador</p>
-              <div class="profile-links-mini">
-                <a class="mini-chip" href="https://linkedin.com/in/aryan-patel-19b866324" target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a class="mini-chip" href="https://github.com/codewitharyan-01" target="_blank" rel="noopener">GitHub ↗</a>
-                <button class="mini-chip" type="button" data-copy="aryan04102001@gmail.com">Copy Email</button>
-                <a class="mini-chip" href="https://wa.me/919023668571" target="_blank" rel="noopener">WhatsApp ↗</a>
+        <!-- APPLE-STYLE INFORMATIVE BENTO OVERVIEW -->
+        <div class="bento-overview">
+          <!-- Profile Tile -->
+          <div class="bento-tile bento-profile">
+            <div class="bento-identity-row">
+              <img src="assets/aryan-github.jpg" alt="Aryan Patel" class="bento-avatar" width="68" height="68" />
+              <div>
+                <div class="bento-kicker" style="color:var(--blue);">Identity &amp; Profiles</div>
+                <h2 style="font-family:var(--font-display);font-size:1.18rem;margin-top:0.15rem;">Aryan Patel</h2>
+                <p style="font-size:0.82rem;color:var(--text-muted);">Ahmedabad / Gandhinagar · SVBIT 8th Sem</p>
               </div>
             </div>
-          </div>
-
-          <!-- INTERACTIVE TERMINAL -->
-          <div class="card terminal-card" aria-label="Interactive Portfolio Terminal">
-            <div class="terminal-chrome">
-              <div class="chrome-dots"><span></span><span></span><span></span></div>
-              <span class="mono" style="font-size:0.7rem;color:var(--text-dim);">aryan@prism-studio:~</span>
-            </div>
-            <div class="terminal-body" id="terminal-body"></div>
-            <form class="terminal-input-row" id="terminal-form">
-              <span style="color:var(--c-emerald);">❯</span>
-              <input id="terminal-input" class="terminal-input" type="text" placeholder="Type 'whoami', 'automations', 'security', 'awards'..." autocomplete="off" aria-label="Terminal Command Input" />
-            </form>
-            <div class="terminal-quick-cmds" id="terminal-quick-cmds">
-              <button class="mini-chip" type="button" data-term="whoami">whoami</button>
-              <button class="mini-chip" type="button" data-term="automations">automations</button>
-              <button class="mini-chip" type="button" data-term="security">security</button>
-              <button class="mini-chip" type="button" data-term="awards">awards</button>
-              <button class="mini-chip" type="button" data-term="clear">clear</button>
+            <p class="bento-copy">
+              Google Student Ambassador (2025 &amp; 2026), PING Network intern, 16-day Talrop Kerala trainee, and 178-hour remote IT Support intern for a Singapore-based team.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <a class="mini-chip" href="https://linkedin.com/in/aryan-patel-19b866324" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="mini-chip" href="https://github.com/codewitharyan-01" target="_blank" rel="noopener">GitHub ↗</a>
+              <button class="mini-chip" type="button" data-copy="aryan04102001@gmail.com">Copy Email</button>
+              <a class="mini-chip" href="https://wa.me/919023668571" target="_blank" rel="noopener">WhatsApp ↗</a>
             </div>
           </div>
 
-          <!-- ROLE-TAILORED CV VAULT -->
-          <div class="card cv-switcher-card" aria-label="Role-Based Resume Switcher">
+          <!-- Award Highlight Tile -->
+          <div class="bento-tile bento-award">
+            <span class="pill pill-amber" style="align-self:flex-start;">Ideathon &amp; Honors</span>
+            <div>
+              <div class="bento-big-num">₹30,000 Prize</div>
+              <p class="bento-copy" style="margin-top:0.35rem;">
+                2nd Runner-Up at <strong>Times of India &amp; Talrop Ideathon</strong>, 1st Place at Technovations SVBIT, and Govt. SSIP Startup Support for Wispa AI.
+              </p>
+            </div>
+          </div>
+
+          <!-- YouTube Creator Tile -->
+          <div class="bento-tile bento-youtube">
+            <span class="pill pill-coral" style="align-self:flex-start;">YouTube Tech</span>
+            <div>
+              <div class="bento-big-num">100K+ Views</div>
+              <p class="bento-copy" style="margin-top:0.35rem;">
+                <strong>1,000+ Subscribers</strong> learning coding, web development &amp; AI tools.
+              </p>
+            </div>
+          </div>
+
+          <!-- Career Track: Security & Cloud -->
+          <div class="bento-tile bento-security">
+            <span class="pill pill-green" style="align-self:flex-start;">Security · Cloud · Python</span>
+            <div>
+              <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;">178h Ops + MeitY ISEA + Tata IAM</div>
+              <p class="bento-copy" style="margin-top:0.35rem;">
+                Certified Cyber Hygiene Practitioner, ISEA Email Security (80%), Tata Cybersecurity Analyst simulation, and backup/recovery experience.
+              </p>
+            </div>
+          </div>
+
+          <!-- AI Automations & Client Delivery -->
+          <div class="bento-tile bento-ai">
+            <span class="pill pill-indigo" style="align-self:flex-start;">AI &amp; Client Delivery</span>
+            <div>
+              <div style="font-family:var(--font-display);font-size:1.15rem;font-weight:700;">59+ Repos &amp; AI Workflows</div>
+              <p class="bento-copy" style="margin-top:0.35rem;">
+                Built AI lead generation, stock algo trading bots, LinkedIn automations, and full client websites with technical SEO &amp; updates.
+              </p>
+            </div>
+          </div>
+
+          <!-- Role-Tailored CV Switcher -->
+          <div class="bento-tile bento-cv" aria-label="Role-Based Resume Switcher">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="section-eyebrow" style="margin:0;">Role-Tailored CV Vault</span>
+              <span class="bento-kicker" style="color:var(--blue);">Tailored Resumes</span>
               <span class="mono" style="font-size:0.71rem;color:var(--text-dim);">3 Tracks</span>
             </div>
             <div class="cv-tabs" id="cv-tabs" role="tablist"></div>
-
-            <div class="cv-detail-box" id="cv-detail-box">
-              <div class="cv-badge-line" id="cv-badge-line"></div>
-              <p class="cv-summary-text" id="cv-summary-text"></p>
+            <div>
+              <div id="cv-badge-line" class="mono" style="font-size:0.72rem;color:var(--blue);margin-bottom:0.25rem;"></div>
+              <p id="cv-summary-text" style="font-size:0.81rem;color:var(--text-muted);margin-bottom:0.4rem;"></p>
               <ul class="cv-highlights" id="cv-highlights"></ul>
             </div>
-
-            <div class="cv-actions">
-              <a id="cv-open-btn" href="assets/cv/Aryan-Patel-Software-Development-CV.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Preview PDF ↗</a>
-              <a id="cv-dl-btn" href="assets/cv/Aryan-Patel-Software-Development-CV.pdf" download class="btn btn-ghost btn-sm">Download CV</a>
+            <div style="display:flex;gap:0.5rem;margin-top:auto;">
+              <a id="cv-open-btn" href="assets/cv/Aryan-Patel-Software-Development-CV.pdf" target="_blank" rel="noopener" class="btn btn-dark btn-sm" style="flex:1;">Preview PDF ↗</a>
+              <a id="cv-dl-btn" href="assets/cv/Aryan-Patel-Software-Development-CV.pdf" download class="btn btn-ghost btn-sm" style="flex:1;">Download</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MARQUEE -->
-    <div class="track-marquee" aria-label="Core Technologies and Milestones">
-      <div class="marquee-inner">
-        <span class="marquee-item"><span class="marquee-sep"></span>TypeScript · React · PHP · MySQL</span>
-        <span class="marquee-item"><span class="marquee-sep"></span>Claude · GLM · Antigravity AI Workflows</span>
-        <span class="marquee-item"><span class="marquee-sep"></span>AI Lead Gen · Algo Trading · LinkedIn Bots</span>
-        <span class="marquee-item"><span class="marquee-sep"></span>Python · Cybersecurity · Cloud Computing</span>
-        <span class="marquee-item"><span class="marquee-sep"></span>Google Student Ambassador (2025 &amp; 2026)</span>
-        <span class="marquee-item"><span class="marquee-sep"></span>Times of India Ideathon Winner (₹30,000)</span>
-        <span class="marquee-item"><span class="marquee-sep"></span>Talrop Kerala 16-Day R&amp;D Program</span>
-        <span class="marquee-item"><span class="marquee-sep"></span>TypeScript · React · PHP · MySQL</span>
-        <span class="marquee-item"><span class="marquee-sep"></span>Claude · GLM · Antigravity AI Workflows</span>
-        <span class="marquee-item"><span class="marquee-sep"></span>AI Lead Gen · Algo Trading · LinkedIn Bots</span>
-        <span class="marquee-item"><span class="marquee-sep"></span>Python · Cybersecurity · Cloud Computing</span>
-        <span class="marquee-item"><span class="marquee-sep"></span>Google Student Ambassador (2025 &amp; 2026)</span>
-        <span class="marquee-item"><span class="marquee-sep"></span>Times of India Ideathon Winner (₹30,000)</span>
-        <span class="marquee-item"><span class="marquee-sep"></span>Talrop Kerala 16-Day R&amp;D Program</span>
-      </div>
-    </div>
-
-    <!-- 01 / MULTI-COLOR PROOF MOSAIC -->
-    <section id="highlights" class="section">
+    <!-- 01 / AI AUTOMATIONS & CLIENT SYSTEMS -->
+    <section id="automations" class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">01 / Multi-Spectrum Proof Mosaic</div>
-            <h2 class="section-title">Why Companies Hire Aryan Patel</h2>
+            <div class="section-eyebrow">01 · Automation &amp; Systems Architecture</div>
+            <h2 class="section-title">How I Engineer AI Workflows &amp; Client Solutions</h2>
           </div>
           <p class="section-lead">
-            Every claim is backed by shipped code, international remote experience, national competition prizes, and verifiable credentials.
+            Explore how I structure AI lead generation, stock market algorithmic signal logic, LinkedIn automations, and end-to-end client web &amp; SEO delivery.
           </p>
         </div>
 
-        <div class="mosaic-grid reveal">
-          <div class="card mosaic-card mc-gold">
-            <span class="mosaic-kicker" style="color:var(--c-amber);">National Recognition</span>
-            <div class="mosaic-stat">₹30,000 Winner</div>
-            <p class="mosaic-desc">2nd Runner-Up at Times of India &amp; Talrop Ideathon + 1st Place at Technovations SVBIT + Govt. SSIP Startup Support (Wispa AI).</p>
-          </div>
-
-          <div class="card mosaic-card mc-coral">
-            <span class="mosaic-kicker" style="color:var(--c-coral);">Tech Media &amp; Teaching</span>
-            <div class="mosaic-stat">1K+ Subs · 100K+ Views</div>
-            <p class="mosaic-desc">Built a YouTube tech channel past 1,000 subscribers and 1 Lakh+ views — proving clear communication and complex topic breakdown.</p>
-          </div>
-
-          <div class="card mosaic-card mc-violet">
-            <span class="mosaic-kicker" style="color:var(--c-violet);">AI Workflow Engineering</span>
-            <div class="mosaic-stat">Claude · GLM · Antigravity</div>
-            <p class="mosaic-desc">Built autonomous AI lead generation, stock market algo trading signal systems, and LinkedIn content/outreach automations.</p>
-          </div>
-
-          <div class="card mosaic-card mc-emerald">
-            <span class="mosaic-kicker" style="color:var(--c-emerald);">Security · Cloud · Python Path</span>
-            <div class="mosaic-stat">178h Remote Ops + MeitY ISEA + Tata IAM</div>
-            <p class="mosaic-desc">International remote IT support for Ascendant Globalcredit (Singapore), backup/recovery at Webito Infotech, Cyber Hygiene &amp; Email Security certified, scaling deeper into Python, SecOps, and Cloud.</p>
-          </div>
-
-          <div class="card mosaic-card mc-cyan">
-            <span class="mosaic-kicker" style="color:var(--c-cyan);">Production Delivery &amp; Leadership</span>
-            <div class="mosaic-stat">59+ GitHub Repos · Google Ambassador</div>
-            <p class="mosaic-desc">Delivered client websites, SEO optimization &amp; custom billing systems alongside Google Student Ambassador (2025 &amp; 2026), PING Network internship, and 16-day Talrop Kerala training.</p>
-          </div>
+        <div class="lab-shell reveal">
+          <div class="lab-tabs-bar" id="lab-tabs" role="tablist" aria-label="Automation Architectures"></div>
+          <div id="lab-stage" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
-    <!-- 02 / AI AUTOMATIONS & LIVE SIMULATOR LAB -->
-    <section id="automations" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-eyebrow">02 / Systems &amp; AI Automations Lab</div>
-            <h2 class="section-title">Interactive Automation Pipeline Simulator</h2>
-          </div>
-          <p class="section-lead">
-            Select a system architecture and hit <strong>Run Live Simulation</strong> to trace real-time execution across color-coded pipeline stages.
-          </p>
-        </div>
-
-        <div class="lab-layout reveal">
-          <div class="lab-sidebar" id="lab-tabs" role="tablist" aria-label="Automation Workflows"></div>
-          <div class="card prism-border lab-stage" id="lab-stage" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 / SPOTLIGHT PROJECT STAGE + GALLERY + GITHUB TELEMETRY -->
+    <!-- 02 / SELECTED WORKS & LIVE GITHUB EXPLORER -->
     <section id="work" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">03 / Featured Case Studies &amp; Open Source</div>
-            <h2 class="section-title">Interactive Product Spotlight &amp; GitHub</h2>
+            <div class="section-eyebrow">02 · Selected Works &amp; Open Source</div>
+            <h2 class="section-title">Shipped Products &amp; Client Websites</h2>
           </div>
           <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by category">
             <button class="filter-pill active" data-filter="all" type="button">All Systems</button>
             <button class="filter-pill" data-filter="fullstack" type="button">Full-Stack</button>
             <button class="filter-pill" data-filter="client" type="button">Client &amp; SEO</button>
-            <button class="filter-pill" data-filter="ai" type="button">AI &amp; Hardware</button>
+            <button class="filter-pill" data-filter="ai" type="button">AI &amp; Startup</button>
           </div>
         </div>
 
-        <!-- FEATURED SPOTLIGHT STAGE -->
-        <div class="card prism-border spotlight-stage reveal" id="spotlight-stage"></div>
-
         <div class="projects-grid reveal" id="projects-grid"></div>
 
-        <!-- LIVE GITHUB EXPLORER + MULTI-COLOR TELEMETRY -->
+        <!-- LIVE GITHUB REPOSITORY EXPLORER -->
         <div class="card github-panel reveal">
           <div class="github-toolbar">
             <div>
-              <div class="section-eyebrow" style="margin-bottom:0.2rem;">Live GitHub Telemetry · @codewitharyan-01</div>
+              <div class="section-eyebrow" style="margin-bottom:0.2rem;">GitHub Activity · @codewitharyan-01</div>
               <p style="font-size:0.86rem;color:var(--text-muted);" id="github-status-text">
                 Syncing repositories from GitHub API...
               </p>
             </div>
 
-            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;flex:1;justify-content:flex-end;">
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;flex:1;justify-content:flex-end;">
               <div class="search-input-wrap">
                 <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                <input id="repo-search" class="search-input" type="search" placeholder="Filter 59+ repos by name or topic..." aria-label="Search GitHub repositories" />
+                <input id="repo-search" class="search-input" type="search" placeholder="Search 59+ repositories..." aria-label="Search GitHub repositories" />
               </div>
 
               <div class="filter-bar" id="repo-lang-filters">
@@ -380,42 +281,33 @@
       </div>
     </section>
 
-    <!-- 04 / CAPABILITY RADAR & TECHNICAL ARSENAL -->
-    <section id="skills" class="section">
+    <!-- 03 / TECHNICAL SPECIFICATIONS & CAREER TRACK -->
+    <section id="skills" class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">04 / Engineering Radar &amp; Technical Arsenal</div>
-            <h2 class="section-title">Multi-Disciplinary Capability Polygon</h2>
+            <div class="section-eyebrow">03 · Technical Capabilities</div>
+            <h2 class="section-title">Stack, AI Tooling &amp; Career Focus</h2>
           </div>
-          <div class="filter-bar" id="radar-track-filters" role="group" aria-label="Switch Capability Radar Focus"></div>
+          <p class="section-lead">
+            Built on practical React, TypeScript, PHP, MySQL, and SEO delivery — actively expanding into <strong>Python, Cybersecurity, and Cloud Computing</strong>.
+          </p>
         </div>
 
-        <div class="skills-radar-layout reveal">
-          <div class="card prism-border radar-card">
-            <div>
-              <div class="mono" style="font-size:0.72rem;color:var(--c-cyan);font-weight:700;">DYNAMIC CAPABILITY RADAR</div>
-              <p id="radar-tagline" style="font-size:0.86rem;color:var(--text-muted);margin-top:0.3rem;"></p>
-            </div>
-            <div class="radar-svg-wrap" id="radar-svg-wrap"></div>
-            <div class="radar-axis-list" id="radar-axis-list"></div>
-          </div>
-
-          <div class="skills-bento" id="skills-bento"></div>
-        </div>
+        <div class="skills-bento reveal" id="skills-bento"></div>
       </div>
     </section>
 
-    <!-- 05 / EXPERIENCE & EDUCATION -->
+    <!-- 04 / EXPERIENCE & ACADEMIC PEDIGREE -->
     <section id="experience" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">05 / Experience &amp; Academic Pedigree</div>
-            <h2 class="section-title">Internships, Client Delivery &amp; Education</h2>
+            <div class="section-eyebrow">04 · Experience &amp; Education</div>
+            <h2 class="section-title">Internships, Client Work &amp; Academics</h2>
           </div>
           <p class="section-lead">
-            Hands-on remote and on-site engineering across Singapore, Kerala, and Ahmedabad — backed by experience letters and academic distinction.
+            Proven delivery across Singapore (remote), Kerala (16-day on-site), and Ahmedabad — backed by official experience letters and academic honors.
           </p>
         </div>
 
@@ -423,30 +315,30 @@
           <div class="timeline-list reveal" id="experience-list"></div>
 
           <div class="edu-stack reveal">
-            <div class="card prism-border edu-card">
-              <span class="pill pill-live" style="margin-bottom:0.65rem;">Current · Final Year</span>
+            <div class="card edu-card">
+              <span class="pill pill-green">Current · Final Year</span>
               <h3 class="edu-degree">B.E. in Computer Engineering</h3>
               <div class="edu-school">Shankarsinh Vaghela Bapu Institute of Technology (SVBIT), Gandhinagar</div>
               <p class="edu-detail">
-                <strong>Semester 8 (Final Year)</strong> · GTU Affiliated · Ranked among University Top 10 · Coursework in Computer Networks, Information Security, Digital Forensics &amp; Software Engineering.
+                <strong>Semester 8 (Final Year)</strong> · GTU Affiliated · University Top 10 · Coursework in Computer Networks, Information Security, Digital Forensics &amp; Software Engineering.
               </p>
             </div>
 
             <div class="card edu-card">
-              <span class="pill" style="margin-bottom:0.65rem;color:var(--c-amber);">University Rank 1 · 9.02 CGPA</span>
+              <span class="pill pill-amber">University Rank 1 · 9.02 CGPA</span>
               <h3 class="edu-degree">Diploma in Computer Engineering</h3>
               <div class="edu-school">Atul Polytechnic, Khadat · GTU</div>
               <p class="edu-detail">
-                Graduated <strong>First Class with Distinction (2019–2022)</strong>. Awarded 3 official Letters of Recommendation from Principal, Department Head, and Faculty.
+                Graduated <strong>First Class with Distinction (2019–2022)</strong>. Supported by 3 Letters of Recommendation from Principal, Department Head, and Faculty.
               </p>
             </div>
 
             <div class="card edu-card">
-              <span class="pill" style="margin-bottom:0.65rem;color:var(--c-coral);">Communication &amp; Tech Media</span>
+              <span class="pill pill-blue">Communication &amp; Media</span>
               <h3 class="edu-degree">Languages &amp; YouTube Channel</h3>
               <p class="edu-detail">
-                <strong>English</strong> (IELTS 5.5 · International remote collaboration with Singapore team) · <strong>Hindi &amp; Gujarati</strong> (Native).<br />
-                Tech YouTube Channel: <strong>1,000+ Subscribers · 100,000+ (1 Lakh+) Views</strong>.
+                <strong>English</strong> (IELTS 5.5 · Remote collaboration with Singapore team) · <strong>Hindi &amp; Gujarati</strong> (Native).<br />
+                YouTube Channel: <strong>1,000+ Subscribers · 100,000+ Views</strong>.
               </p>
             </div>
           </div>
@@ -454,16 +346,16 @@
       </div>
     </section>
 
-    <!-- 06 / RECOGNITION & LEADERSHIP -->
-    <section id="awards" class="section">
+    <!-- 05 / RECOGNITION & LEADERSHIP -->
+    <section id="awards" class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">06 / Recognition, Leadership &amp; Community</div>
-            <h2 class="section-title">Awards, Hackathons &amp; Ambassador Impact</h2>
+            <div class="section-eyebrow">05 · Recognition &amp; Leadership</div>
+            <h2 class="section-title">Awards, Hackathons &amp; Community Impact</h2>
           </div>
           <p class="section-lead">
-            Proven outside the classroom through national ideathons, government startup selection, Google campus leadership, and tech content creation.
+            National ideathon awards, government startup selection, campus leadership across 4 national programs, and technical content creation.
           </p>
         </div>
 
@@ -471,17 +363,17 @@
       </div>
     </section>
 
-    <!-- 07 / VERIFIED CREDENTIAL VAULT -->
+    <!-- 06 / VERIFIED CREDENTIAL VAULT -->
     <section id="credentials" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">07 / Verified Certificate Vault</div>
-            <h2 class="section-title">Auditable Credentials &amp; Experience Letters</h2>
+            <div class="section-eyebrow">06 · Verified Credentials</div>
+            <h2 class="section-title">Certificates &amp; Experience Letters</h2>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
-            <div class="search-input-wrap" style="min-width:210px;">
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+            <div class="search-input-wrap" style="min-width:200px;">
               <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -504,13 +396,13 @@
         <div class="card archive-drawer-box reveal">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
             <div>
-              <div class="section-eyebrow" style="margin-bottom:0.2rem;">Extended Document Register (Public Verified PDFs)</div>
+              <div class="section-eyebrow" style="margin-bottom:0.2rem;">Extended Document Register</div>
               <p style="font-size:0.86rem;color:var(--text-muted);">
-                Additional official internship completion letters, recommendation letters, cybersecurity quizzes, and SSIP startup records.
+                Additional official internship completion letters, recommendation letters, ISEA security quizzes, and SSIP startup records.
               </p>
             </div>
             <button class="btn btn-ghost btn-sm" id="toggle-archive-btn" type="button" aria-expanded="false">
-              Show All 15 Letters &amp; Reports
+              Show All 16 Documents
             </button>
           </div>
           <div class="archive-list" id="archive-list" hidden></div>
@@ -518,24 +410,24 @@
       </div>
     </section>
 
-    <!-- 08 / CONTACT -->
-    <section id="contact" class="section">
+    <!-- 07 / CONTACT -->
+    <section id="contact" class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">08 / Let's Build Together</div>
-            <h2 class="section-title">Ready to Deliver Value to Your Company</h2>
+            <div class="section-eyebrow">07 · Contact</div>
+            <h2 class="section-title">Let’s Work Together</h2>
           </div>
           <p class="section-lead">
-            Open to full-time roles, final-semester internships (Software, AI Automation, Cybersecurity, Cloud), and client web/SEO partnerships.
+            Looking for an engineering role where I can contribute full potential — across Software Development, AI Automation, Cybersecurity, or Cloud.
           </p>
         </div>
 
         <div class="contact-grid reveal">
-          <div class="card prism-border contact-info-card">
-            <h3 style="font-family:var(--font-heading);font-size:1.3rem;">Direct Channels</h3>
-            <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0.35rem;">
-              Fastest response via Email or WhatsApp. Click copy or open directly.
+          <div class="card contact-info-card">
+            <h3 style="font-family:var(--font-display);font-size:1.25rem;">Direct Contact</h3>
+            <p style="font-size:0.89rem;color:var(--text-muted);margin-top:0.35rem;">
+              Available for interviews, technical assessments, and freelance consultations.
             </p>
 
             <div class="contact-channels">
@@ -560,12 +452,12 @@
                   <div class="channel-k">Phone / WhatsApp</div>
                   <div class="channel-v">+91 90236 68571</div>
                 </div>
-                <a class="btn btn-accent btn-sm" href="https://wa.me/919023668571" target="_blank" rel="noopener">WhatsApp ↗</a>
+                <a class="btn btn-primary btn-sm" href="https://wa.me/919023668571" target="_blank" rel="noopener">WhatsApp ↗</a>
               </div>
 
               <div class="channel-row">
                 <div>
-                  <div class="channel-k">Profiles</div>
+                  <div class="channel-k">Links</div>
                   <div class="channel-v">GitHub · LinkedIn · Instagram</div>
                 </div>
                 <div style="display:flex;gap:0.4rem;">
@@ -578,9 +470,9 @@
           </div>
 
           <form class="card contact-form-card" id="inquiry-form">
-            <h3 style="font-family:var(--font-heading);font-size:1.3rem;">Smart Inquiry Composer</h3>
+            <h3 style="font-family:var(--font-display);font-size:1.25rem;">Send a Quick Brief</h3>
             <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.35rem;margin-bottom:1.1rem;">
-              Compose a structured brief and launch it directly in Email or WhatsApp.
+              Prepares a structured message directly in your Email client or WhatsApp.
             </p>
 
             <div class="form-grid">
@@ -593,7 +485,7 @@
                 <input id="inq-company" type="text" placeholder="Company or Project Name" />
               </div>
               <div class="field full">
-                <label for="inq-type">Opportunity / Service Type</label>
+                <label for="inq-type">Topic</label>
                 <select id="inq-type">
                   <option value="Full-Time / Internship Role (Software / AI / Cloud / Security)">Full-Time / Internship Role (Software / AI / Cloud / Security)</option>
                   <option value="AI Automation Workflow (Lead Gen / Algo / LinkedIn)">AI Automation Workflow (Lead Gen / Algo / LinkedIn)</option>
@@ -602,13 +494,13 @@
                 </select>
               </div>
               <div class="field full">
-                <label for="inq-msg">Brief / Role Details</label>
-                <textarea id="inq-msg" rows="4" placeholder="Share role expectations, tech stack, timeline, or project goals..." required></textarea>
+                <label for="inq-msg">Message</label>
+                <textarea id="inq-msg" rows="4" placeholder="Share role expectations, tech stack, timeline, or project details..." required></textarea>
               </div>
             </div>
 
             <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1rem;">
-              <button class="btn btn-prism" type="submit">Send via Email App ↗</button>
+              <button class="btn btn-primary" type="submit">Send via Email ↗</button>
               <button class="btn btn-ghost" id="send-wa-btn" type="button">Send via WhatsApp ↗</button>
             </div>
           </form>
@@ -621,10 +513,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Aryan Patel</strong> · Prism Engineering Studio · SVBIT Gandhinagar · © <span id="year-now">2026</span>
+        <strong>Aryan Patel</strong> · B.E. Computer Engineering (SVBIT, Gandhinagar) · © <span id="year-now">2026</span>
       </div>
       <div class="footer-links">
-        <a href="#top">Back to Top ↑</a>
+        <a href="#top">Top ↑</a>
         <a href="https://github.com/codewitharyan-01" target="_blank" rel="noopener">GitHub</a>
         <a href="https://linkedin.com/in/aryan-patel-19b866324" target="_blank" rel="noopener">LinkedIn</a>
         <a href="assets/cv/Aryan-Patel-Software-Development-CV.pdf" target="_blank" rel="noopener">Software CV</a>
@@ -634,16 +526,16 @@
     </div>
   </footer>
 
-  <!-- CASE STUDY / CREDENTIAL MODAL -->
+  <!-- MODAL -->
   <div class="modal-backdrop" id="detail-modal" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
       <div class="modal-head">
         <div>
           <div class="section-eyebrow" id="modal-eyebrow" style="margin-bottom:0.2rem;"></div>
-          <h3 id="modal-title" style="font-family:var(--font-heading);font-size:1.2rem;"></h3>
+          <h3 id="modal-title" style="font-family:var(--font-display);font-size:1.18rem;"></h3>
         </div>
         <button class="icon-btn" id="modal-close-btn" type="button" aria-label="Close Modal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -654,9 +546,9 @@
   </div>
 
   <!-- COMMAND PALETTE (Ctrl/Cmd + K) -->
-  <div class="cmd-backdrop" id="cmd-palette" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Command Palette">
+  <div class="cmd-backdrop" id="cmd-palette" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Quick Jump">
     <div class="cmd-box">
-      <input id="cmd-input" class="cmd-input" type="text" placeholder="Type a command, theme (prism/synth/gallery), project, or section..." autocomplete="off" />
+      <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to section, open CV, or toggle theme..." autocomplete="off" />
       <div class="cmd-results" id="cmd-results"></div>
     </div>
   </div>

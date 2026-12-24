@@ -1,7 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   PORTFOLIO INTERACTIVE ENGINE — Aryan Patel (Prism Studio Edition)
-   3-Spectrum Theme Studio · Floating Dock · Interactive Spotlight Stage ·
-   Constellation Canvas · CLI Terminal · SVG Radar · Pipeline Simulator
+   PORTFOLIO INTERACTIVE ENGINE — Aryan Patel
+   Apple / Google / Microsoft Inspired Clean Architecture
    ═══════════════════════════════════════════════════════════════════════ */
 
 (function () {
@@ -12,8 +11,6 @@
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   // ─── TOAST FEEDBACK ───
   const toastEl = $("#toast");
@@ -24,7 +21,7 @@
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
   }
 
   // ─── COPY HANDLERS ───
@@ -37,169 +34,28 @@
     }
   });
 
-  // ─── 3-SPECTRUM THEME STUDIO SWITCHER ───
-  const themeSwitcher = $("#theme-switcher");
-  const validThemes = ["prism", "synth", "gallery"];
+  // ─── THEME TOGGLE (FLAGSHIP LIGHT DEFAULT + OLED DARK) ───
+  const themeBtn = $("#theme-toggle");
+  const sunIcon = $("#theme-icon-sun");
+  const moonIcon = $("#theme-icon-moon");
 
   function applyTheme(theme) {
-    const next = validThemes.includes(theme) ? theme : "prism";
+    const next = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("portfolio-studio-theme", next);
-    if (themeSwitcher) {
-      $$("[data-theme-pick]", themeSwitcher).forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-theme-pick") === next);
-      });
+    localStorage.setItem("ap-theme-mode", next);
+    if (sunIcon && moonIcon) {
+      sunIcon.style.display = next === "dark" ? "block" : "none";
+      moonIcon.style.display = next === "light" ? "block" : "none";
     }
   }
 
-  applyTheme(localStorage.getItem("portfolio-studio-theme") || "prism");
+  applyTheme(localStorage.getItem("ap-theme-mode") || "light");
 
-  if (themeSwitcher) {
-    themeSwitcher.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-theme-pick]");
-      if (!btn) return;
-      const picked = btn.getAttribute("data-theme-pick");
-      applyTheme(picked);
-      showToast(`Theme: ${picked.toUpperCase()}`);
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "light" ? "dark" : "light");
     });
-  }
-
-  // ─── CURSOR SPOTLIGHT ON CARDS (POINTER-GATED) ───
-  if (finePointer) {
-    let spotRaf = null;
-    let lastEvent = null;
-    document.addEventListener("pointermove", (e) => {
-      lastEvent = e;
-      if (spotRaf) return;
-      spotRaf = requestAnimationFrame(() => {
-        const card = lastEvent.target?.closest?.(".card");
-        if (card) {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${lastEvent.clientX - rect.left}px`);
-          card.style.setProperty("--my", `${lastEvent.clientY - rect.top}px`);
-        }
-        spotRaf = null;
-      });
-    }, { passive: true });
-  }
-
-  // ─── MULTI-COLOR CONSTELLATION CANVAS ───
-  const canvas = $("#hero-canvas");
-  if (canvas && !prefersReduced) {
-    const ctx = canvas.getContext("2d");
-    let width = 0;
-    let height = 0;
-    let nodes = [];
-    const mouse = { x: -9999, y: -9999 };
-    const paletteRGB = ["6, 182, 212", "168, 85, 247", "244, 63, 94", "16, 185, 129", "245, 158, 11"];
-
-    function resizeCanvas() {
-      const hero = canvas.parentElement;
-      if (!hero) return;
-      width = hero.clientWidth;
-      height = hero.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const count = width < 700 ? 24 : 46;
-      nodes = Array.from({ length: count }, (_, i) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.42,
-        vy: (Math.random() - 0.5) * 0.42,
-        r: Math.random() * 1.8 + 1.2,
-        rgb: paletteRGB[i % paletteRGB.length]
-      }));
-    }
-
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas, { passive: true });
-
-    if (finePointer) {
-      canvas.parentElement?.addEventListener("pointermove", (e) => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-      }, { passive: true });
-      canvas.parentElement?.addEventListener("pointerleave", () => {
-        mouse.x = -9999;
-        mouse.y = -9999;
-      });
-    }
-
-    function drawConstellation() {
-      ctx.clearRect(0, 0, width, height);
-      const isGallery = document.documentElement.getAttribute("data-theme") === "gallery";
-      const alphaScale = isGallery ? 0.45 : 0.72;
-
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        a.x += a.vx;
-        a.y += a.vy;
-        if (a.x < 0 || a.x > width) a.vx *= -1;
-        if (a.y < 0 || a.y > height) a.vy *= -1;
-
-        ctx.fillStyle = `rgba(${a.rgb}, ${alphaScale})`;
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fill();
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < 135) {
-            ctx.strokeStyle = `rgba(${a.rgb}, ${(1 - dist / 135) * 0.25})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-
-        const mdist = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-        if (mdist < 170) {
-          ctx.strokeStyle = `rgba(${a.rgb}, ${(1 - mdist / 170) * 0.48})`;
-          ctx.lineWidth = 1.1;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
-        }
-      }
-      requestAnimationFrame(drawConstellation);
-    }
-    requestAnimationFrame(drawConstellation);
-  }
-
-  // ─── ROLE TYPE-CYCLE ───
-  const roleEl = $("#role-cycle-text");
-  if (roleEl && Array.isArray(DATA.heroRoles) && !prefersReduced) {
-    let rIdx = 0;
-    let cIdx = DATA.heroRoles[0].length;
-    let deleting = false;
-
-    setInterval(() => {
-      const target = DATA.heroRoles[rIdx];
-      if (!deleting) {
-        if (cIdx < target.length) {
-          cIdx++;
-          roleEl.textContent = target.slice(0, cIdx);
-        } else {
-          deleting = true;
-        }
-      } else {
-        if (cIdx > 0) {
-          cIdx--;
-          roleEl.textContent = target.slice(0, cIdx);
-        } else {
-          deleting = false;
-          rIdx = (rIdx + 1) % DATA.heroRoles.length;
-        }
-      }
-    }, 90);
   }
 
   // ─── LIVE IST CLOCK ───
@@ -224,95 +80,9 @@
   const yearEl = $("#year-now");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // ─── INTERACTIVE TERMINAL ───
-  const termBody = $("#terminal-body");
-  const termForm = $("#terminal-form");
-  const termInput = $("#terminal-input");
-  const termQuick = $("#terminal-quick-cmds");
-
-  const termResponses = {
-    help: [
-      "Commands: whoami · automations · security · awards · projects · theme <prism|synth|gallery> · clear"
-    ],
-    whoami: [
-      "Aryan Patel (8th Sem B.E. CE @ SVBIT Gandhinagar) · Diploma Rank 1 (9.02 CGPA)",
-      "Stack: TypeScript, React, PHP, MySQL, Python · AI: Claude, GLM, Antigravity"
-    ],
-    automations: [
-      "Built AI Lead Gen pipelines, Stock Market Algo Signal bots & LinkedIn Agents.",
-      "Jump to #automations to run the live color-coded pipeline simulation."
-    ],
-    security: [
-      "Track: Python · Cybersecurity Ops · Cloud Infrastructure",
-      "Verified: MeitY ISEA Cyber Hygiene, Email Security (80%), Tata & Forage IAM Sim."
-    ],
-    awards: [
-      "2nd Runner-Up @ Times of India & Talrop Ideathon (INR 30,000 Prize)",
-      "1st Place Technovations · SSIP Startup Selection (Wispa AI) · 100K+ YT Views"
-    ],
-    projects: [
-      "59+ public GitHub repos: NearKart, ForbTech, Wispa AI, Community OS, Smart City."
-    ]
-  };
-
-  function printTerminal(cmd, lines) {
-    if (!termBody) return;
-    if (cmd) {
-      termBody.insertAdjacentHTML("beforeend", `<div class="term-line"><span class="term-cmd">❯ ${cmd}</span></div>`);
-    }
-    lines.forEach((line) => {
-      termBody.insertAdjacentHTML("beforeend", `<div class="term-line term-out">${line}</div>`);
-    });
-    termBody.scrollTop = termBody.scrollHeight;
-  }
-
-  function runTerminalCmd(raw) {
-    const cmd = raw.trim().toLowerCase();
-    if (!cmd) return;
-    if (cmd === "clear") {
-      if (termBody) termBody.innerHTML = "";
-      printTerminal(null, ["Console cleared. Type 'help' for commands."]);
-      return;
-    }
-    if (cmd.startsWith("theme")) {
-      const arg = cmd.split(/\s+/)[1];
-      const next = validThemes.includes(arg)
-        ? arg
-        : validThemes[(validThemes.indexOf(document.documentElement.getAttribute("data-theme")) + 1) % validThemes.length];
-      applyTheme(next);
-      printTerminal(cmd, [`Switched studio theme -> ${next.toUpperCase()}`]);
-      return;
-    }
-    const resp = termResponses[cmd] || [
-      `Unknown command '${cmd}'. Try: whoami, automations, security, awards, projects, theme, clear`
-    ];
-    printTerminal(cmd, resp);
-  }
-
-  if (termBody) {
-    printTerminal(null, [
-      "<span class='term-accent'>[PRISM_STUDIO]</span> Aryan Patel Engineering Console",
-      "8th Sem B.E. CE · 59+ Repos · Type <span class='term-cmd'>help</span> or click a chip below."
-    ]);
-  }
-  if (termForm) {
-    termForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!termInput) return;
-      runTerminalCmd(termInput.value);
-      termInput.value = "";
-    });
-  }
-  if (termQuick) {
-    termQuick.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-term]");
-      if (btn) runTerminalCmd(btn.getAttribute("data-term"));
-    });
-  }
-
-  // ─── SCROLL RAIL & FLOATING DOCK ACTIVE LINK ───
+  // ─── SCROLL PROGRESS & ACTIVE NAV ───
   const scrollFill = $("#scroll-rail-fill");
-  const dockLinks = $$("#floating-dock .dock-link");
+  const navLinks = $$(".nav-link");
   const sections = $$("main section[id]");
   let scrollTicking = false;
 
@@ -325,16 +95,14 @@
       const ratio = max > 0 ? Math.min(1, Math.max(0, top / max)) : 0;
       if (scrollFill) scrollFill.style.transform = `scaleX(${ratio})`;
 
-      let activeId = "top";
+      let activeId = "";
       for (const sec of sections) {
-        if (sec.id && top >= sec.offsetTop - 180) activeId = sec.id;
+        if (top >= sec.offsetTop - 160) activeId = sec.id;
       }
-      if (top < 240) activeId = "top";
-
-      dockLinks.forEach((link) => {
+      for (const link of navLinks) {
         const href = link.getAttribute("href") || "";
-        link.classList.toggle("active", href === `#${activeId}`);
-      });
+        link.classList.toggle("active", activeId && href === `#${activeId}`);
+      }
       scrollTicking = false;
     });
   }
@@ -410,7 +178,7 @@
     renderCVSwitcher("software");
   }
 
-  // ─── AI AUTOMATIONS LAB & LIVE PIPELINE SIMULATOR ───
+  // ─── AI AUTOMATIONS & CLIENT SYSTEMS (TABBED ARCHITECTURE) ───
   const labTabsEl = $("#lab-tabs");
   const labStageEl = $("#lab-stage");
   let simTimer = null;
@@ -430,27 +198,23 @@
 
     labTabsEl.innerHTML = DATA.automations
       .map(
-        (item) => `
-        <button class="lab-tab-btn ${item.id === activeId ? "active" : ""}" type="button" role="tab" aria-selected="${item.id === activeId}" data-auto="${item.id}">
-          <div class="lab-tab-tag">${item.tag}</div>
-          <div class="lab-tab-title">${item.tabLabel}</div>
-        </button>`
+        (item) => `<button class="lab-tab-pill ${item.id === activeId ? "active" : ""}" type="button" role="tab" aria-selected="${item.id === activeId}" data-auto="${item.id}">${item.tabLabel}</button>`
       )
       .join("");
 
     const active = DATA.automations.find((a) => a.id === activeId) || DATA.automations[0];
 
     labStageEl.innerHTML = `
-      <div>
-        <div class="lab-stage-topbar">
-          <span class="pill">${active.tag}</span>
-          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-            <button class="btn btn-prism btn-sm" type="button" id="run-sim-btn">▶ Run Live Simulation</button>
-            <a href="#contact" class="btn btn-ghost btn-sm">Request Similar System →</a>
-          </div>
+      <div class="lab-stage-head">
+        <div>
+          <span class="pill pill-blue">${active.tag}</span>
+          <h3 class="lab-stage-title">${active.title}</h3>
+          <p class="lab-stage-desc">${active.summary}</p>
         </div>
-        <h3 class="lab-stage-title">${active.title}</h3>
-        <p class="lab-stage-desc">${active.summary}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <button class="btn btn-primary btn-sm" type="button" id="run-sim-btn">Run Pipeline Demo</button>
+          <a href="#contact" class="btn btn-ghost btn-sm">Discuss Similar Build →</a>
+        </div>
       </div>
 
       <div class="lab-metrics-row">
@@ -481,13 +245,13 @@
           .join("")}
       </div>
 
-      <div class="lab-payload-wrap">
-        <div class="lab-payload-head">
-          <span>Execution Trace · ${active.sampleLabel}</span>
-          <button class="mini-chip" type="button" data-toggle-payload>Hide Trace</button>
+      <div class="trace-toggle-wrap">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+          <span class="mono" style="font-size:0.74rem;color:var(--text-dim);">Technical Payload · ${active.sampleLabel}</span>
+          <button class="mini-chip" type="button" data-toggle-payload>Show Payload Trace</button>
         </div>
         <div class="sim-stream-box" id="sim-stream-box" hidden></div>
-        <pre class="lab-payload-pre"><code>${active.samplePayload}</code></pre>
+        <pre class="lab-payload-pre" id="lab-payload-pre" hidden><code>${active.samplePayload}</code></pre>
       </div>
     `;
   }
@@ -497,6 +261,8 @@
     const active = DATA.automations.find((a) => a.id === currentAutoId);
     const nodes = $$("#pipeline-nodes .pipeline-node");
     const streamBox = $("#sim-stream-box");
+    const pre = $("#lab-payload-pre");
+    const toggleBtn = $("[data-toggle-payload]", labStageEl);
     const runBtn = $("#run-sim-btn");
     if (!active || !nodes.length || !streamBox) return;
 
@@ -507,7 +273,9 @@
     });
     streamBox.removeAttribute("hidden");
     streamBox.innerHTML = "";
-    if (runBtn) runBtn.textContent = "Running Pipeline...";
+    if (pre) pre.removeAttribute("hidden");
+    if (toggleBtn) toggleBtn.textContent = "Hide Payload Trace";
+    if (runBtn) runBtn.textContent = "Running...";
 
     let idx = 0;
     function stepTick() {
@@ -521,7 +289,7 @@
 
       if (idx >= nodes.length) {
         clearSimTimer();
-        if (runBtn) runBtn.textContent = "▶ Re-run Simulation";
+        if (runBtn) runBtn.textContent = "Run Demo Again";
         return;
       }
 
@@ -537,7 +305,7 @@
     }
 
     stepTick();
-    simTimer = setInterval(stepTick, 550);
+    simTimer = setInterval(stepTick, 500);
   }
 
   if (labTabsEl) {
@@ -556,55 +324,22 @@
       }
       const toggle = e.target.closest("[data-toggle-payload]");
       if (!toggle) return;
-      const pre = labStageEl.querySelector(".lab-payload-pre");
+      const pre = $("#lab-payload-pre", labStageEl);
       if (!pre) return;
       const hidden = pre.hasAttribute("hidden");
       if (hidden) {
         pre.removeAttribute("hidden");
-        toggle.textContent = "Hide Trace";
+        toggle.textContent = "Hide Payload Trace";
       } else {
         pre.setAttribute("hidden", "");
-        toggle.textContent = "Show Trace";
+        toggle.textContent = "Show Payload Trace";
       }
     });
   }
 
-  // ─── SPOTLIGHT PROJECT STAGE + GALLERY ───
-  const spotlightStage = $("#spotlight-stage");
+  // ─── FEATURED PROJECTS ───
   const projectsGrid = $("#projects-grid");
   const projectFilters = $("#project-filters");
-  let activeSpotlightId = DATA.featuredProjects[0].id;
-
-  function renderSpotlight(projectId) {
-    if (!spotlightStage) return;
-    const p = DATA.featuredProjects.find((x) => x.id === projectId) || DATA.featuredProjects[0];
-    activeSpotlightId = p.id;
-
-    spotlightStage.innerHTML = `
-      <div class="spotlight-frame">
-        <div class="browser-chrome">
-          <div class="chrome-dots"><span></span><span></span><span></span></div>
-          <span class="browser-url">${p.domain}</span>
-        </div>
-        <img class="spotlight-img" src="${p.image}" alt="${p.title} spotlight preview" />
-      </div>
-      <div style="display:flex;flex-direction:column;gap:0.75rem;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-          <span class="pill" style="color:var(--c-cyan);">${p.categoryLabel}</span>
-          <span class="mono" style="font-size:0.74rem;color:var(--text-dim);">SPOTLIGHT · ${p.year}</span>
-        </div>
-        <h3 style="font-family:var(--font-display);font-size:clamp(1.3rem,2.3vw,1.75rem);line-height:1.15;">${p.title}</h3>
-        <p style="font-size:0.9rem;color:var(--text-muted);">${p.summary}</p>
-        <div class="project-outcome">${p.outcome}</div>
-        <div class="tag-row">${p.stack.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.25rem;">
-          <button class="btn btn-primary btn-sm" type="button" data-project-id="${p.id}">Deep-Dive Architecture</button>
-          ${p.liveUrl ? `<a class="btn btn-accent btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener">Open Live Site ↗</a>` : ""}
-          <a class="btn btn-ghost btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener">GitHub Repo ↗</a>
-        </div>
-      </div>
-    `;
-  }
 
   function renderProjects(filter = "all") {
     if (!projectsGrid) return;
@@ -613,18 +348,10 @@
         ? DATA.featuredProjects
         : DATA.featuredProjects.filter((p) => p.category === filter);
 
-    if (items.length && !items.some((x) => x.id === activeSpotlightId)) {
-      renderSpotlight(items[0].id);
-    }
-
     projectsGrid.innerHTML = items
       .map(
-        (p) => `
-      <article class="card project-card">
-        <div class="browser-chrome">
-          <div class="chrome-dots"><span></span><span></span><span></span></div>
-          <span class="browser-url">${p.domain || p.repoUrl.replace("https://", "")}</span>
-        </div>
+        (p, idx) => `
+      <article class="card project-card ${filter === "all" && idx === 0 ? "featured-wide" : ""}">
         <div class="project-thumb-wrap">
           <img class="project-thumb" src="${p.image}" alt="${p.title} preview" loading="lazy" />
           <span class="project-year-badge">${p.year}</span>
@@ -633,15 +360,15 @@
           <div class="project-cat">${p.categoryLabel}</div>
           <h3 class="project-title">${p.title}</h3>
           <p class="project-summary">${p.summary}</p>
-          ${p.outcome ? `<div class="project-outcome">${p.outcome}</div>` : ""}
+          ${p.outcome ? `<div class="project-outcome">✓ ${p.outcome}</div>` : ""}
           <div class="tag-row">
             ${p.stack.map((t) => `<span class="tag">${t}</span>`).join("")}
           </div>
           <div class="project-footer">
-            <button class="btn btn-ghost btn-sm" type="button" data-spotlight-id="${p.id}">Focus Stage</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-project-id="${p.id}">Case Study</button>
             <div style="display:flex;gap:0.42rem;">
-              <button class="btn btn-primary btn-sm" type="button" data-project-id="${p.id}">Details</button>
-              ${p.liveUrl ? `<a class="btn btn-accent btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener">Live ↗</a>` : ""}
+              ${p.liveUrl ? `<a class="btn btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener">Live ↗</a>` : ""}
+              <a class="btn btn-ghost btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener">Code ↗</a>
             </div>
           </div>
         </div>
@@ -659,7 +386,6 @@
       renderProjects(btn.getAttribute("data-filter"));
     });
   }
-  renderSpotlight(DATA.featuredProjects[0].id);
   renderProjects("all");
 
   // ─── MODAL SYSTEM ───
@@ -714,23 +440,23 @@
       <div class="modal-case-grid">
         <div>
           <img src="${p.image}" alt="${p.title}" style="width:100%;border-radius:14px;border:1px solid var(--border);margin-bottom:0.9rem;max-height:260px;object-fit:cover;object-position:top;" />
-          ${p.outcome ? `<div class="project-outcome" style="margin-bottom:0.9rem;">${p.outcome}</div>` : ""}
+          ${p.outcome ? `<div class="project-outcome" style="margin-bottom:0.9rem;">✓ ${p.outcome}</div>` : ""}
           <div class="tag-row" style="margin-bottom:1rem;">
             ${p.stack.map((s) => `<span class="tag">${s}</span>`).join("")}
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
-            ${p.liveUrl ? `<a class="btn btn-accent btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener">Open Live Deployment ↗</a>` : ""}
-            <a class="btn btn-primary btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener">Inspect Source ↗</a>
+            ${p.liveUrl ? `<a class="btn btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener">Open Live Site ↗</a>` : ""}
+            <a class="btn btn-ghost btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener">View on GitHub ↗</a>
           </div>
         </div>
         <div style="display:grid;gap:0.8rem;">
           <p style="color:var(--text-muted);font-size:0.92rem;">${p.summary}</p>
-          <div style="padding:0.95rem;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">
-            <div class="mono" style="font-size:0.7rem;color:var(--c-amber);margin-bottom:0.25rem;">PROBLEM SOLVED</div>
+          <div style="padding:0.95rem;border-radius:12px;background:var(--surface-alt);border:1px solid var(--border);">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--amber);margin-bottom:0.25rem;text-transform:uppercase;">Problem</div>
             <p style="font-size:0.88rem;color:var(--text-muted);">${p.problem}</p>
           </div>
-          <div style="padding:0.95rem;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">
-            <div class="mono" style="font-size:0.7rem;color:var(--c-cyan);margin-bottom:0.25rem;">ENGINEERING ARCHITECTURE</div>
+          <div style="padding:0.95rem;border-radius:12px;background:var(--surface-alt);border:1px solid var(--border);">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--blue);margin-bottom:0.25rem;text-transform:uppercase;">Architecture</div>
             <p style="font-size:0.88rem;color:var(--text-muted);">${p.architecture}</p>
           </div>
         </div>
@@ -746,22 +472,16 @@
       `${c.issuer} · ${c.date}`,
       c.title,
       `
-      <img src="${c.preview}" alt="${c.title}" style="width:100%;border-radius:14px;border:1px solid var(--border);margin-bottom:1rem;background:var(--surface-2);" />
+      <img src="${c.preview}" alt="${c.title}" style="width:100%;border-radius:14px;border:1px solid var(--border);margin-bottom:1rem;background:var(--surface-alt);" />
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.85rem;">
         <div class="mono" style="font-size:0.78rem;color:var(--text-muted);">Credential Ref: ${c.credentialId}</div>
-        <a class="btn btn-prism" href="${encodeURI(c.pdf)}" target="_blank" rel="noopener">Open Official PDF ↗</a>
+        <a class="btn btn-primary btn-sm" href="${encodeURI(c.pdf)}" target="_blank" rel="noopener">Open Official PDF ↗</a>
       </div>
       `
     );
   }
 
   document.addEventListener("click", (e) => {
-    const spotBtn = e.target.closest("[data-spotlight-id]");
-    if (spotBtn) {
-      renderSpotlight(spotBtn.getAttribute("data-spotlight-id"));
-      spotlightStage?.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "nearest" });
-      return;
-    }
     const projBtn = e.target.closest("[data-project-id]");
     if (projBtn) {
       openProjectModal(projBtn.getAttribute("data-project-id"));
@@ -773,21 +493,20 @@
     }
   });
 
-  // ─── LIVE GITHUB TELEMETRY & EXPLORER ───
+  // ─── GITHUB EXPLORER ───
   const reposGrid = $("#repos-grid");
   const repoSearch = $("#repo-search");
   const repoLangFilters = $("#repo-lang-filters");
   const githubStatusText = $("#github-status-text");
-  const metricReposEl = $("#metric-repos");
   const langBarEl = $("#lang-telemetry-bar");
   const langLegendEl = $("#lang-legend");
 
   const langColors = {
-    TypeScript: "#3b82f6",
-    JavaScript: "#f59e0b",
-    HTML: "#10b981",
-    CSS: "#06b6d4",
-    PHP: "#a855f7"
+    TypeScript: "#0071e3",
+    JavaScript: "#f9ab00",
+    HTML: "#188038",
+    CSS: "#5e5ce6",
+    PHP: "#d93025"
   };
 
   let allRepos = DATA.githubFallbackRepos.slice();
@@ -809,7 +528,7 @@
     langBarEl.innerHTML = sorted
       .map(([lang, cnt]) => {
         const pct = ((cnt / total) * 100).toFixed(1);
-        const col = langColors[lang] || "#64748b";
+        const col = langColors[lang] || "#86868b";
         return `<div style="width:${pct}%;background:${col};" title="${lang}: ${pct}%"></div>`;
       })
       .join("");
@@ -817,7 +536,7 @@
     langLegendEl.innerHTML = sorted
       .map(([lang, cnt]) => {
         const pct = Math.round((cnt / total) * 100);
-        const col = langColors[lang] || "#64748b";
+        const col = langColors[lang] || "#86868b";
         return `<span><i class="lang-dot" style="background:${col};"></i>${lang} ${pct}% (${cnt})</span>`;
       })
       .join("");
@@ -893,12 +612,9 @@
       const reposData = await reposRes.json();
       if (Array.isArray(reposData) && reposData.length > 0) {
         allRepos = reposData;
-        if (metricReposEl && userData.public_repos) {
-          metricReposEl.textContent = `${userData.public_repos}`;
-        }
         if (githubStatusText) {
           const liveCount = reposData.filter((r) => r.homepage && r.homepage.trim()).length;
-          githubStatusText.textContent = `Live synced from GitHub API · ${userData.public_repos || reposData.length} public repos · ${liveCount} deployed links.`;
+          githubStatusText.textContent = `Synced from GitHub · ${userData.public_repos || reposData.length} public repositories · ${liveCount} live deployments.`;
         }
         renderLanguageTelemetry(allRepos);
         renderRepos();
@@ -910,105 +626,8 @@
     }
   })();
 
-  // ─── INTERACTIVE PRISMATIC SVG CAPABILITY RADAR ───
-  const radarFiltersEl = $("#radar-track-filters");
-  const radarSvgWrap = $("#radar-svg-wrap");
-  const radarTagline = $("#radar-tagline");
-  const radarAxisList = $("#radar-axis-list");
+  // ─── SKILLS MATRIX ───
   const skillsBento = $("#skills-bento");
-
-  function buildRadarSVG(axes) {
-    const cx = 160;
-    const cy = 150;
-    const maxR = 104;
-    const n = axes.length;
-    const dotColors = ["#06b6d4", "#a855f7", "#f43f5e", "#10b981", "#f59e0b", "#3b82f6"];
-
-    const getPoint = (idx, ratio) => {
-      const angle = (Math.PI * 2 * idx) / n - Math.PI / 2;
-      return [cx + Math.cos(angle) * maxR * ratio, cy + Math.sin(angle) * maxR * ratio];
-    };
-
-    const rings = [0.25, 0.5, 0.75, 1].map((r) => {
-      const pts = axes.map((_, i) => getPoint(i, r).map((v) => v.toFixed(1)).join(",")).join(" ");
-      return `<polygon points="${pts}" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="${r < 1 ? "3 3" : "none"}" />`;
-    });
-
-    const spokes = axes.map((_, i) => {
-      const [x, y] = getPoint(i, 1);
-      return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="1" />`;
-    });
-
-    const dataPts = axes.map((ax, i) => getPoint(i, ax.score / 100));
-    const polyStr = dataPts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ");
-
-    const dots = dataPts.map(([x, y], i) =>
-      `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.6" fill="${dotColors[i % dotColors.length]}" stroke="var(--surface)" stroke-width="1.8" />`
-    );
-
-    const labels = axes.map((ax, i) => {
-      const [lx, ly] = getPoint(i, 1.21);
-      return `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">${ax.label}</text>`;
-    });
-
-    return `
-      <svg viewBox="0 0 320 300" width="100%" role="img" aria-label="Capability Radar Chart">
-        <defs>
-          <linearGradient id="radarPrismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="var(--c-cyan)" stop-opacity="0.38" />
-            <stop offset="50%" stop-color="var(--c-violet)" stop-opacity="0.34" />
-            <stop offset="100%" stop-color="var(--c-coral)" stop-opacity="0.34" />
-          </linearGradient>
-          <linearGradient id="radarStrokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="var(--c-cyan)" />
-            <stop offset="50%" stop-color="var(--c-violet)" />
-            <stop offset="100%" stop-color="var(--c-coral)" />
-          </linearGradient>
-        </defs>
-        ${rings.join("")}
-        ${spokes.join("")}
-        <polygon points="${polyStr}" fill="url(#radarPrismGrad)" stroke="url(#radarStrokeGrad)" stroke-width="2.2" />
-        ${dots.join("")}
-        ${labels.join("")}
-      </svg>
-    `;
-  }
-
-  function renderRadar(trackId = "balanced") {
-    const track = DATA.radarTracks.find((t) => t.id === trackId) || DATA.radarTracks[0];
-    if (radarFiltersEl) {
-      radarFiltersEl.innerHTML = DATA.radarTracks
-        .map(
-          (t) => `<button class="filter-pill ${t.id === track.id ? "active" : ""}" type="button" data-radar="${t.id}">${t.label}</button>`
-        )
-        .join("");
-    }
-    if (radarTagline) radarTagline.textContent = track.tagline;
-    if (radarSvgWrap) radarSvgWrap.innerHTML = buildRadarSVG(track.axes);
-    if (radarAxisList) {
-      radarAxisList.innerHTML = track.axes
-        .map(
-          (ax) => `
-        <div class="radar-axis-item">
-          <div class="radar-axis-top">
-            <span>${ax.label}</span>
-            <span style="color:var(--c-cyan);">${ax.score}%</span>
-          </div>
-          <div class="radar-axis-proof">${ax.proof}</div>
-        </div>`
-        )
-        .join("");
-    }
-  }
-
-  if (radarFiltersEl) {
-    radarFiltersEl.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-radar]");
-      if (btn) renderRadar(btn.getAttribute("data-radar"));
-    });
-    renderRadar("balanced");
-  }
-
   if (skillsBento) {
     skillsBento.innerHTML = DATA.skillsMatrix
       .map(
@@ -1016,7 +635,7 @@
       <div class="card skill-box">
         <div class="skill-box-head">
           <h3 class="skill-box-title">${group.group}</h3>
-          <span class="pill">${group.items.length}</span>
+          <span class="pill">${group.items.length} skills</span>
         </div>
         <div class="skill-chips">
           ${group.items
@@ -1067,7 +686,7 @@
         (a) => `
       <article class="card award-card">
         <div>
-          <span class="award-pill">${a.highlight}</span>
+          <span class="pill pill-amber">${a.highlight}</span>
           <h3 class="award-title" style="margin-top:0.75rem;">${a.title}</h3>
           <div class="award-org" style="margin-top:0.25rem;">${a.org} · ${a.date}</div>
           <p class="award-desc" style="margin-top:0.55rem;">${a.desc}</p>
@@ -1077,7 +696,7 @@
             ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${a.certId}">View Certificate</button>`
             : a.docUrl
             ? `<a class="btn btn-ghost btn-sm" href="${encodeURI(a.docUrl)}" target="_blank" rel="noopener">${a.docLabel || "Open Proof ↗"}</a>`
-            : `<span class="mono" style="font-size:0.72rem;color:var(--c-coral);">${a.statusText || "Verified Record"}</span>`
+            : `<span style="font-size:0.75rem;font-weight:600;color:var(--green);">${a.statusText || "Verified"}</span>`
         }
       </article>`
       )
@@ -1165,11 +784,11 @@
       if (isHidden) {
         archiveList.removeAttribute("hidden");
         archiveBtn.setAttribute("aria-expanded", "true");
-        archiveBtn.textContent = "Hide Extended Register";
+        archiveBtn.textContent = "Hide Documents";
       } else {
         archiveList.setAttribute("hidden", "");
         archiveBtn.setAttribute("aria-expanded", "false");
-        archiveBtn.textContent = `Show All ${DATA.additionalCredentials.length} Letters & Reports`;
+        archiveBtn.textContent = `Show All ${DATA.additionalCredentials.length} Documents`;
       }
     });
   }
@@ -1201,7 +820,7 @@
     sendWaBtn.addEventListener("click", () => {
       const msg = ($("#inq-msg")?.value || "").trim();
       if (!msg) {
-        showToast("Please add brief details first.");
+        showToast("Please enter a short message first.");
         $("#inq-msg")?.focus();
         return;
       }
@@ -1218,22 +837,18 @@
   const mobileCmdBtn = $("#mobile-cmd-btn");
 
   const cmdActions = [
-    { label: "Switch Theme: Aurora Prism (Multi-Color)", sub: "Theme", run: () => applyTheme("prism") },
-    { label: "Switch Theme: Cyber Synth (Neon)", sub: "Theme", run: () => applyTheme("synth") },
-    { label: "Switch Theme: Gallery Editorial (Light)", sub: "Theme", run: () => applyTheme("gallery") },
-    { label: "Jump to Proof Mosaic", sub: "Section 01", run: () => location.hash = "#highlights" },
-    { label: "Jump to AI Automations & Simulator", sub: "Section 02", run: () => location.hash = "#automations" },
-    { label: "Jump to Spotlight Showcase & GitHub", sub: "Section 03", run: () => location.hash = "#work" },
-    { label: "Jump to Capability Radar & Skills", sub: "Section 04", run: () => location.hash = "#skills" },
-    { label: "Jump to Experience & Education", sub: "Section 05", run: () => location.hash = "#experience" },
-    { label: "Jump to Awards & YouTube", sub: "Section 06", run: () => location.hash = "#awards" },
-    { label: "Jump to Verified Certificate Vault", sub: "Section 07", run: () => location.hash = "#credentials" },
-    { label: "Jump to Contact & Inquiry", sub: "Section 08", run: () => location.hash = "#contact" },
-    { label: "Run AI Lead Gen Simulation", sub: "Simulator", run: () => { location.hash = "#automations"; renderAutomationLab("lead-gen"); setTimeout(runPipelineSimulation, 150); } },
-    { label: "Open Software Development CV (PDF)", sub: "CV Track", run: () => window.open("assets/cv/Aryan-Patel-Software-Development-CV.pdf", "_blank", "noopener") },
-    { label: "Open Cybersecurity CV (PDF)", sub: "CV Track", run: () => window.open("assets/cv/Aryan-Patel-Cybersecurity-CV.pdf", "_blank", "noopener") },
-    { label: "Open Cloud Engineering CV (PDF)", sub: "CV Track", run: () => window.open("assets/cv/Aryan-Patel-Cloud-Engineering-CV.pdf", "_blank", "noopener") },
-    { label: "Copy Primary Email (aryan04102001@gmail.com)", sub: "Clipboard", run: () => navigator.clipboard?.writeText("aryan04102001@gmail.com").then(() => showToast("Copied email!")) },
+    { label: "Jump to AI Automations", sub: "Section 01", run: () => location.hash = "#automations" },
+    { label: "Jump to Selected Projects & GitHub", sub: "Section 02", run: () => location.hash = "#work" },
+    { label: "Jump to Technical Skills", sub: "Section 03", run: () => location.hash = "#skills" },
+    { label: "Jump to Experience & Education", sub: "Section 04", run: () => location.hash = "#experience" },
+    { label: "Jump to Awards & YouTube", sub: "Section 05", run: () => location.hash = "#awards" },
+    { label: "Jump to Verified Credentials", sub: "Section 06", run: () => location.hash = "#credentials" },
+    { label: "Jump to Contact", sub: "Section 07", run: () => location.hash = "#contact" },
+    { label: "Open Software Development CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Software-Development-CV.pdf", "_blank", "noopener") },
+    { label: "Open Cybersecurity CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Cybersecurity-CV.pdf", "_blank", "noopener") },
+    { label: "Open Cloud Engineering CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Cloud-Engineering-CV.pdf", "_blank", "noopener") },
+    { label: "Toggle Light / Dark Mode", sub: "Appearance", run: () => themeBtn?.click() },
+    { label: "Copy Email (aryan04102001@gmail.com)", sub: "Clipboard", run: () => navigator.clipboard?.writeText("aryan04102001@gmail.com").then(() => showToast("Copied email!")) },
     { label: "Visit GitHub (@codewitharyan-01)", sub: "External", run: () => window.open(DATA.profile.github, "_blank", "noopener") },
     { label: "Visit LinkedIn Profile", sub: "External", run: () => window.open(DATA.profile.linkedin, "_blank", "noopener") }
   ];
