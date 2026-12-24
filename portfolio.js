@@ -2622,85 +2622,151 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
-  // ─── #5 · SILKY BEZIER AURORA RIBBONS (LIGHTWEIGHT CANVAS) ───
-  const auroraCanvas = $("#bg-aurora");
-  if (auroraCanvas) {
-    const ctx = auroraCanvas.getContext("2d");
-    let cw = 0, ch = 0, dpr = 1, auroraRaf = null;
-    const ribbons = [
-      { yBase: 0.24, amp: 56, freq: 0.0022, speed: 0.42, phase: 0.0, c1: "rgba(110, 190, 255, 0.36)", c2: "rgba(0, 113, 227, 0.14)", thick: 170 },
-      { yBase: 0.52, amp: 64, freq: 0.0018, speed: -0.34, phase: 2.1, c1: "rgba(167, 158, 255, 0.3)", c2: "rgba(94, 92, 230, 0.12)", thick: 190 },
-      { yBase: 0.78, amp: 48, freq: 0.0025, speed: 0.28, phase: 4.3, c1: "rgba(120, 236, 200, 0.28)", c2: "rgba(15, 163, 124, 0.1)", thick: 160 }
-    ];
+  // ─── MAGNETIC FIELD / NEURAL CONSTELLATION CANVAS (60FPS, ZERO LAG) ───
+  const bgCanvas = $("#bg-constellation");
+  if (bgCanvas && !prefersReduced) {
+    const ctx = bgCanvas.getContext("2d", { alpha: true });
+    if (ctx) {
+      let cw = 0, ch = 0, dpr = 1;
+      const nodes = [];
+      const colors = ["rgba(0, 113, 227, ", "rgba(94, 92, 230, ", "rgba(15, 163, 124, "];
+      const pointer = { x: -9999, y: -9999, active: false };
+      let scrollImpulse = 0;
+      let lastSy = window.scrollY || 0;
+      let bgRaf = null;
 
-    function sizeAurora() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      cw = window.innerWidth;
-      ch = window.innerHeight;
-      auroraCanvas.width = Math.round(cw * dpr);
-      auroraCanvas.height = Math.round(ch * dpr);
-      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        bgCanvas.width = Math.floor(cw * dpr);
+        bgCanvas.height = Math.floor(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = cw < 680 ? 18 : 30;
+        while (nodes.length < targetCount) {
+          nodes.push({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            vx: (Math.random() - 0.5) * 0.34,
+            vy: (Math.random() - 0.5) * 0.34,
+            r: 1.8 + Math.random() * 1.7,
+            ci: nodes.length % colors.length
+          });
+        }
+        if (nodes.length > targetCount) nodes.length = targetCount;
+      }
+
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      window.addEventListener("pointermove", (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+      window.addEventListener("pointerleave", () => { pointer.active = false; }, { passive: true });
+      window.addEventListener("pointerdown", (e) => {
+        const px = e.clientX, py = e.clientY;
+        for (const n of nodes) {
+          const dx = n.x - px, dy = n.y - py;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 1 && dist < 170) {
+            const push = ((170 - dist) / 170) * 1.65;
+            n.vx += (dx / dist) * push;
+            n.vy += (dy / dist) * push;
+          }
+        }
+      }, { passive: true });
+      window.addEventListener("scroll", () => {
+        const sy = window.scrollY || 0;
+        scrollImpulse = Math.max(-1.8, Math.min(1.8, (lastSy - sy) * 0.035));
+        lastSy = sy;
+      }, { passive: true });
+
+      function tickConstellation() {
+        if (document.hidden) { bgRaf = null; return; }
+        ctx.clearRect(0, 0, cw, ch);
+
+        const maxDist = cw < 680 ? 115 : 140;
+        scrollImpulse *= 0.9;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (pointer.active) {
+            const dx = pointer.x - n.x;
+            const dy = pointer.y - n.y;
+            const d = Math.hypot(dx, dy);
+            if (d > 14 && d < 165) {
+              const pull = ((165 - d) / 165) * 0.022;
+              n.vx += (dx / d) * pull;
+              n.vy += (dy / d) * pull;
+            }
+          }
+
+          n.vx *= 0.988;
+          n.vy *= 0.988;
+          // Gentle minimum drift so constellation never stalls
+          if (Math.hypot(n.vx, n.vy) < 0.14) {
+            n.vx += (Math.random() - 0.5) * 0.02;
+            n.vy += (Math.random() - 0.5) * 0.02;
+          }
+
+          n.x += n.vx;
+          n.y += n.vy + scrollImpulse;
+
+          if (n.x < -10) n.x = cw + 10;
+          else if (n.x > cw + 10) n.x = -10;
+          if (n.y < -10) n.y = ch + 10;
+          else if (n.y > ch + 10) n.y = -10;
+        }
+
+        // Hairline magnetic field connections
+        ctx.lineWidth = 1;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * 0.22;
+              ctx.strokeStyle = `${colors[a.ci]}${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+          // Subtle pointer tether
+          if (pointer.active) {
+            const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+            if (pd < maxDist) {
+              const pAlpha = (1 - pd / maxDist) * 0.26;
+              ctx.strokeStyle = `rgba(0, 113, 227, ${pAlpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Crisp glowing nodes
+        for (const n of nodes) {
+          ctx.fillStyle = `${colors[n.ci]}0.36)`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        bgRaf = requestAnimationFrame(tickConstellation);
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && !bgRaf) bgRaf = requestAnimationFrame(tickConstellation);
+      });
+
+      resizeCanvas();
+      bgRaf = requestAnimationFrame(tickConstellation);
     }
-
-    function drawAurora(now) {
-      if (!ctx) return;
-      const t = (now || 0) * 0.001;
-      const scrollPhase = (window.scrollY || 0) * 0.0009;
-      ctx.clearRect(0, 0, cw, ch);
-
-      const step = Math.max(36, Math.round(cw / 22));
-      for (let ri = 0; ri < ribbons.length; ri++) {
-        const rb = ribbons[ri];
-        const cy = ch * rb.yBase;
-        const grad = ctx.createLinearGradient(0, cy - rb.thick * 0.7, 0, cy + rb.thick * 0.7);
-        grad.addColorStop(0, "rgba(255, 255, 255, 0)");
-        grad.addColorStop(0.35, rb.c1);
-        grad.addColorStop(0.68, rb.c2);
-        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
-
-        ctx.beginPath();
-        const pts = [];
-        for (let x = -step; x <= cw + step * 2; x += step) {
-          const w1 = Math.sin(x * rb.freq + t * rb.speed + rb.phase + scrollPhase) * rb.amp;
-          const w2 = Math.cos(x * rb.freq * 0.65 - t * rb.speed * 0.7 + rb.phase) * (rb.amp * 0.45);
-          pts.push({ x, y: cy + w1 + w2 });
-        }
-
-        ctx.moveTo(pts[0].x, pts[0].y - rb.thick * 0.5);
-        for (let i = 1; i < pts.length; i++) {
-          const xc = (pts[i - 1].x + pts[i].x) * 0.5;
-          const yc = (pts[i - 1].y + pts[i].y) * 0.5 - rb.thick * 0.5;
-          ctx.quadraticCurveTo(pts[i - 1].x, pts[i - 1].y - rb.thick * 0.5, xc, yc);
-        }
-        for (let i = pts.length - 1; i >= 1; i--) {
-          const xc = (pts[i].x + pts[i - 1].x) * 0.5;
-          const yc = (pts[i].y + pts[i - 1].y) * 0.5 + rb.thick * 0.5;
-          ctx.quadraticCurveTo(pts[i].x, pts[i].y + rb.thick * 0.5, xc, yc);
-        }
-        ctx.closePath();
-        ctx.fillStyle = grad;
-        ctx.fill();
-      }
-
-      if (!prefersReduced && !document.hidden) {
-        auroraRaf = requestAnimationFrame(drawAurora);
-      } else {
-        auroraRaf = null;
-      }
-    }
-
-    sizeAurora();
-    window.addEventListener("resize", () => {
-      sizeAurora();
-      if (prefersReduced) drawAurora(0);
-    }, { passive: true });
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && !prefersReduced && !auroraRaf) {
-        auroraRaf = requestAnimationFrame(drawAurora);
-      }
-    });
-    if (prefersReduced) drawAurora(0);
-    else auroraRaf = requestAnimationFrame(drawAurora);
   }
 
   // Kick off counters, scroll progress & sliding thumbs
