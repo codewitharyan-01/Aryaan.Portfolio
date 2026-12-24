@@ -1,0 +1,11 @@
+# Private archive, scratchpads & local working files (never publish)
+/Certificates/
+/.zwork/
+/_scratch/
+/.cert_archive_text.txt
+/.old_site_text.txt
+/search_results.txt
+/search_results_ascii.txt
+/wp_harshvardhan.pdf
+.DS_Store
+Thumbs.db
