@@ -742,32 +742,29 @@
       const boxRect = box.getBoundingClientRect();
       if (boxRect.bottom < -120 || boxRect.top > window.innerHeight + 120) continue;
       const cards = getOrderedStackCards(box);
-      const baseTop = 88;
+      const baseTop = window.innerWidth <= 680 ? 70 : 88;
       for (let i = 0; i < cards.length; i++) {
         const card = cards[i];
         if (card.classList.contains("is-springing")) continue;
         const next = cards[i + 1];
         if (!next) {
-          if (card.dataset.stacked) { card.style.transform = ""; card.style.opacity = ""; delete card.dataset.stacked; }
+          if (card.dataset.stacked) { card.style.transform = ""; delete card.dataset.stacked; }
           continue;
         }
-        const stickyTop = baseTop + i * 14;
-        const nextStickyTop = baseTop + (i + 1) * 14;
+        const stickyTop = baseTop + i * 8;
+        const nextStickyTop = baseTop + (i + 1) * 8;
         const curRect = card.getBoundingClientRect();
         const nextRect = next.getBoundingClientRect();
         const travel = Math.max(80, curRect.height * 0.72);
         const progress = Math.max(0, Math.min(1, 1 - (nextRect.top - nextStickyTop) / travel));
 
         if (curRect.top <= stickyTop + 4 && progress > 0.01) {
-          const sc = 1 - progress * 0.07;
-          const op = 1 - progress * 0.22;
+          const sc = 1 - progress * 0.065;
           card.style.transform = `scale(${sc.toFixed(4)})`;
-          card.style.opacity = op.toFixed(3);
           card.dataset.stacked = "1";
           document.body.dataset.hasStack = "1";
         } else if (card.dataset.stacked) {
           card.style.transform = "";
-          card.style.opacity = "";
           delete card.dataset.stacked;
         }
       }
