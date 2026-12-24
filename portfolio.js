@@ -2622,6 +2622,87 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
+  // ─── #5 · SILKY BEZIER AURORA RIBBONS (LIGHTWEIGHT CANVAS) ───
+  const auroraCanvas = $("#bg-aurora");
+  if (auroraCanvas) {
+    const ctx = auroraCanvas.getContext("2d");
+    let cw = 0, ch = 0, dpr = 1, auroraRaf = null;
+    const ribbons = [
+      { yBase: 0.24, amp: 56, freq: 0.0022, speed: 0.42, phase: 0.0, c1: "rgba(110, 190, 255, 0.36)", c2: "rgba(0, 113, 227, 0.14)", thick: 170 },
+      { yBase: 0.52, amp: 64, freq: 0.0018, speed: -0.34, phase: 2.1, c1: "rgba(167, 158, 255, 0.3)", c2: "rgba(94, 92, 230, 0.12)", thick: 190 },
+      { yBase: 0.78, amp: 48, freq: 0.0025, speed: 0.28, phase: 4.3, c1: "rgba(120, 236, 200, 0.28)", c2: "rgba(15, 163, 124, 0.1)", thick: 160 }
+    ];
+
+    function sizeAurora() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      auroraCanvas.width = Math.round(cw * dpr);
+      auroraCanvas.height = Math.round(ch * dpr);
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawAurora(now) {
+      if (!ctx) return;
+      const t = (now || 0) * 0.001;
+      const scrollPhase = (window.scrollY || 0) * 0.0009;
+      ctx.clearRect(0, 0, cw, ch);
+
+      const step = Math.max(36, Math.round(cw / 22));
+      for (let ri = 0; ri < ribbons.length; ri++) {
+        const rb = ribbons[ri];
+        const cy = ch * rb.yBase;
+        const grad = ctx.createLinearGradient(0, cy - rb.thick * 0.7, 0, cy + rb.thick * 0.7);
+        grad.addColorStop(0, "rgba(255, 255, 255, 0)");
+        grad.addColorStop(0.35, rb.c1);
+        grad.addColorStop(0.68, rb.c2);
+        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+        ctx.beginPath();
+        const pts = [];
+        for (let x = -step; x <= cw + step * 2; x += step) {
+          const w1 = Math.sin(x * rb.freq + t * rb.speed + rb.phase + scrollPhase) * rb.amp;
+          const w2 = Math.cos(x * rb.freq * 0.65 - t * rb.speed * 0.7 + rb.phase) * (rb.amp * 0.45);
+          pts.push({ x, y: cy + w1 + w2 });
+        }
+
+        ctx.moveTo(pts[0].x, pts[0].y - rb.thick * 0.5);
+        for (let i = 1; i < pts.length; i++) {
+          const xc = (pts[i - 1].x + pts[i].x) * 0.5;
+          const yc = (pts[i - 1].y + pts[i].y) * 0.5 - rb.thick * 0.5;
+          ctx.quadraticCurveTo(pts[i - 1].x, pts[i - 1].y - rb.thick * 0.5, xc, yc);
+        }
+        for (let i = pts.length - 1; i >= 1; i--) {
+          const xc = (pts[i].x + pts[i - 1].x) * 0.5;
+          const yc = (pts[i].y + pts[i - 1].y) * 0.5 + rb.thick * 0.5;
+          ctx.quadraticCurveTo(pts[i].x, pts[i].y + rb.thick * 0.5, xc, yc);
+        }
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      if (!prefersReduced && !document.hidden) {
+        auroraRaf = requestAnimationFrame(drawAurora);
+      } else {
+        auroraRaf = null;
+      }
+    }
+
+    sizeAurora();
+    window.addEventListener("resize", () => {
+      sizeAurora();
+      if (prefersReduced) drawAurora(0);
+    }, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !prefersReduced && !auroraRaf) {
+        auroraRaf = requestAnimationFrame(drawAurora);
+      }
+    });
+    if (prefersReduced) drawAurora(0);
+    else auroraRaf = requestAnimationFrame(drawAurora);
+  }
+
   // Kick off counters, scroll progress & sliding thumbs
   observeCounters(document);
   onScroll();

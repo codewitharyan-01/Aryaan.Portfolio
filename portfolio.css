@@ -93,6 +93,20 @@ body {
   position: relative;
 }
 
+.bg-aurora {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+main, .footer-wrap {
+  position: relative;
+  z-index: 1;
+}
+
 a { color: inherit; text-decoration: none; }
 button, input { font-family: inherit; color: inherit; }
 img { display: block; max-width: 100%; }
@@ -2465,11 +2479,12 @@ a.kpi-widget { color: inherit; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .glass, .glass-nav, .mobile-tab-dock, .modal-dialog, .sheet-drawer, .cmd-box {
+  .glass, .glass-nav, .mobile-tab-dock, .modal-dialog, .sheet-drawer {
     background: #ffffff;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+  .bg-aurora { display: none; }
 }
 
 @media (prefers-contrast: more) {
