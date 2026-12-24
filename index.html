@@ -310,6 +310,9 @@
           <div class="lang-legend" id="lang-legend"></div>
 
           <div class="repos-grid" id="repos-grid"></div>
+          <div style="margin-top:1rem;display:flex;justify-content:center;">
+            <button class="btn btn-ghost btn-sm" id="repos-toggle-btn" type="button">Show More Repositories</button>
+          </div>
         </div>
       </div>
     </section>
@@ -408,50 +411,51 @@
       </div>
     </section>
 
-    <!-- 07 / VERIFIED CREDENTIAL VAULT -->
+    <!-- 07 / SCROLL-STACKING CREDENTIAL VAULT (CERTIFICATES + LETTERS UNIFIED) -->
     <section id="credentials" class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">07 · Verified Credentials</div>
-            <h2 class="section-title">Certificates &amp; Experience Letters</h2>
+            <div class="section-eyebrow">07 · Verified Credentials &amp; Letters</div>
+            <h2 class="section-title">Scroll-Stacking Certificate Vault</h2>
+          </div>
+          <p class="section-lead">
+            Scroll through the deck as credentials stack into view, or filter by category — unifying visual certificates and official experience letters in one compact vault.
+          </p>
+        </div>
+
+        <div class="vault-controls">
+          <div class="filter-bar" id="cert-filters">
+            <button class="filter-pill active" data-cat="all" type="button">Featured (12)</button>
+            <button class="filter-pill" data-cat="cyber-cloud" type="button">Security &amp; Cloud</button>
+            <button class="filter-pill" data-cat="ai-data" type="button">AI &amp; Data</button>
+            <button class="filter-pill" data-cat="web-mobile" type="button">Web &amp; Mobile</button>
+            <button class="filter-pill" data-cat="leadership" type="button">Awards</button>
+            <button class="filter-pill" data-cat="letters" type="button">Letters &amp; Reports (15)</button>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
-            <div class="search-input-wrap" style="min-width:200px;">
+          <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
+            <div class="search-input-wrap" style="min-width:190px;">
               <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input id="cert-search" class="search-input" type="search" placeholder="Search issuer, skill or ID..." aria-label="Search certificates" />
+              <input id="cert-search" class="search-input" type="search" placeholder="Filter credentials..." aria-label="Search certificates" />
             </div>
 
-            <div class="filter-bar" id="cert-filters">
-              <button class="filter-pill active" data-cat="all" type="button">All</button>
-              <button class="filter-pill" data-cat="cyber-cloud" type="button">Security &amp; Cloud</button>
-              <button class="filter-pill" data-cat="ai-data" type="button">AI &amp; Data</button>
-              <button class="filter-pill" data-cat="web-mobile" type="button">Web &amp; Mobile</button>
-              <button class="filter-pill" data-cat="leadership" type="button">Awards &amp; Leadership</button>
+            <div class="focus-strip" id="vault-view-toggle" role="group" aria-label="Vault Display Mode" style="margin-top:0;">
+              <button class="focus-btn active" type="button" data-vault-mode="stack">Stack Scroll</button>
+              <button class="focus-btn" type="button" data-vault-mode="grid">Compact Grid</button>
             </div>
           </div>
         </div>
 
-        <div class="certs-grid reveal" id="certs-grid"></div>
-
-        <div class="card archive-drawer-box reveal">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div>
-              <div class="section-eyebrow" style="margin-bottom:0.2rem;">Extended Document Register</div>
-              <p style="font-size:0.86rem;color:var(--text-muted);">
-                Additional official internship completion letters, recommendation letters, ISEA security quizzes, and SSIP startup records.
-              </p>
-            </div>
-            <button class="btn btn-ghost btn-sm" id="toggle-archive-btn" type="button" aria-expanded="false">
-              Show All 16 Documents
-            </button>
-          </div>
-          <div class="archive-list" id="archive-list" hidden></div>
+        <div class="vault-split reveal" id="vault-split">
+          <div class="vault-preview-stage" id="vault-preview-stage" aria-live="polite"></div>
+          <div class="vault-stack-list" id="vault-stack-list"></div>
         </div>
+
+        <div class="certs-grid reveal" id="certs-grid" hidden></div>
       </div>
     </section>
 
