@@ -1140,27 +1140,6 @@
     paintFan();
   }
 
-  // ─── INTEGRATED HERO RESUME SWITCHER ───
-  const cvSeg = $("#cv-seg");
-  const cvOpen = $("#cv-open-btn");
-  const cvDl = $("#cv-dl-btn");
-  cvSeg?.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-cv]");
-    if (!btn) return;
-    const track = DATA.cvTracks.find((c) => c.id === btn.getAttribute("data-cv"));
-    if (!track) return;
-    haptic(6);
-    $$(".seg-btn", cvSeg).forEach((b) => {
-      const act = b === btn;
-      b.classList.toggle("active", act);
-      b.setAttribute("aria-selected", String(act));
-    });
-    positionThumb(cvSeg, ".seg-thumb", btn);
-    if (cvOpen) cvOpen.href = track.file;
-    if (cvDl) cvDl.href = track.file;
-  });
-  enableThumbScrub(cvSeg, ".seg-thumb", ".seg-btn", (el) => el.click());
-
   // ─── MOBILE iOS 26 SHEET DRAWER (VELOCITY-AWARE SPRING OPEN/CLOSE) ───
   const openSheetBtn = $("#open-sheet-btn");
   const sheetBackdrop = $("#sheet-backdrop");
