@@ -972,7 +972,7 @@
   const fanCounter = $("#hero-fan-counter");
 
   if (heroFan && Array.isArray(DATA.featuredProjects) && DATA.featuredProjects.length) {
-    const preferredIds = ["empire799", "wispa", "nearkart"];
+    const preferredIds = ["empire799", "forbtech", "community-os"];
     const fanItems = preferredIds
       .map((id) => DATA.featuredProjects.find((p) => p.id === id))
       .filter(Boolean);
@@ -1734,15 +1734,22 @@
     });
     const row1 = allItems.filter((_, i) => i % 2 === 0);
     const row2 = allItems.filter((_, i) => i % 2 === 1);
-    const pillHtml = (it) => {
+    const coachHtml = (it) => {
       const dim = activeCapGroup !== "all" && activeCapGroup !== it.gi ? "is-dim" : "";
       const sel = selectedSkillRaw === it.raw ? "selected" : "";
-      return `<button class="skill-pill rubber ${dim} ${sel}" type="button" data-cap-gi="${it.gi}" data-skill="${it.raw.replace(/"/g, "&quot;")}"><span class="skill-dot" style="background:${it.color};"></span><span>${it.label}</span></button>`;
+      return `<button class="metro-coach skill-pill rubber ${dim} ${sel}" style="--car-color:${it.color};" type="button" data-cap-gi="${it.gi}" data-skill="${it.raw.replace(/"/g, "&quot;")}"><span class="coach-top"><span class="skill-dot" style="background:${it.color};"></span><span>${it.label}</span></span><span class="coach-windows" aria-hidden="true"><i></i><i></i><i></i></span></button>`;
     };
-    const r1 = row1.map(pillHtml).join("");
-    const r2 = row2.map(pillHtml).join("");
-    capMarquee1.innerHTML = r1 + r1;
-    capMarquee2.innerHTML = r2 + r2;
+    const buildTrain = (items, code, rev) => {
+      const engine = `<div class="metro-engine ${rev ? "metro-engine-rev" : ""}" aria-hidden="true"><span class="engine-headlight"></span><span class="engine-visor"></span><span class="engine-code">${code}</span></div>`;
+      const cars = items.map(coachHtml).join('<span class="metro-coupler" aria-hidden="true"></span>');
+      return rev
+        ? `${cars}<span class="metro-coupler" aria-hidden="true"></span>${engine}<span class="metro-coupler" aria-hidden="true"></span>`
+        : `${engine}<span class="metro-coupler" aria-hidden="true"></span>${cars}<span class="metro-coupler" aria-hidden="true"></span>`;
+    };
+    const t1 = buildTrain(row1, "M1", false);
+    const t2 = buildTrain(row2, "M2", true);
+    capMarquee1.innerHTML = t1 + t1;
+    capMarquee2.innerHTML = t2 + t2;
   }
 
   if (capRings && Array.isArray(DATA.skillsMatrix)) {

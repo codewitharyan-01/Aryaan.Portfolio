@@ -311,22 +311,6 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
 
   featuredProjects: [
     {
-      id: "nearkart",
-      title: "NearKart — Hyperlocal Quick-Commerce Engine",
-      category: "fullstack",
-      categoryLabel: "TypeScript · 4-App Platform",
-      domain: "near-kart-iota.vercel.app",
-      year: "2026",
-      outcome: "4 synchronized apps (Customer / Shop / Rider / Admin) on one real-time order engine",
-      image: "assets/projects/nearkart.webp",
-      summary: "Hyperlocal quick-commerce architecture enabling neighbourhood shops to deliver in 15–30 minutes with zero dark stores — spanning 4 synchronized interfaces on one real-time order engine.",
-      problem: "Local kirana and retail stores lose fast-delivery customers to warehouse-heavy apps because they lack multi-role dispatch tooling.",
-      architecture: "Built a unified TypeScript frontend supporting live order state transitions across Customer checkout, Shop inventory acceptance, Rider dispatch, and Admin monitoring.",
-      stack: ["TypeScript", "React", "Real-Time State", "Multi-Role UI", "Vercel"],
-      liveUrl: "https://near-kart-iota.vercel.app",
-      repoUrl: "https://github.com/codewitharyan-01/near-kart"
-    },
-    {
       id: "forbtech",
       title: "ForbTech Solutions — Web & IT Engineering Studio",
       category: "client",
@@ -341,22 +325,6 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
       stack: ["TypeScript", "Technical SEO", "Performance", "Client IT Services"],
       liveUrl: "https://forb-tech-solutions.vercel.app",
       repoUrl: "https://github.com/codewitharyan-01/Forb-Tech-solutions"
-    },
-    {
-      id: "wispa",
-      title: "Wispa AI — SSIP Govt. Funded Startup Device",
-      category: "ai",
-      categoryLabel: "AI · Hardware Concept",
-      domain: "codewitharyan-01.github.io/wispa1",
-      year: "2025–2026",
-      outcome: "Selected for Govt. of India SSIP startup support; Phase 1 prototype complete",
-      image: "assets/projects/wispa.webp",
-      summary: "Wearable voice-first AI companion designed to reduce smartphone dependency. Selected for SVBIT SSIP Startup Support under Government of India funding framework; completed Phase 1 prototype and web ecosystem.",
-      problem: "Constant screen notifications fragment focus while existing AI assistants remain trapped inside distracting phone apps.",
-      architecture: "Combined hardware voice-companion product specification (SSIP proposal & pitch decks) with a clean editorial product launch site.",
-      stack: ["AI Voice UX", "SSIP Startup", "Prototype Phase 1", "HTML/JS"],
-      liveUrl: "https://codewitharyan-01.github.io/wispa1/",
-      repoUrl: "https://github.com/codewitharyan-01/wispa"
     },
     {
       id: "community-os",
