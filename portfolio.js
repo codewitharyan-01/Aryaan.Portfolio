@@ -304,7 +304,7 @@
   }
 
   const CARD_RUBBER_SEL = ".hero-main-card, .widget-profile, .kpi-widget, .signal-strip, .edu-card, .podium-card, .ribbon-card, .exp-card, .story-stat-block, .system-card, .repo-card";
-  const WATER_HOST_SEL = ".btn, .pill-btn, .flow-step, .signal-item, .nav-wordmark, .dock-tab, .work-tile, .ring-card, .hero-main-card, .widget-profile, .kpi-widget, .system-card, .podium-card, .ribbon-card, .exp-card, .edu-card, .story-stat-block";
+  const WATER_HOST_SEL = ".btn, .pill-btn, .flow-step, .signal-item, .nav-wordmark, .work-tile, .ring-card, .hero-main-card, .widget-profile, .kpi-widget, .system-card, .podium-card, .ribbon-card, .exp-card, .edu-card, .story-stat-block";
 
   function spawnWaterRipple(el, clientX, clientY) {
     if (!el || prefersReduced || !el.matches(WATER_HOST_SEL)) return;
@@ -662,12 +662,9 @@
   const siteHeader = $("#site-header");
   const navProgress = $("#nav-progress");
   const desktopNav = $("#desktop-nav");
-  const mobileDock = $("#mobile-dock");
   const navLinks = $$(".nav-link", desktopNav || document);
-  const dockTabs = $$(".dock-tab", mobileDock || document);
   const sections = $$("main section[id]");
   let lastNavId = "";
-  let lastDockId = "";
   let lastScrollY = 0;
   let scrollResetTimer = null;
   let scrollTick = false;
@@ -705,14 +702,6 @@
         navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === `#${cur}`));
         const activeNav = desktopNav?.querySelector(".nav-link.active");
         if (desktopNav && activeNav) positionThumb(desktopNav, ".nav-thumb", activeNav, false);
-      }
-
-      const dockMap = y < 220 ? "top" : cur === "work" ? "work" : cur === "vault" ? "vault" : cur === "contact" ? "contact" : "top";
-      if (dockMap !== lastDockId) {
-        lastDockId = dockMap;
-        dockTabs.forEach((t) => t.classList.toggle("active", t.getAttribute("data-dock") === dockMap));
-        const activeDock = mobileDock?.querySelector(".dock-tab.active");
-        if (mobileDock && activeDock) positionThumb(mobileDock, ".dock-thumb", activeDock, false);
       }
 
       updateCareerStack();
@@ -913,25 +902,8 @@
     });
     const navAct = desktopNav?.querySelector(".nav-link.active");
     if (desktopNav && navAct) positionThumb(desktopNav, ".nav-thumb", navAct, true);
-    const dockAct = mobileDock?.querySelector(".dock-tab.active");
-    if (mobileDock && dockAct) positionThumb(mobileDock, ".dock-thumb", dockAct, true);
   }
   window.addEventListener("resize", () => requestAnimationFrame(syncAllThumbs));
-
-  enableThumbScrub(mobileDock, ".dock-thumb", ".dock-tab", (el) => {
-    dockTabs.forEach((t) => t.classList.toggle("active", t === el));
-    positionThumb(mobileDock, ".dock-thumb", el, false);
-    el.click();
-  });
-  mobileDock?.addEventListener("click", (e) => {
-    const t = e.target.closest(".dock-tab");
-    if (!t) return;
-    haptic(6);
-    dockTabs.forEach((x) => x.classList.toggle("active", x === t));
-    positionThumb(mobileDock, ".dock-thumb", t, false);
-    const svg = t.querySelector("svg");
-    if (svg) popElement(svg, 1.18, 0.28, 0.5);
-  });
 
   // ─── ROLLING / COUNTING NUMBER ENGINE ───
   function animateCounter(el, duration = 950) {
