@@ -1734,23 +1734,41 @@
     });
     const row1 = allItems.filter((_, i) => i % 2 === 0);
     const row2 = allItems.filter((_, i) => i % 2 === 1);
-    const coachHtml = (it) => {
+    const coachHtml = (it, idx) => {
       const dim = activeCapGroup !== "all" && activeCapGroup !== it.gi ? "is-dim" : "";
       const sel = selectedSkillRaw === it.raw ? "selected" : "";
-      return `<button class="metro-coach skill-pill rubber ${dim} ${sel}" style="--car-color:${it.color};" type="button" data-cap-gi="${it.gi}" data-skill="${it.raw.replace(/"/g, "&quot;")}"><span class="coach-top"><span class="skill-dot" style="background:${it.color};"></span><span>${it.label}</span></span><span class="coach-windows" aria-hidden="true"><i></i><i></i><i></i></span></button>`;
+      const num = String(idx + 1).padStart(2, "0");
+      return `<button class="metro-coach skill-pill rubber ${dim} ${sel}" style="--car-color:${it.color};" type="button" data-cap-gi="${it.gi}" data-skill="${it.raw.replace(/"/g, "&quot;")}"><span class="coach-top"><span style="display:inline-flex;align-items:center;gap:0.34rem;"><span class="skill-dot" style="background:${it.color};"></span><span>${it.label}</span></span><span class="coach-num">${num}</span></span><span class="coach-windows" aria-hidden="true"><i></i><span class="coach-doors"></span><i></i><i></i></span></button>`;
     };
-    const buildTrain = (items, code, rev) => {
-      const engine = `<div class="metro-engine ${rev ? "metro-engine-rev" : ""}" aria-hidden="true"><span class="engine-headlight"></span><span class="engine-visor"></span><span class="engine-code">${code}</span></div>`;
-      const cars = items.map(coachHtml).join('<span class="metro-coupler" aria-hidden="true"></span>');
+    const buildTrain = (items, code, sub, rev) => {
+      const engine = `<div class="metro-engine ${rev ? "metro-engine-rev" : ""}" aria-hidden="true"><span class="engine-pantograph"></span><span class="engine-beam"></span><span class="engine-headlight"></span><span class="engine-visor"></span><span class="engine-led"><span class="engine-code">${code}</span><span class="engine-sub">${sub}</span></span></div>`;
+      const cars = items.map((it, idx) => coachHtml(it, idx)).join('<span class="metro-coupler" aria-hidden="true"></span>');
       return rev
         ? `${cars}<span class="metro-coupler" aria-hidden="true"></span>${engine}<span class="metro-coupler" aria-hidden="true"></span>`
         : `${engine}<span class="metro-coupler" aria-hidden="true"></span>${cars}<span class="metro-coupler" aria-hidden="true"></span>`;
     };
-    const t1 = buildTrain(row1, "M1", false);
-    const t2 = buildTrain(row2, "M2", true);
+    const t1 = buildTrain(row1, "M1", "EXP", false);
+    const t2 = buildTrain(row2, "M2", "RPD", true);
     capMarquee1.innerHTML = t1 + t1;
     capMarquee2.innerHTML = t2 + t2;
   }
+
+  const metroSpeedSeg = $("#metro-speed-seg");
+  metroSpeedSeg?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-speed]");
+    if (!btn || !capMarqueeStage) return;
+    haptic(6);
+    const sp = btn.getAttribute("data-speed");
+    $$(".seg-btn", metroSpeedSeg).forEach((b) => {
+      const act = b === btn;
+      b.classList.toggle("active", act);
+      b.setAttribute("aria-selected", String(act));
+    });
+    positionThumb(metroSpeedSeg, ".seg-thumb", btn);
+    capMarqueeStage.classList.toggle("is-express", sp === "express");
+    capMarqueeStage.classList.toggle("is-paused", sp === "pause");
+  });
+  enableThumbScrub(metroSpeedSeg, ".seg-thumb", ".seg-btn", (el) => el.click());
 
   if (capRings && Array.isArray(DATA.skillsMatrix)) {
     capRings.innerHTML = ringMeta
