@@ -15,6 +15,35 @@
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  // ─── CRISP SVG ICON REGISTRY ───
+  function svgIcon(name, size = 15, cls = "btn-svg") {
+    const icons = {
+      arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+      arrowLeft: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+      arrowUpRight: '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>',
+      chevronLeft: '<polyline points="15 18 9 12 15 6"/>',
+      chevronRight: '<polyline points="9 18 15 12 9 6"/>',
+      play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+      zoom: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>',
+      copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      sparkles: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M5 19l.8 2.2L8 22l-2.2.8L5 25l-.8-2.2L2 22l2.2-.8L5 19z"/>',
+      activity: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+      globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+      cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+      database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
+      zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+      trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+      award: '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
+      rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>',
+      cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+      gradCap: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'
+    };
+    return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.arrowRight}</svg>`;
+  }
+
   // ─── TOAST FEEDBACK ───
   const toastEl = $("#toast");
   let toastTimer = null;
@@ -312,93 +341,120 @@
     renderCVSwitcher("software");
   }
 
-  // ─── SCROLL STORYTELLING ───
-  const storyStageContent = $("#story-stage-content");
-  const storyDots = $("#story-progress-dots");
-  const storyList = $("#story-chapters-list");
-  let activeChapterId = DATA.storyChapters?.[0]?.id || "foundation";
+  // ─── KINETIC STORYTELLING TIMELINE + EDITORIAL DECK ───
+  const storyRail = $("#story-rail");
+  const storyRailFill = $("#story-rail-fill");
+  const storyDeck = $("#story-deck");
+  let activeChapterIdx = 0;
 
-  function updateStoryStage(chapterId) {
-    if (!DATA.storyChapters || !storyStageContent || !storyDots || !storyList) return;
-    const ch = DATA.storyChapters.find((c) => c.id === chapterId) || DATA.storyChapters[0];
-    activeChapterId = ch.id;
+  const chapterVisuals = [
+    { icon: "gradCap", proofLabel: "Verify GTU Rank 1 Cert", certMatch: "GTU Diploma" },
+    { icon: "layers", proofLabel: "Explore Live Projects", href: "#work" },
+    { icon: "sparkles", proofLabel: "Inspect Wispa SSIP Letter", certMatch: "Wispa AI — SVBIT SSIP" },
+    { icon: "shield", proofLabel: "Inspect 178h Singapore Letter", certMatch: "Ascendant Globalcredit" }
+  ];
 
-    $$(".story-step-card", storyList).forEach((card) => {
-      card.classList.toggle("active", card.getAttribute("data-chapter") === ch.id);
-    });
-    $$(".story-dot-btn", storyDots).forEach((dot) => {
-      dot.classList.toggle("active", dot.getAttribute("data-chapter") === ch.id);
-    });
+  function renderStoryDeck(idx = 0, animate = false) {
+    if (!DATA.storyChapters || !storyRail || !storyDeck) return;
+    const len = DATA.storyChapters.length;
+    activeChapterIdx = ((idx % len) + len) % len;
+    const ch = DATA.storyChapters[activeChapterIdx];
+    const vis = chapterVisuals[activeChapterIdx] || chapterVisuals[0];
 
-    storyStageContent.classList.add("swapping");
-    setTimeout(() => {
-      storyStageContent.innerHTML = `
-        <span class="pill pill-blue">${ch.tag}</span>
-        <div class="bento-big-num" style="margin-top:0.85rem;color:var(--blue);">${ch.metric}</div>
-        <div style="font-size:0.83rem;font-weight:600;color:var(--text-dim);margin-top:0.18rem;">${ch.metricLabel}</div>
-        <h3 style="font-family:var(--font-display);font-size:1.3rem;margin-top:0.85rem;line-height:1.2;">${ch.title}</h3>
-        <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0.6rem;line-height:1.58;">${ch.summary}</p>
-        <ul class="cv-highlights" style="margin-top:0.9rem;">
-          ${ch.highlights.map((h) => `<li>${h}</li>`).join("")}
-        </ul>
-      `;
-      storyStageContent.classList.remove("swapping");
-    }, prefersReduced ? 0 : 120);
-  }
+    if (storyRailFill) {
+      storyRailFill.style.width = `${(activeChapterIdx / Math.max(1, len - 1)) * 100}%`;
+    }
 
-  if (DATA.storyChapters && storyList && storyDots) {
-    storyList.innerHTML = DATA.storyChapters
-      .map(
-        (ch) => `
-      <article class="story-step-card ${ch.id === activeChapterId ? "active" : ""}" data-chapter="${ch.id}" tabindex="0">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.32rem;">
-          <span class="story-step-num">CHAPTER ${ch.num}</span>
-          <span class="mono" style="font-size:0.71rem;color:var(--text-dim);">${ch.tag}</span>
+    storyRail.innerHTML = DATA.storyChapters
+      .map((item, i) => {
+        const iconName = (chapterVisuals[i] && chapterVisuals[i].icon) || "sparkles";
+        const isActive = i === activeChapterIdx;
+        const isPassed = i < activeChapterIdx;
+        return `
+        <button class="story-node ${isActive ? "active" : ""} ${isPassed ? "is-passed" : ""}" type="button" role="tab" aria-selected="${isActive}" data-story-idx="${i}">
+          <span class="story-node-badge">${svgIcon(isPassed ? "check" : iconName, 17, "")}</span>
+          <span class="story-node-num">CHAPTER ${item.num}</span>
+          <span class="story-node-label">${item.tag.split("·")[1]?.trim() || item.tag}</span>
+        </button>`;
+      })
+      .join("");
+
+    const injectDeck = () => {
+      const proofBtn = vis.certMatch
+        ? `<button class="btn btn-primary btn-sm" type="button" data-cert-match="${vis.certMatch}"><span>${vis.proofLabel}</span>${svgIcon("arrowUpRight", 14)}</button>`
+        : `<a class="btn btn-primary btn-sm" href="${vis.href || "#work"}"><span>${vis.proofLabel}</span>${svgIcon("arrowRight", 14)}</a>`;
+
+      storyDeck.innerHTML = `
+        <div class="story-deck-hero">
+          <span class="story-deck-watermark" aria-hidden="true">${ch.num}</span>
+          <div>
+            <span class="pill pill-blue">${ch.tag}</span>
+            <div class="story-deck-metric" style="margin-top:0.85rem;">${ch.metric}</div>
+            <div class="mono" style="font-size:0.78rem;color:var(--text-dim);margin-top:0.2rem;">${ch.metricLabel}</div>
+            <h3 class="story-deck-title" style="margin-top:0.85rem;">${ch.title}</h3>
+            <p class="story-deck-summary" style="margin-top:0.55rem;">${ch.summary}</p>
+          </div>
+          <div class="story-deck-footer">
+            <div style="display:flex;gap:0.45rem;align-items:center;">
+              <button class="btn btn-ghost btn-sm" type="button" id="story-prev-btn">${svgIcon("chevronLeft", 14)}<span>Prev</span></button>
+              <button class="btn btn-ghost btn-sm" type="button" id="story-next-btn"><span>Next</span>${svgIcon("chevronRight", 14)}</button>
+            </div>
+            ${proofBtn}
+          </div>
         </div>
-        <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;">${ch.title}</h3>
-        <div style="font-size:0.81rem;color:var(--text-muted);margin-top:0.25rem;">${ch.metric} · ${ch.metricLabel}</div>
-      </article>`
-      )
-      .join("");
+        <div class="story-inflections">
+          ${ch.highlights
+            .map(
+              (h, hi) => `
+            <div class="story-inflection-card">
+              <span class="story-inflection-icon">${svgIcon("check", 15, "")}</span>
+              <div>
+                <div class="mono" style="font-size:0.68rem;color:var(--text-dim);margin-bottom:0.18rem;">INFLECTION 0${hi + 1}</div>
+                <div style="font-size:0.89rem;font-weight:500;color:var(--text);line-height:1.48;">${h}</div>
+              </div>
+            </div>`
+            )
+            .join("")}
+        </div>
+      `;
+    };
 
-    storyDots.innerHTML = DATA.storyChapters
-      .map(
-        (ch) => `<button class="story-dot-btn ${ch.id === activeChapterId ? "active" : ""}" type="button" data-chapter="${ch.id}" aria-label="Chapter ${ch.num}: ${ch.title}"></button>`
-      )
-      .join("");
-
-    updateStoryStage(activeChapterId);
-
-    storyList.addEventListener("click", (e) => {
-      const card = e.target.closest("[data-chapter]");
-      if (card) updateStoryStage(card.getAttribute("data-chapter"));
-    });
-    storyDots.addEventListener("click", (e) => {
-      const dot = e.target.closest("[data-chapter]");
-      if (dot) updateStoryStage(dot.getAttribute("data-chapter"));
-    });
-
-    if ("IntersectionObserver" in window) {
-      const storyIO = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              const id = entry.target.getAttribute("data-chapter");
-              if (id && id !== activeChapterId) updateStoryStage(id);
-            }
-          }
-        },
-        { threshold: 0.6, rootMargin: "-15% 0px -25% 0px" }
-      );
-      $$(".story-step-card", storyList).forEach((card) => storyIO.observe(card));
+    if (animate && !prefersReduced) {
+      storyDeck.classList.add("swapping");
+      setTimeout(() => {
+        injectDeck();
+        storyDeck.classList.remove("swapping");
+      }, 120);
+    } else {
+      injectDeck();
     }
   }
 
-  // ─── AI AUTOMATIONS LAB ───
+  if (DATA.storyChapters && storyRail && storyDeck) {
+    renderStoryDeck(0, false);
+    storyRail.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-story-idx]");
+      if (btn) renderStoryDeck(Number(btn.getAttribute("data-story-idx")), true);
+    });
+    storyDeck.addEventListener("click", (e) => {
+      if (e.target.closest("#story-prev-btn")) renderStoryDeck(activeChapterIdx - 1, true);
+      else if (e.target.closest("#story-next-btn")) renderStoryDeck(activeChapterIdx + 1, true);
+    });
+  }
+
+  // ─── SYSTEM ARCHITECTURE & AI AUTOMATION BLUEPRINT STUDIO ───
   const labTabsEl = $("#lab-tabs");
   const labStageEl = $("#lab-stage");
   let simTimer = null;
   let currentAutoId = DATA.automations[0].id;
+
+  const archSidebarMeta = {
+    "lead-gen": { icon: "sparkles", sub: "Claude · GLM · Webhooks" },
+    "algo-trading": { icon: "activity", sub: "Python · Market Rules" },
+    "linkedin-auto": { icon: "zap", sub: "Antigravity · Content" },
+    "client-seo": { icon: "globe", sub: "Next.js · Core Vitals" }
+  };
+  const nodeIcons = ["database", "cpu", "shield", "zap"];
 
   function clearSimTimer() {
     if (simTimer) {
@@ -413,62 +469,83 @@
     currentAutoId = activeId;
 
     labTabsEl.innerHTML = DATA.automations
-      .map(
-        (item) => `<button class="lab-tab-pill ${item.id === activeId ? "active" : ""}" type="button" role="tab" aria-selected="${item.id === activeId}" data-auto="${item.id}">${item.tabLabel}</button>`
-      )
+      .map((item) => {
+        const meta = archSidebarMeta[item.id] || { icon: "cpu", sub: item.tag };
+        const isActive = item.id === activeId;
+        return `
+        <button class="arch-tab ${isActive ? "active" : ""}" type="button" role="tab" aria-selected="${isActive}" data-auto="${item.id}">
+          <span class="arch-tab-icon">${svgIcon(meta.icon, 17, "")}</span>
+          <span class="arch-tab-meta">
+            <span class="arch-tab-title" style="display:block;">${item.tabLabel}</span>
+            <span class="arch-tab-sub" style="display:block;">${meta.sub}</span>
+          </span>
+          <span class="arch-tab-led" aria-hidden="true"></span>
+        </button>`;
+      })
       .join("");
 
     const active = DATA.automations.find((a) => a.id === activeId) || DATA.automations[0];
 
     const inject = () => {
       labStageEl.innerHTML = `
-        <div class="lab-stage-head">
+        <div class="arch-canvas-head">
           <div>
             <span class="pill pill-blue">${active.tag}</span>
-            <h3 class="lab-stage-title">${active.title}</h3>
-            <p class="lab-stage-desc">${active.summary}</p>
+            <h3 class="arch-title">${active.title}</h3>
+            <p class="arch-desc">${active.summary}</p>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-            <button class="btn btn-primary btn-sm" type="button" id="run-sim-btn">Run Pipeline Demo</button>
-            <a href="#contact" class="btn btn-ghost btn-sm">Discuss Similar Build →</a>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+            <button class="btn btn-primary btn-sm" type="button" id="run-sim-btn">${svgIcon("play", 14)}<span>Run Simulation</span></button>
+            <a href="#contact" class="btn btn-ghost btn-sm"><span>Request Build</span>${svgIcon("arrowRight", 14)}</a>
           </div>
         </div>
 
-        <div class="lab-metrics-row">
+        <div class="arch-specs-row">
           ${active.metrics
             .map(
               (m) => `
-            <div class="lab-metric">
-              <div class="lab-metric-k">${m.k}</div>
-              <div class="lab-metric-v">${m.v}</div>
+            <div class="arch-spec">
+              <div class="arch-spec-k">${m.k}</div>
+              <div class="arch-spec-v">${m.v}</div>
             </div>`
             )
             .join("")}
         </div>
 
-        <div class="pipeline-nodes" id="pipeline-nodes">
+        <div class="arch-flow-grid" id="pipeline-nodes">
           ${active.nodes
             .map(
               (n, i) => `
-            <div class="pipeline-node" data-step-idx="${i}">
-              <div class="node-step-row">
-                <span class="node-step">STEP ${n.step}</span>
-                <span class="node-status">READY</span>
+            <div class="arch-node" data-step-idx="${i}">
+              <div class="arch-node-top">
+                <span class="arch-node-icon">${svgIcon(nodeIcons[i] || "cpu", 14, "")}</span>
+                <span class="arch-node-status">NODE ${n.step} · IDLE</span>
               </div>
-              <div class="node-title">${n.title}</div>
-              <div class="node-desc">${n.desc}</div>
+              <div class="arch-node-title">${n.title}</div>
+              <div class="arch-node-desc">${n.desc}</div>
             </div>`
             )
             .join("")}
         </div>
 
-        <div class="trace-toggle-wrap">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
-            <span class="mono" style="font-size:0.73rem;color:var(--text-dim);">Technical Payload · ${active.sampleLabel}</span>
-            <button class="mini-chip" type="button" data-toggle-payload>Show Payload Trace</button>
+        <div class="arch-console">
+          <div class="arch-console-bar">
+            <div style="display:flex;align-items:center;gap:0.55rem;">
+              <span class="project-chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">${active.sampleLabel}</span>
+            </div>
+            <button class="mini-chip" type="button" id="copy-arch-payload-btn" data-copy-target="${active.id}">
+              ${svgIcon("copy", 12, "")}
+              <span>Copy Payload</span>
+            </button>
           </div>
-          <div class="sim-stream-box" id="sim-stream-box" hidden></div>
-          <pre class="lab-payload-pre" id="lab-payload-pre" hidden><code>${active.samplePayload}</code></pre>
+          <div class="arch-console-grid">
+            <div class="arch-terminal" id="sim-stream-box">
+              <div style="color:var(--text-dim);">// Architecture idle — click "Run Simulation" to trace execution telemetry across Nodes 01–04.</div>
+              ${(active.simLogs || []).slice(0, 1).map((l) => `<div style="margin-top:0.35rem;opacity:0.75;">READY: ${l}</div>`).join("")}
+            </div>
+            <pre class="arch-payload" id="lab-payload-pre"><code>${active.samplePayload}</code></pre>
+          </div>
         </div>
       `;
     };
@@ -487,23 +564,18 @@
   function runPipelineSimulation() {
     clearSimTimer();
     const active = DATA.automations.find((a) => a.id === currentAutoId);
-    const nodes = $$("#pipeline-nodes .pipeline-node");
+    const nodes = $$("#pipeline-nodes .arch-node");
     const streamBox = $("#sim-stream-box");
-    const pre = $("#lab-payload-pre");
-    const toggleBtn = $("[data-toggle-payload]", labStageEl);
     const runBtn = $("#run-sim-btn");
     if (!active || !nodes.length || !streamBox) return;
 
-    nodes.forEach((n) => {
+    nodes.forEach((n, i) => {
       n.classList.remove("is-running", "is-verified");
-      const st = n.querySelector(".node-status");
-      if (st) st.textContent = "QUEUED";
+      const st = n.querySelector(".arch-node-status");
+      if (st) st.textContent = `NODE 0${i + 1} · QUEUED`;
     });
-    streamBox.removeAttribute("hidden");
     streamBox.innerHTML = "";
-    if (pre) pre.removeAttribute("hidden");
-    if (toggleBtn) toggleBtn.textContent = "Hide Payload Trace";
-    if (runBtn) runBtn.textContent = "Running...";
+    if (runBtn) runBtn.innerHTML = `${svgIcon("play", 14)}<span>Executing...</span>`;
 
     let idx = 0;
     function stepTick() {
@@ -511,20 +583,20 @@
         const prev = nodes[idx - 1];
         prev.classList.remove("is-running");
         prev.classList.add("is-verified");
-        const pst = prev.querySelector(".node-status");
-        if (pst) pst.textContent = "VERIFIED";
+        const pst = prev.querySelector(".arch-node-status");
+        if (pst) pst.textContent = `NODE 0${idx} · PASSED`;
       }
 
       if (idx >= nodes.length) {
         clearSimTimer();
-        if (runBtn) runBtn.textContent = "Run Demo Again";
+        if (runBtn) runBtn.innerHTML = `${svgIcon("play", 14)}<span>Run Simulation Again</span>`;
         return;
       }
 
       const cur = nodes[idx];
       cur.classList.add("is-running");
-      const cst = cur.querySelector(".node-status");
-      if (cst) cst.textContent = "RUNNING";
+      const cst = cur.querySelector(".arch-node-status");
+      if (cst) cst.textContent = `NODE 0${idx + 1} · ACTIVE`;
 
       if (active.simLogs && active.simLogs[idx]) {
         streamBox.insertAdjacentHTML("beforeend", `<div>${active.simLogs[idx]}</div>`);
@@ -533,7 +605,7 @@
     }
 
     stepTick();
-    simTimer = setInterval(stepTick, 500);
+    simTimer = setInterval(stepTick, 460);
   }
 
   if (labTabsEl) {
@@ -550,17 +622,12 @@
         runPipelineSimulation();
         return;
       }
-      const toggle = e.target.closest("[data-toggle-payload]");
-      if (!toggle) return;
-      const pre = $("#lab-payload-pre", labStageEl);
-      if (!pre) return;
-      const hidden = pre.hasAttribute("hidden");
-      if (hidden) {
-        pre.removeAttribute("hidden");
-        toggle.textContent = "Hide Payload Trace";
-      } else {
-        pre.setAttribute("hidden", "");
-        toggle.textContent = "Show Payload Trace";
+      const copyBtn = e.target.closest("#copy-arch-payload-btn");
+      if (copyBtn) {
+        const active = DATA.automations.find((a) => a.id === currentAutoId);
+        if (active && navigator.clipboard) {
+          navigator.clipboard.writeText(active.samplePayload).then(() => showToast("Copied blueprint payload!"));
+        }
       }
     });
   }
@@ -602,10 +669,10 @@
             ${p.stack.map((t) => `<span class="tag">${t}</span>`).join("")}
           </div>
           <div class="project-footer">
-            <button class="btn btn-ghost btn-sm" type="button" data-project-id="${p.id}">Case Study <span class="btn-arrow">→</span></button>
+            <button class="btn btn-ghost btn-sm" type="button" data-project-id="${p.id}"><span>Case Study</span>${svgIcon("arrowRight", 14)}</button>
             <div class="project-footer-links">
-              ${p.liveUrl ? `<a class="btn btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener">Live <span class="btn-arrow">↗</span></a>` : ""}
-              ${p.repoUrl ? `<a class="btn btn-ghost btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener">Code <span class="btn-arrow">↗</span></a>` : ""}
+              ${p.liveUrl ? `<a class="btn btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener"><span>Live</span>${svgIcon("arrowUpRight", 14)}</a>` : ""}
+              ${p.repoUrl ? `<a class="btn btn-ghost btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener"><span>Code</span>${svgIcon("arrowUpRight", 14)}</a>` : ""}
             </div>
           </div>
         </div>
@@ -1023,7 +1090,7 @@
           <div class="tag-row">
             ${exp.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
           </div>
-          ${matchedCred ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${matchedCred.id}">Official Letter <span class="btn-arrow">→</span></button>` : ""}
+          ${matchedCred ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${matchedCred.id}"><span>Official Letter</span>${svgIcon("arrowRight", 14)}</button>` : ""}
         </div>
       </article>`;
       })
@@ -1031,10 +1098,10 @@
     expList.insertAdjacentHTML("beforeend", cardsHtml);
   }
 
-  // ─── AWARDS BENTO PODIUM ───
+  // ─── AWARDS BENTO PODIUM (CRISP SVG SEALS) ───
   const awardsGrid = $("#awards-grid");
   if (awardsGrid) {
-    const seals = ["🏆", "🥇", "▶", "🚀", "☁️", "🥈", "🎓", "🌐"];
+    const sealIcons = ["trophy", "award", "play", "rocket", "cloud", "award", "gradCap", "globe"];
     awardsGrid.innerHTML = DATA.leadershipAndAwards
       .map((a, idx) => {
         const cardClass = idx === 0 ? "award-featured" : idx === 2 ? "award-media" : "";
@@ -1050,7 +1117,7 @@
         <div>
           <div class="award-badge-row">
             <span class="pill ${pillClass}">${a.highlight}</span>
-            <span class="award-seal" aria-hidden="true">${seals[idx] || "★"}</span>
+            <span class="award-seal" aria-hidden="true">${svgIcon(sealIcons[idx] || "award", 17, "")}</span>
           </div>
           <h3 class="award-title">${a.title}</h3>
           <div class="award-org">${a.org} · ${a.date}</div>
@@ -1060,7 +1127,7 @@
           <span class="mono" style="font-size:0.71rem;color:var(--text-dim);">${a.date}</span>
           ${
             linkedId
-              ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${linkedId}">Inspect Certificate <span class="btn-arrow">→</span></button>`
+              ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${linkedId}"><span>Inspect Certificate</span>${svgIcon("arrowRight", 14)}</button>`
               : `<span class="pill pill-green">${a.statusText || "Verified Creator"}</span>`
           }
         </div>
@@ -1146,10 +1213,10 @@
         <h3 style="font-family:var(--font-display);font-size:1.18rem;margin-top:0.45rem;">${cur.title}</h3>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
-        <button class="btn btn-ghost btn-sm" type="button" id="cf-prev-btn">← Prev</button>
-        <button class="btn btn-ghost btn-sm" type="button" id="cf-next-btn">Next <span class="btn-arrow">→</span></button>
-        <button class="btn btn-ghost btn-sm" type="button" id="cf-zoom-btn">Zoom</button>
-        <a class="btn btn-primary btn-sm" href="${encodeURI(cur.pdf)}" target="_blank" rel="noopener">Open Official File <span class="btn-arrow">↗</span></a>
+        <button class="btn btn-ghost btn-sm" type="button" id="cf-prev-btn">${svgIcon("chevronLeft", 14)}<span>Prev</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" id="cf-next-btn"><span>Next</span>${svgIcon("chevronRight", 14)}</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="cf-zoom-btn">${svgIcon("zoom", 14)}<span>Zoom</span></button>
+        <a class="btn btn-primary btn-sm" href="${encodeURI(cur.pdf)}" target="_blank" rel="noopener"><span>Open File</span>${svgIcon("arrowUpRight", 14)}</a>
       </div>
     `;
   }
