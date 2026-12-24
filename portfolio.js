@@ -2592,107 +2592,9 @@
     }
   });
 
-  // ─── SPOTLIGHT INLINE SEARCH CLEAR BUTTONS ───
-  $$(".spotlight-search .search-input").forEach((inp) => {
-    const clr = inp.parentElement?.querySelector(".search-clear");
-    if (!clr) return;
-    inp.addEventListener("input", () => { clr.hidden = !inp.value.length; });
-    clr.addEventListener("click", () => {
-      haptic(4);
-      inp.value = "";
-      clr.hidden = true;
-      inp.dispatchEvent(new Event("input", { bubbles: true }));
-      inp.focus();
-    });
-  });
-
-  // ─── iOS SPOTLIGHT COMMAND PALETTE ───
-  const cmdBg = $("#cmd-palette");
-  const cmdBox = $("#cmd-box");
-  const cmdIn = $("#cmd-input");
-  const cmdFilters = $("#cmd-filters");
-  const cmdList = $("#cmd-list");
-  const cmdActions = [
-    { cat: "section", label: "Story", sub: "01", run: () => location.hash = "#story" },
-    { cat: "section", label: "Systems & Automations", sub: "02", run: () => location.hash = "#systems" },
-    { cat: "section", label: "Products & Live Builds", sub: "03", run: () => location.hash = "#work" },
-    { cat: "section", label: "Capabilities & Stack", sub: "04", run: () => location.hash = "#skills" },
-    { cat: "section", label: "Awards & Internships", sub: "05", run: () => location.hash = "#honors" },
-    { cat: "section", label: "3D Certificates (43)", sub: "06", run: () => location.hash = "#vault" },
-    { cat: "action", label: "YouTube Channel (@Gsa-3)", sub: "1K+ Subs", run: () => window.open("https://youtube.com/@Gsa-3", "_blank", "noopener") },
-    { cat: "action", label: "ForbTech Solutions", sub: "Company", run: () => window.open("https://forb-tech-solutions.vercel.app", "_blank", "noopener") },
-    { cat: "section", label: "Contact Footer", sub: "Direct", run: () => location.hash = "#contact" },
-    { cat: "cv", label: "Software Development CV", sub: "PDF", run: () => window.open("assets/cv/Aryan-Patel-Software-Development-CV.pdf", "_blank", "noopener") },
-    { cat: "cv", label: "Cybersecurity CV", sub: "PDF", run: () => window.open("assets/cv/Aryan-Patel-Cybersecurity-CV.pdf", "_blank", "noopener") },
-    { cat: "cv", label: "Cloud Engineering CV", sub: "PDF", run: () => window.open("assets/cv/Aryan-Patel-Cloud-Engineering-CV.pdf", "_blank", "noopener") },
-    { cat: "action", label: "Copy Email", sub: "Gmail", run: () => navigator.clipboard?.writeText("aryan04102001@gmail.com").then(() => showToast("Copied aryan04102001@gmail.com")) },
-    { cat: "action", label: "Call +91 90236 68571", sub: "Phone", run: () => window.open("tel:+919023668571") }
-  ];
-  let cmdIdx = 0, cmdCat = "all", cmdShown = cmdActions.slice(), cmdOpener = null;
-
-  function filterCmd() {
-    const q = (cmdIn?.value || "").trim().toLowerCase();
-    cmdShown = cmdActions.filter((a) => {
-      const cm = cmdCat === "all" || a.cat === cmdCat;
-      const qm = !q || a.label.toLowerCase().includes(q) || a.sub.toLowerCase().includes(q);
-      return cm && qm;
-    });
-    cmdIdx = 0;
-    renderCmd();
-  }
-
-  function renderCmd() {
-    if (!cmdList) return;
-    cmdList.innerHTML = cmdShown.length
-      ? cmdShown.map((a, i) => `<button class="cmd-item rubber ${i === cmdIdx ? "selected" : ""}" type="button" data-ci="${i}"><span>${a.label}</span><span class="cmd-sub">${a.sub}</span></button>`).join("")
-      : `<div style="padding:0.85rem;text-align:center;font-size:0.82rem;color:var(--ink-tertiary);">No matches found.</div>`;
-  }
-  function openCmd() {
-    if (!cmdBg) return;
-    cmdOpener = document.activeElement;
-    setSheet(false);
-    cmdBg.removeAttribute("inert"); cmdBg.setAttribute("aria-hidden", "false"); cmdBg.classList.add("open");
-    cmdCat = "all";
-    $$(".pill-btn", cmdFilters || document).forEach((b) => b.classList.toggle("active", b.getAttribute("data-cmd-cat") === "all"));
-    if (cmdIn) cmdIn.value = "";
-    filterCmd();
-    if (cmdBox && !prefersReduced) popElement(cmdBox, 0.95, 0.3, 0.68);
-    cmdIn?.focus();
-  }
-  function closeCmd() {
-    if (!cmdBg) return;
-    if (cmdBg.contains(document.activeElement)) document.activeElement.blur();
-    cmdBg.classList.remove("open"); cmdBg.setAttribute("aria-hidden", "true"); cmdBg.setAttribute("inert", "");
-    if (cmdOpener && typeof cmdOpener.focus === "function" && cmdOpener.offsetParent !== null) cmdOpener.focus();
-  }
-  $("#open-cmd-btn")?.addEventListener("click", openCmd);
-  $("#sheet-cmd-btn")?.addEventListener("click", openCmd);
-  cmdBg?.addEventListener("click", (e) => { if (e.target === cmdBg) closeCmd(); });
-  cmdIn?.addEventListener("input", filterCmd);
-  cmdFilters?.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-cmd-cat]");
-    if (!b) return;
-    haptic(4);
-    cmdCat = b.getAttribute("data-cmd-cat");
-    $$(".pill-btn", cmdFilters).forEach((x) => x.classList.toggle("active", x === b));
-    filterCmd();
-  });
-  cmdList?.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-ci]");
-    if (!b) return;
-    const item = cmdShown[Number(b.getAttribute("data-ci"))];
-    closeCmd(); item?.run();
-  });
-
   document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      cmdBg?.classList.contains("open") ? closeCmd() : openCmd();
-      return;
-    }
     if (e.key === "Escape") {
       if (island?.classList.contains("is-open")) setIsland(false);
-      if (cmdBg?.classList.contains("open")) closeCmd();
       if (modalBg?.classList.contains("open")) closeModal(0);
       if (mobileSheet?.classList.contains("open")) setSheet(false);
       return;
@@ -2700,12 +2602,6 @@
     if (modalBg?.classList.contains("open") && modalNav) {
       if (e.key === "ArrowLeft") { e.preventDefault(); stepModal(-1); }
       else if (e.key === "ArrowRight") { e.preventDefault(); stepModal(1); }
-      return;
-    }
-    if (cmdBg?.classList.contains("open") && cmdShown.length) {
-      if (e.key === "ArrowDown") { e.preventDefault(); cmdIdx = (cmdIdx + 1) % cmdShown.length; renderCmd(); }
-      else if (e.key === "ArrowUp") { e.preventDefault(); cmdIdx = (cmdIdx - 1 + cmdShown.length) % cmdShown.length; renderCmd(); }
-      else if (e.key === "Enter") { e.preventDefault(); const item = cmdShown[cmdIdx]; closeCmd(); item?.run(); }
     }
   });
 
