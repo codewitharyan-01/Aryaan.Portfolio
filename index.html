@@ -21,10 +21,12 @@
   <div class="header-wrap">
     <div class="container">
       <header class="glass-nav" id="site-header">
-        <a href="#top" class="nav-wordmark rubber" aria-label="Aryan Patel Home">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Aryan Patel</span>
-        </a>
+        <div class="nav-brand-tray">
+          <a href="#top" class="nav-wordmark rubber" aria-label="Aryan Patel Home">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Aryan Patel</span>
+          </a>
+        </div>
 
         <nav class="nav-pill-group" id="desktop-nav" aria-label="Primary Navigation">
           <div class="nav-thumb" id="nav-thumb" aria-hidden="true"></div>
@@ -44,11 +46,11 @@
             </svg>
           </button>
           <a class="nav-contact-btn rubber" href="#contact">Contact</a>
-          <button class="mobile-menu-btn rubber" id="open-sheet-btn" type="button" aria-label="Open Menu">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" y1="8" x2="20" y2="8"></line>
-              <line x1="4" y1="16" x2="20" y2="16"></line>
-            </svg>
+          <button class="mobile-menu-btn rubber" id="open-sheet-btn" type="button" aria-label="Open Menu" aria-expanded="false">
+            <span class="ham-icon" aria-hidden="true">
+              <span class="ham-bar ham-bar-1"></span>
+              <span class="ham-bar ham-bar-2"></span>
+            </span>
             <span>Menu</span>
           </button>
         </div>
@@ -342,17 +344,19 @@
             <button class="pill-btn rubber" type="button" data-filter="client">Client &amp; SEO</button>
             <button class="pill-btn rubber" type="button" data-filter="ai">AI &amp; Startup</button>
           </div>
-          <div class="glass glass-strong spotlight-stage" id="spotlight-stage"></div>
-          <div class="work-dock" id="work-dock" role="tablist" aria-label="Select Project"></div>
+          <div class="work-dock" id="work-dock" role="list" aria-label="Featured Projects — tap any tile to expand"></div>
         </div>
 
         <div class="glass glass-strong github-shell reveal" id="work-github-pane" hidden>
           <div class="github-top">
             <span class="chip chip-accent" id="gh-status">59 public repositories</span>
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;flex:1;justify-content:flex-end;">
-              <div class="search-wrap">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.4" y2="16.4"/></svg>
-                <input class="search-input" id="repo-search" type="search" placeholder="Search repos..." aria-label="Search GitHub repositories" />
+              <div class="search-wrap spotlight-search">
+                <span class="search-badge" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.4" y2="16.4"/></svg>
+                </span>
+                <input class="search-input" id="repo-search" type="search" placeholder="Spotlight repos..." aria-label="Search GitHub repositories" />
+                <button class="search-clear" type="button" data-clear-for="repo-search" aria-label="Clear search" hidden>×</button>
               </div>
               <div class="filter-pills" id="repo-langs">
                 <button class="pill-btn rubber active" type="button" data-lang="all">All</button>
@@ -385,7 +389,14 @@
 
         <div class="cap-rings reveal" id="cap-rings"></div>
         <div class="glass glass-strong cap-cloud-shell reveal">
-          <div class="cap-cloud" id="cap-cloud"></div>
+          <div class="marquee-stage" id="cap-marquee-stage" aria-label="Interactive skills marquee">
+            <div class="marquee-ribbon marquee-ribbon-a">
+              <div class="marquee-track marquee-left" id="cap-marquee-1"></div>
+            </div>
+            <div class="marquee-ribbon marquee-ribbon-b">
+              <div class="marquee-track marquee-right" id="cap-marquee-2"></div>
+            </div>
+          </div>
           <div class="skill-popover" id="skill-popover" hidden aria-live="polite"></div>
         </div>
       </div>
@@ -483,9 +494,12 @@
             <div class="sec-kicker">06 · Credentials Vault</div>
             <h2 class="sec-title"><span data-count="43">43</span> Verified Certificates</h2>
           </div>
-          <div class="search-wrap" style="max-width:250px;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.4" y2="16.4"/></svg>
-            <input class="search-input" id="cert-search" type="search" placeholder="Search 43 certs..." aria-label="Search certificates" />
+          <div class="search-wrap spotlight-search" style="max-width:270px;">
+            <span class="search-badge" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.4" y2="16.4"/></svg>
+            </span>
+            <input class="search-input" id="cert-search" type="search" placeholder="Spotlight 43 certs..." aria-label="Search certificates" />
+            <button class="search-clear" type="button" data-clear-for="cert-search" aria-label="Clear search" hidden>×</button>
           </div>
         </div>
 
@@ -612,10 +626,22 @@
     </div>
   </div>
 
-  <!-- COMMAND PALETTE (INSTANT, NO ANIMATION) -->
-  <div class="cmd-backdrop" id="cmd-palette" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Quick Jump">
-    <div class="cmd-box">
-      <input class="cmd-input" id="cmd-input" type="text" placeholder="Jump to section or open CV..." autocomplete="off" />
+  <!-- iOS SPOTLIGHT COMMAND PALETTE -->
+  <div class="cmd-backdrop" id="cmd-palette" aria-hidden="true" inert role="dialog" aria-modal="true" aria-label="Spotlight Search">
+    <div class="cmd-box" id="cmd-box">
+      <div class="cmd-search-bar">
+        <span class="cmd-search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.4" y2="16.4"/></svg>
+        </span>
+        <input class="cmd-input" id="cmd-input" type="text" placeholder="Spotlight search sections, skills, CVs..." autocomplete="off" />
+        <kbd class="cmd-kbd">⌘K</kbd>
+      </div>
+      <div class="cmd-filters" id="cmd-filters" role="group" aria-label="Filter Spotlight results">
+        <button class="pill-btn rubber active" type="button" data-cmd-cat="all">All</button>
+        <button class="pill-btn rubber" type="button" data-cmd-cat="section">Sections</button>
+        <button class="pill-btn rubber" type="button" data-cmd-cat="cv">Resumes</button>
+        <button class="pill-btn rubber" type="button" data-cmd-cat="action">Quick Actions</button>
+      </div>
       <div class="cmd-list" id="cmd-list"></div>
     </div>
   </div>

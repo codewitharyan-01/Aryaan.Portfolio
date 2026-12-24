@@ -1150,6 +1150,7 @@
 
   function setSheet(open, initialVel = 0) {
     if (!mobileSheet || !sheetBackdrop) return;
+    openSheetBtn?.setAttribute("aria-expanded", String(open));
     const h = Math.max(260, mobileSheet.offsetHeight || 320);
     if (open) {
       sheetOpener = document.activeElement;
@@ -1466,11 +1467,10 @@
   });
   enableThumbScrub(workSeg, ".seg-thumb", ".seg-btn", (el) => el.click());
 
-  const spotlightStage = $("#spotlight-stage");
   const workDock = $("#work-dock");
   const projectFilters = $("#project-filters");
   let projFilter = "all";
-  let activeProjId = DATA.featuredProjects[0]?.id || "nearkart";
+  let activeProjId = null;
   let liveOnId = null;
 
   function getFilteredProjects() {
@@ -1478,110 +1478,128 @@
     return DATA.featuredProjects.filter((p) => p.category === projFilter);
   }
 
-  function renderSpotlight(animate = false) {
-    if (!spotlightStage || !workDock) return;
+  function renderWorkDock(animate = false) {
+    if (!workDock) return;
     const list = getFilteredProjects();
     if (!list.length) return;
-    if (!list.some((p) => p.id === activeProjId)) activeProjId = list[0].id;
-    const p = list.find((item) => item.id === activeProjId) || list[0];
-    const safe = canEmbedUrl(p.liveUrl);
-    const isLive = safe && liveOnId === p.id;
+    if (activeProjId && !list.some((p) => p.id === activeProjId)) activeProjId = null;
+    const activeProj = activeProjId ? list.find((item) => item.id === activeProjId) : null;
 
-    const fill = () => {
-      spotlightStage.innerHTML = `
-        <div class="spotlight-browser">
-          <div class="browser-bar">
-            <div style="display:flex;align-items:center;gap:0.55rem;min-width:0;">
-              <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="browser-url">${p.domain || "project"}</span>
+    let expandedHtml = "";
+    if (activeProj) {
+      const p = activeProj;
+      const safe = canEmbedUrl(p.liveUrl);
+      const isLive = safe && liveOnId === p.id;
+      expandedHtml = `
+        <div class="work-expanded-capsule" id="work-expanded-capsule">
+          <div class="spotlight-browser">
+            <div class="browser-bar">
+              <div style="display:flex;align-items:center;gap:0.55rem;min-width:0;">
+                <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="browser-url">${p.domain || "project"}</span>
+              </div>
+              ${safe ? `<button class="live-toggle rubber ${isLive ? "is-on" : ""}" type="button" data-stage-live="${p.id}">${isLive ? "Live On" : "Live View"}</button>` : `<span class="chip" style="font-size:0.64rem;padding:0.16rem 0.5rem;">${p.year}</span>`}
             </div>
-            ${safe ? `<button class="live-toggle rubber ${isLive ? "is-on" : ""}" type="button" data-stage-live="${p.id}">${isLive ? "Live On" : "Live View"}</button>` : `<span class="chip" style="font-size:0.64rem;padding:0.16rem 0.5rem;">${p.year}</span>`}
-          </div>
-          <div class="spotlight-viewport">
-            ${
-              isLive
-                ? `<div class="project-iframe-wrap"><iframe src="${p.liveUrl}" title="${p.title}" loading="eager" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>`
-                : `<img class="project-thumb" src="${p.image}" alt="${p.title}" loading="eager" />`
-            }
-          </div>
-        </div>
-
-        <div class="spotlight-info">
-          <div>
-            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
-              <span class="chip chip-accent">${p.categoryLabel}</span>
-              <span class="chip">${p.year}</span>
-            </div>
-            <h3 class="spotlight-title">${p.title}</h3>
-            <p class="spotlight-summary" style="margin-top:0.55rem;">${p.summary}</p>
-            ${p.outcome ? `<div class="spotlight-outcome" style="margin-top:0.75rem;">${p.outcome}</div>` : ""}
-            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.75rem;">
-              ${p.stack.map((t) => `<span class="chip" style="font-size:0.7rem;">${t}</span>`).join("")}
+            <div class="spotlight-viewport">
+              ${
+                isLive
+                  ? `<div class="project-iframe-wrap"><iframe src="${p.liveUrl}" title="${p.title}" loading="eager" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>`
+                  : `<img class="project-thumb" src="${p.image}" alt="${p.title}" loading="eager" />`
+              }
             </div>
           </div>
 
-          <div class="spotlight-actions">
-            ${p.liveUrl ? `<a class="btn btn-primary btn-sm rubber" href="${p.liveUrl}" target="_blank" rel="noopener"><span>Open Live</span>${icon("arrowUpRight", 13)}</a>` : ""}
-            <button class="btn btn-glass btn-sm rubber" type="button" data-project-id="${p.id}">Case Study</button>
-            ${p.repoUrl ? `<a class="btn btn-glass btn-sm rubber" href="${p.repoUrl}" target="_blank" rel="noopener">${icon("code", 14)}<span>Code</span></a>` : ""}
+          <div class="spotlight-info">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.45rem;">
+                <div style="display:flex;align-items:center;gap:0.42rem;flex-wrap:wrap;">
+                  <span class="chip chip-accent">${p.categoryLabel}</span>
+                  <span class="chip">${p.year}</span>
+                </div>
+                <button class="icon-pill-btn rubber" type="button" data-close-proj="1" aria-label="Collapse project">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <h3 class="spotlight-title">${p.title}</h3>
+              <p class="spotlight-summary" style="margin-top:0.55rem;">${p.summary}</p>
+              ${p.outcome ? `<div class="spotlight-outcome" style="margin-top:0.75rem;">${p.outcome}</div>` : ""}
+              <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.75rem;">
+                ${p.stack.map((t) => `<span class="chip" style="font-size:0.7rem;">${t}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="spotlight-actions">
+              ${p.liveUrl ? `<a class="btn btn-primary btn-sm rubber" href="${p.liveUrl}" target="_blank" rel="noopener"><span>Open Live</span>${icon("arrowUpRight", 13)}</a>` : ""}
+              <button class="btn btn-glass btn-sm rubber" type="button" data-project-id="${p.id}">Case Study</button>
+              ${p.repoUrl ? `<a class="btn btn-glass btn-sm rubber" href="${p.repoUrl}" target="_blank" rel="noopener">${icon("code", 14)}<span>Code</span></a>` : ""}
+            </div>
           </div>
         </div>
       `;
-    };
-
-    if (animate && !prefersReduced) {
-      spotlightStage.classList.add("swapping");
-      setTimeout(() => {
-        fill();
-        spotlightStage.classList.remove("swapping");
-        popElement(spotlightStage, 0.985, 0.34, 0.62);
-      }, 130);
-    } else {
-      fill();
     }
 
-    workDock.innerHTML = list
+    const tilesHtml = list
       .map(
         (item) => `
-      <button class="work-tile rubber ${item.id === p.id ? "active" : ""}" type="button" role="tab" aria-selected="${item.id === p.id}" data-pick-proj="${item.id}">
+      <button class="work-tile rubber ${item.id === activeProjId ? "active" : ""}" type="button" role="listitem" aria-expanded="${item.id === activeProjId}" data-pick-proj="${item.id}">
         <img class="work-tile-img" src="${item.image}" alt="${item.title}" loading="lazy" />
         <span class="work-tile-name">
           <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.title.split("—")[0].trim()}</span>
           ${item.liveUrl ? `<span class="status-dot" style="width:6px;height:6px;" title="Live"></span>` : ""}
         </span>
+        <span class="work-tile-cat">${item.categoryLabel}</span>
       </button>`
       )
       .join("");
+
+    workDock.innerHTML = expandedHtml + tilesHtml;
+    const cap = $("#work-expanded-capsule", workDock);
+    if (animate && cap && !prefersReduced) {
+      popElement(cap, 0.94, 0.36, 0.66);
+    }
   }
 
-  renderSpotlight(false);
+  renderWorkDock(false);
 
   projectFilters?.addEventListener("click", (e) => {
     const b = e.target.closest("[data-filter]");
     if (!b) return;
+    haptic(5);
     $$(".pill-btn", projectFilters).forEach((x) => x.classList.remove("active"));
     b.classList.add("active");
     projFilter = b.getAttribute("data-filter");
     liveOnId = null;
-    renderSpotlight(true);
+    renderWorkDock(true);
   });
 
   workDock?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close-proj]")) {
+      haptic(5);
+      activeProjId = null;
+      liveOnId = null;
+      renderWorkDock(false);
+      return;
+    }
+    const tog = e.target.closest("[data-stage-live]");
+    if (tog) {
+      haptic(5);
+      const pid = tog.getAttribute("data-stage-live");
+      liveOnId = liveOnId === pid ? null : pid;
+      renderWorkDock(false);
+      return;
+    }
     const tile = e.target.closest("[data-pick-proj]");
     if (!tile) return;
+    haptic(6);
     const pid = tile.getAttribute("data-pick-proj");
-    if (pid === activeProjId) return;
-    activeProjId = pid;
+    activeProjId = activeProjId === pid ? null : pid;
     liveOnId = null;
-    renderSpotlight(true);
-  });
-
-  spotlightStage?.addEventListener("click", (e) => {
-    const tog = e.target.closest("[data-stage-live]");
-    if (!tog) return;
-    const pid = tog.getAttribute("data-stage-live");
-    liveOnId = liveOnId === pid ? null : pid;
-    renderSpotlight(false);
+    renderWorkDock(true);
+    if (activeProjId) {
+      requestAnimationFrame(() => {
+        $("#work-expanded-capsule", workDock)?.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "nearest" });
+      });
+    }
   });
 
   // GitHub Explorer
@@ -1676,9 +1694,11 @@
     }
   })();
 
-  // ─── 04 · REDESIGNED CAPABILITIES (ANIMATED SVG RINGS + SKILL CLOUD) ───
+  // ─── 04 · REDESIGNED CAPABILITIES (ANIMATED SVG RINGS + 2 ANGLED MARQUEES) ───
   const capRings = $("#cap-rings");
-  const capCloud = $("#cap-cloud");
+  const capMarqueeStage = $("#cap-marquee-stage");
+  const capMarquee1 = $("#cap-marquee-1");
+  const capMarquee2 = $("#cap-marquee-2");
   const skillPopover = $("#skill-popover");
   const ringMeta = [
     { id: 0, label: "Full-Stack & Web", pct: 92, color: "#0fa37c" },
@@ -1702,19 +1722,27 @@
   }[s] || s);
 
   let activeCapGroup = "all";
+  let selectedSkillRaw = "";
   const circ = 2 * Math.PI * 24;
 
-  function renderCapCloud() {
-    if (!capCloud || !Array.isArray(DATA.skillsMatrix)) return;
-    const items = [];
+  function renderCapMarquees() {
+    if (!capMarquee1 || !capMarquee2 || !Array.isArray(DATA.skillsMatrix)) return;
+    const allItems = [];
     DATA.skillsMatrix.forEach((g, gi) => {
-      if (activeCapGroup !== "all" && activeCapGroup !== gi) return;
       const col = ringMeta[gi]?.color || "#0071e3";
-      g.items.forEach((s) => items.push({ raw: s, label: shortSkill(s), color: col }));
+      g.items.forEach((s) => allItems.push({ raw: s, label: shortSkill(s), color: col, gi }));
     });
-    capCloud.innerHTML = items
-      .map((it) => `<button class="skill-pill rubber" type="button" data-skill="${it.raw.replace(/"/g, "&quot;")}"><span class="skill-dot" style="background:${it.color};"></span><span>${it.label}</span></button>`)
-      .join("");
+    const row1 = allItems.filter((_, i) => i % 2 === 0);
+    const row2 = allItems.filter((_, i) => i % 2 === 1);
+    const pillHtml = (it) => {
+      const dim = activeCapGroup !== "all" && activeCapGroup !== it.gi ? "is-dim" : "";
+      const sel = selectedSkillRaw === it.raw ? "selected" : "";
+      return `<button class="skill-pill rubber ${dim} ${sel}" type="button" data-cap-gi="${it.gi}" data-skill="${it.raw.replace(/"/g, "&quot;")}"><span class="skill-dot" style="background:${it.color};"></span><span>${it.label}</span></button>`;
+    };
+    const r1 = row1.map(pillHtml).join("");
+    const r2 = row2.map(pillHtml).join("");
+    capMarquee1.innerHTML = r1 + r1;
+    capMarquee2.innerHTML = r2 + r2;
   }
 
   if (capRings && Array.isArray(DATA.skillsMatrix)) {
@@ -1738,7 +1766,7 @@
       })
       .join("");
 
-    renderCapCloud();
+    renderCapMarquees();
 
     // Animate SVG progress rings smoothly once visible
     if ("IntersectionObserver" in window && !prefersReduced) {
@@ -1761,21 +1789,24 @@
     capRings.addEventListener("click", (e) => {
       const card = e.target.closest("[data-cap-group]");
       if (!card) return;
+      haptic(5);
       const gi = Number(card.getAttribute("data-cap-group"));
       activeCapGroup = activeCapGroup === gi ? "all" : gi;
       $$(".ring-card", capRings).forEach((c) => c.classList.toggle("active", Number(c.getAttribute("data-cap-group")) === activeCapGroup));
-      if (skillPopover) skillPopover.hidden = true;
-      renderCapCloud();
+      $$(".skill-pill", capMarqueeStage || document).forEach((p) => {
+        const pgi = Number(p.getAttribute("data-cap-gi"));
+        p.classList.toggle("is-dim", activeCapGroup !== "all" && pgi !== activeCapGroup);
+      });
     });
 
-    capCloud?.addEventListener("click", (e) => {
+    capMarqueeStage?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-skill]");
       if (!btn) return;
       const raw = btn.getAttribute("data-skill");
-      const wasSel = btn.classList.contains("selected");
-      $$(".skill-pill", capCloud).forEach((p) => p.classList.remove("selected"));
+      const wasSel = selectedSkillRaw === raw;
+      selectedSkillRaw = wasSel ? "" : raw;
+      $$(".skill-pill", capMarqueeStage).forEach((p) => p.classList.toggle("selected", p.getAttribute("data-skill") === selectedSkillRaw));
       if (wasSel && skillPopover) { skillPopover.hidden = true; return; }
-      btn.classList.add("selected");
       haptic(5);
       if (skillPopover) {
         const label = btn.textContent.trim() || raw;
@@ -2426,38 +2457,72 @@
     }
   });
 
-  // ─── COMMAND PALETTE (INSTANT) ───
+  // ─── SPOTLIGHT INLINE SEARCH CLEAR BUTTONS ───
+  $$(".spotlight-search .search-input").forEach((inp) => {
+    const clr = inp.parentElement?.querySelector(".search-clear");
+    if (!clr) return;
+    inp.addEventListener("input", () => { clr.hidden = !inp.value.length; });
+    clr.addEventListener("click", () => {
+      haptic(4);
+      inp.value = "";
+      clr.hidden = true;
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+      inp.focus();
+    });
+  });
+
+  // ─── iOS SPOTLIGHT COMMAND PALETTE ───
   const cmdBg = $("#cmd-palette");
+  const cmdBox = $("#cmd-box");
   const cmdIn = $("#cmd-input");
+  const cmdFilters = $("#cmd-filters");
   const cmdList = $("#cmd-list");
   const cmdActions = [
-    { label: "Story", sub: "01", run: () => location.hash = "#story" },
-    { label: "Systems & Automations", sub: "02", run: () => location.hash = "#systems" },
-    { label: "Products & Live Builds", sub: "03", run: () => location.hash = "#work" },
-    { label: "Capabilities & Stack", sub: "04", run: () => location.hash = "#skills" },
-    { label: "Awards & Internships", sub: "05", run: () => location.hash = "#honors" },
-    { label: "3D Certificates (43)", sub: "06", run: () => location.hash = "#vault" },
-    { label: "YouTube Channel (@Gsa-3)", sub: "1K+ Subs", run: () => window.open("https://youtube.com/@Gsa-3", "_blank", "noopener") },
-    { label: "Contact Footer", sub: "Direct", run: () => location.hash = "#contact" },
-    { label: "Software Development CV", sub: "PDF", run: () => window.open("assets/cv/Aryan-Patel-Software-Development-CV.pdf", "_blank", "noopener") },
-    { label: "Cybersecurity CV", sub: "PDF", run: () => window.open("assets/cv/Aryan-Patel-Cybersecurity-CV.pdf", "_blank", "noopener") },
-    { label: "Cloud Engineering CV", sub: "PDF", run: () => window.open("assets/cv/Aryan-Patel-Cloud-Engineering-CV.pdf", "_blank", "noopener") },
-    { label: "Copy Email", sub: "Gmail", run: () => navigator.clipboard?.writeText("aryan04102001@gmail.com").then(() => showToast("Copied aryan04102001@gmail.com")) },
-    { label: "Call +91 90236 68571", sub: "Phone", run: () => window.open("tel:+919023668571") }
+    { cat: "section", label: "Story", sub: "01", run: () => location.hash = "#story" },
+    { cat: "section", label: "Systems & Automations", sub: "02", run: () => location.hash = "#systems" },
+    { cat: "section", label: "Products & Live Builds", sub: "03", run: () => location.hash = "#work" },
+    { cat: "section", label: "Capabilities & Stack", sub: "04", run: () => location.hash = "#skills" },
+    { cat: "section", label: "Awards & Internships", sub: "05", run: () => location.hash = "#honors" },
+    { cat: "section", label: "3D Certificates (43)", sub: "06", run: () => location.hash = "#vault" },
+    { cat: "action", label: "YouTube Channel (@Gsa-3)", sub: "1K+ Subs", run: () => window.open("https://youtube.com/@Gsa-3", "_blank", "noopener") },
+    { cat: "action", label: "ForbTech Solutions", sub: "Company", run: () => window.open("https://forb-tech-solutions.vercel.app", "_blank", "noopener") },
+    { cat: "section", label: "Contact Footer", sub: "Direct", run: () => location.hash = "#contact" },
+    { cat: "cv", label: "Software Development CV", sub: "PDF", run: () => window.open("assets/cv/Aryan-Patel-Software-Development-CV.pdf", "_blank", "noopener") },
+    { cat: "cv", label: "Cybersecurity CV", sub: "PDF", run: () => window.open("assets/cv/Aryan-Patel-Cybersecurity-CV.pdf", "_blank", "noopener") },
+    { cat: "cv", label: "Cloud Engineering CV", sub: "PDF", run: () => window.open("assets/cv/Aryan-Patel-Cloud-Engineering-CV.pdf", "_blank", "noopener") },
+    { cat: "action", label: "Copy Email", sub: "Gmail", run: () => navigator.clipboard?.writeText("aryan04102001@gmail.com").then(() => showToast("Copied aryan04102001@gmail.com")) },
+    { cat: "action", label: "Call +91 90236 68571", sub: "Phone", run: () => window.open("tel:+919023668571") }
   ];
-  let cmdIdx = 0, cmdShown = cmdActions.slice(), cmdOpener = null;
+  let cmdIdx = 0, cmdCat = "all", cmdShown = cmdActions.slice(), cmdOpener = null;
+
+  function filterCmd() {
+    const q = (cmdIn?.value || "").trim().toLowerCase();
+    cmdShown = cmdActions.filter((a) => {
+      const cm = cmdCat === "all" || a.cat === cmdCat;
+      const qm = !q || a.label.toLowerCase().includes(q) || a.sub.toLowerCase().includes(q);
+      return cm && qm;
+    });
+    cmdIdx = 0;
+    renderCmd();
+  }
 
   function renderCmd() {
     if (!cmdList) return;
-    cmdList.innerHTML = cmdShown.map((a, i) => `<button class="cmd-item ${i === cmdIdx ? "selected" : ""}" type="button" data-ci="${i}"><span>${a.label}</span><span class="cmd-sub">${a.sub}</span></button>`).join("");
+    cmdList.innerHTML = cmdShown.length
+      ? cmdShown.map((a, i) => `<button class="cmd-item rubber ${i === cmdIdx ? "selected" : ""}" type="button" data-ci="${i}"><span>${a.label}</span><span class="cmd-sub">${a.sub}</span></button>`).join("")
+      : `<div style="padding:0.85rem;text-align:center;font-size:0.82rem;color:var(--ink-tertiary);">No matches found.</div>`;
   }
   function openCmd() {
     if (!cmdBg) return;
     cmdOpener = document.activeElement;
     setSheet(false);
     cmdBg.removeAttribute("inert"); cmdBg.setAttribute("aria-hidden", "false"); cmdBg.classList.add("open");
-    cmdShown = cmdActions.slice(); cmdIdx = 0; renderCmd();
-    if (cmdIn) { cmdIn.value = ""; cmdIn.focus(); }
+    cmdCat = "all";
+    $$(".pill-btn", cmdFilters || document).forEach((b) => b.classList.toggle("active", b.getAttribute("data-cmd-cat") === "all"));
+    if (cmdIn) cmdIn.value = "";
+    filterCmd();
+    if (cmdBox && !prefersReduced) popElement(cmdBox, 0.95, 0.3, 0.68);
+    cmdIn?.focus();
   }
   function closeCmd() {
     if (!cmdBg) return;
@@ -2468,10 +2533,14 @@
   $("#open-cmd-btn")?.addEventListener("click", openCmd);
   $("#sheet-cmd-btn")?.addEventListener("click", openCmd);
   cmdBg?.addEventListener("click", (e) => { if (e.target === cmdBg) closeCmd(); });
-  cmdIn?.addEventListener("input", (e) => {
-    const q = e.target.value.trim().toLowerCase();
-    cmdShown = cmdActions.filter((a) => a.label.toLowerCase().includes(q) || a.sub.toLowerCase().includes(q));
-    cmdIdx = 0; renderCmd();
+  cmdIn?.addEventListener("input", filterCmd);
+  cmdFilters?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cmd-cat]");
+    if (!b) return;
+    haptic(4);
+    cmdCat = b.getAttribute("data-cmd-cat");
+    $$(".pill-btn", cmdFilters).forEach((x) => x.classList.toggle("active", x === b));
+    filterCmd();
   });
   cmdList?.addEventListener("click", (e) => {
     const b = e.target.closest("[data-ci]");
