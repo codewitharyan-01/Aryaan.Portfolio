@@ -20,6 +20,7 @@ window.PORTFOLIO_DATA = {
     whatsapp: "https://wa.me/919023668571",
     github: "https://github.com/codewitharyan-01",
     linkedin: "https://linkedin.com/in/aryan-patel-19b866324",
+    youtube: "https://youtube.com/@Gsa-3",
     instagram: "https://www.instagram.com/1.aryaan/",
     avatar: "assets/aryan-github.jpg",
     signature: "assets/signature.png"
@@ -513,11 +514,13 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
     },
     {
       title: "YouTube Tech Creator — 1,000+ Subscribers",
-      org: "Independent Tech & Coding Channel",
+      org: "Independent Tech & Coding Channel (@Gsa-3)",
       highlight: "100,000+ Views (1 Lakh+)",
       date: "Ongoing",
       desc: "Educating learners on web development, AI tools, and practical tech tutorials with 1K+ subscribers and 1L+ total views.",
-      statusText: "1K+ Subs · 1L+ Views"
+      statusText: "1K+ Subs · 1L+ Views",
+      externalUrl: "https://youtube.com/@Gsa-3",
+      externalLabel: "YouTube"
     },
     {
       title: "SSIP Startup Support Selection — Wispa AI",

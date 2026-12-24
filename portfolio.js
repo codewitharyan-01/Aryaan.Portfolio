@@ -1,7 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   PORTFOLIO KINETIC ENGINE — Aryan Patel (Apple Pro Studio Edition)
-   3D Tilt Pass · 3D Certificate Coverflow (43 Real Previews) ·
-   View Transitions · Scrollytelling · Timeline Spine · Modal Carousel
+   ARYAN PATEL — iOS 26 FLUID GLASS & RUBBER PHYSICS ENGINE
+   Coupled 2D Squash-and-Stretch Springs · Liquid Droplet Pill Thumbs ·
+   Velocity-Handoff Sheets & Modals · Dynamic Island Toast ·
+   1:1 Swipe Flick 3D Coverflow · Zero Background Clutter · Zero Cursor Sheen
    ═══════════════════════════════════════════════════════════════════════ */
 
 (function () {
@@ -13,191 +14,903 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // ─── CRISP SVG ICON REGISTRY ───
-  function svgIcon(name, size = 15, cls = "btn-svg") {
-    const icons = {
+  // ─── MINIMALIST SVG ICONS ───
+  function icon(name, size = 16) {
+    const paths = {
       arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
-      arrowLeft: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
       arrowUpRight: '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>',
-      chevronLeft: '<polyline points="15 18 9 12 15 6"/>',
-      chevronRight: '<polyline points="9 18 15 12 9 6"/>',
-      play: '<polygon points="6 3 20 12 6 21 6 3"/>',
-      zoom: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>',
-      copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
       check: '<polyline points="20 6 9 17 4 12"/>',
-      sparkles: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M5 19l.8 2.2L8 22l-2.2.8L5 25l-.8-2.2L2 22l2.2-.8L5 19z"/>',
+      trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+      award: '<circle cx="12" cy="8" r="5.5"/><path d="M8.5 13L7 21l5-3 5 3-1.5-8"/>',
+      play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+      rocket: '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2"/><path d="m12 15-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/>',
+      cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/>',
+      gradCap: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+      globe: '<circle cx="12" cy="12" r="9.5"/><line x1="2.5" y1="12" x2="21.5" y2="12"/><path d="M12 2.5a14 14 0 0 1 3.5 9.5 14 14 0 0 1-3.5 9.5 14 14 0 0 1-3.5-9.5 14 14 0 0 1 3.5-9.5z"/>',
+      sparkles: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>',
       activity: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
-      globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
-      cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>',
-      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-      database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
       zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
       layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
-      trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
-      award: '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
-      rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>',
-      cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
-      gradCap: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'
+      zoom: '<circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.4" y2="16.4"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>'
     };
-    return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.arrowRight}</svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.arrowRight}</svg>`;
   }
 
-  // ─── TOAST FEEDBACK ───
+  function haptic(ms = 6) {
+    if (!prefersReduced && navigator.vibrate) {
+      try { navigator.vibrate(ms); } catch {}
+    }
+  }
+
+  // ─── DYNAMIC ISLAND TOAST (SPRING POP + SWIPE-DOWN DISMISS) ───
   const toastEl = $("#toast");
   let toastTimer = null;
+  let toastOpen = false;
+  let toastY = 0;
+
+  function setToastVisual(y, sc) {
+    if (!toastEl) return;
+    toastEl.style.transform = `translate3d(-50%, ${y.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+  }
+
+  function hideToast(velY = 0) {
+    if (!toastEl || !toastOpen) return;
+    toastOpen = false;
+    clearTimeout(toastTimer);
+    toastEl.classList.remove("show");
+    if (prefersReduced) { setToastVisual(28, 0.9); return; }
+    springAnimate(toastEl, {
+      from: toastY,
+      to: 44,
+      velocity: velY,
+      response: 0.28,
+      damping: 0.85,
+      onUpdate: (y) => {
+        toastY = y;
+        setToastVisual(y, Math.max(0.86, 1 - Math.abs(y) * 0.0025));
+      }
+    });
+  }
 
   function showToast(msg) {
     if (!toastEl) return;
     toastEl.textContent = msg;
+    toastOpen = true;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+    haptic(8);
+    if (prefersReduced) {
+      toastY = 0;
+      setToastVisual(0, 1);
+    } else {
+      springAnimate(toastEl, {
+        from: 34,
+        to: 0,
+        velocity: -120,
+        response: 0.36,
+        damping: 0.62,
+        onUpdate: (y) => {
+          toastY = y;
+          const sc = 1 + Math.max(-0.1, Math.min(0.06, -y * 0.0032));
+          setToastVisual(y, sc);
+        },
+        onDone: () => { toastY = 0; setToastVisual(0, 1); }
+      });
+    }
+    toastTimer = setTimeout(() => hideToast(0), 2300);
   }
 
-  // ─── COPY HANDLERS ───
+  if (toastEl) {
+    let tDrag = false, tId = null, tStartY = 0, tHist = [];
+    toastEl.addEventListener("pointerdown", (e) => {
+      if (!toastOpen) return;
+      tDrag = true; tId = e.pointerId; tStartY = e.clientY - toastY;
+      tHist = [{ y: e.clientY, t: performance.now() }];
+      clearTimeout(toastTimer);
+      const prev = activeSprings.get(toastEl);
+      if (prev) cancelAnimationFrame(prev);
+      toastEl.classList.add("is-springing");
+      try { toastEl.setPointerCapture(tId); } catch {}
+    });
+    toastEl.addEventListener("pointermove", (e) => {
+      if (!tDrag || e.pointerId !== tId) return;
+      const raw = e.clientY - tStartY;
+      toastY = raw < 0 ? -rubberband(-raw, 36, 0.38) : raw;
+      setToastVisual(toastY, Math.max(0.88, 1 - Math.abs(toastY) * 0.0022));
+      tHist.push({ y: e.clientY, t: performance.now() });
+      while (tHist.length > 5) tHist.shift();
+    });
+    function endToastDrag(e) {
+      if (!tDrag || (e.pointerId !== undefined && e.pointerId !== tId)) return;
+      tDrag = false;
+      toastEl.classList.remove("is-springing");
+      let vel = 0;
+      if (tHist.length >= 2) {
+        const a = tHist[0], b = tHist[tHist.length - 1];
+        const dt = (b.t - a.t) / 1000;
+        if (dt > 0.008) vel = (b.y - a.y) / dt;
+      }
+      if (toastY > 24 || vel > 280) hideToast(vel);
+      else {
+        springAnimate(toastEl, {
+          from: toastY, to: 0, velocity: vel, response: 0.34, damping: 0.62,
+          onUpdate: (y) => { toastY = y; setToastVisual(y, 1); }
+        });
+        toastTimer = setTimeout(() => hideToast(0), 1800);
+      }
+    }
+    toastEl.addEventListener("pointerup", endToastDrag);
+    toastEl.addEventListener("pointercancel", endToastDrag);
+  }
+
   document.addEventListener("click", (e) => {
-    const copyBtn = e.target.closest("[data-copy]");
-    if (!copyBtn) return;
-    const text = copyBtn.getAttribute("data-copy");
-    if (navigator.clipboard && text) {
-      navigator.clipboard.writeText(text).then(() => showToast("Copied: " + text));
+    const btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    const val = btn.getAttribute("data-copy");
+    if (val && navigator.clipboard) {
+      navigator.clipboard.writeText(val).then(() => showToast(`Copied ${val}`));
     }
   });
 
-  // ─── POINTER-GATED SPOTLIGHT SHEEN & 3D HERO PASS TILT ───
-  const heroPass = $("#hero-pass");
-  if (finePointer && !prefersReduced) {
-    let spotRaf = null;
-    let lastEvent = null;
-    document.addEventListener("pointermove", (e) => {
-      lastEvent = e;
-      if (spotRaf) return;
-      spotRaf = requestAnimationFrame(() => {
-        const el = lastEvent.target?.closest?.(".card, .bento-tile");
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          el.style.setProperty("--mx", `${lastEvent.clientX - rect.left}px`);
-          el.style.setProperty("--my", `${lastEvent.clientY - rect.top}px`);
-        }
-        spotRaf = null;
+  // ─── TRUE DAMPED HARMONIC SPRING ENGINE (iOS FLUID INTERFACES) ───
+  // Velocity-aware spring solver for rubber cards, liquid thumbs, sheets & Coverflow
+  const activeSprings = new WeakMap();
+  const rubberState = new WeakMap();
+
+  function springAnimate(el, { from = 0, to = 1, velocity = 0, response = 0.36, damping = 0.72, onUpdate, onDone }) {
+    const prev = activeSprings.get(el);
+    if (prev) cancelAnimationFrame(prev);
+    if (!el || prefersReduced) {
+      onUpdate(to);
+      onDone?.();
+      return;
+    }
+    el.classList.add("is-springing");
+    const omega = (2 * Math.PI) / response;
+    const k = omega * omega;
+    const c = 2 * damping * omega;
+    let x = from;
+    let v = typeof velocity === "number" && Number.isFinite(velocity) ? velocity : 0;
+    let last = performance.now();
+
+    function frame(now) {
+      const dt = Math.min(0.032, (now - last) / 1000);
+      last = now;
+      v += (k * (to - x) - c * v) * dt;
+      x += v * dt;
+      onUpdate(x);
+      if (Math.abs(to - x) < 0.0015 && Math.abs(v) < 0.005) {
+        onUpdate(to);
+        activeSprings.delete(el);
+        el.classList.remove("is-springing");
+        onDone?.();
+        return;
+      }
+      activeSprings.set(el, requestAnimationFrame(frame));
+    }
+    activeSprings.set(el, requestAnimationFrame(frame));
+  }
+
+  function rubberband(offset, dim, c = 0.55) {
+    return (offset * dim * c) / (dim + c * Math.abs(offset));
+  }
+
+  function popElement(el, startScale = 1.07, response = 0.3, damping = 0.54) {
+    if (!el || prefersReduced) return;
+    springAnimate(el, {
+      from: startScale,
+      to: 1,
+      velocity: 0,
+      response,
+      damping,
+      onUpdate: (s) => { el.style.transform = `scale(${s.toFixed(4)})`; },
+      onDone: () => { el.style.transform = ""; }
+    });
+  }
+
+  function pulseArrow(btn, dir) {
+    if (!btn || prefersReduced) return;
+    springAnimate(btn, {
+      from: 1,
+      to: 0,
+      velocity: -2.4,
+      response: 0.32,
+      damping: 0.56,
+      onUpdate: (t) => {
+        const tx = dir * 6 * t;
+        const sx = 1 - 0.08 * t;
+        const sy = 1 + 0.06 * t;
+        btn.style.transform = `translate3d(${tx.toFixed(2)}px, -50%, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+      },
+      onDone: () => { btn.style.transform = ""; }
+    });
+  }
+
+  // ─── COUPLED 2D RUBBER SQUASH-STRETCH + ELASTIC DRAG/RELEASE ENGINE ───
+  function getRubberState(el) {
+    let st = rubberState.get(el);
+    if (!st) {
+      st = { tx: 0, ty: 0, sx: 1, sy: 1, rot: 0, vx: 0, vy: 0, vsx: 0, vsy: 0, vrot: 0, raf: null };
+      rubberState.set(el, st);
+    }
+    return st;
+  }
+
+  function applyRubberTransform(el, st) {
+    el.style.transform = `translate3d(${st.tx.toFixed(2)}px, ${st.ty.toFixed(2)}px, 0) rotate(${st.rot.toFixed(2)}deg) scale(${st.sx.toFixed(4)}, ${st.sy.toFixed(4)})`;
+  }
+
+  function settleRubber(el, isCard, kickVx = 0, kickVy = 0, isDrop = false) {
+    if (!el || prefersReduced) {
+      if (el) { el.style.transform = ""; el.classList.remove("is-springing"); }
+      return;
+    }
+    const st = getRubberState(el);
+    if (st.raf) cancelAnimationFrame(st.raf);
+    el.classList.add("is-springing");
+
+    // Continuous velocity handoff + asymmetric volume-preserving jello rebound
+    st.vx = kickVx;
+    st.vy = kickVy;
+    st.vsx = isDrop ? -0.9 : (isCard ? 1.85 : 3.4);
+    st.vsy = isDrop ? -0.9 : (isCard ? 1.25 : 2.55);
+    st.vrot = Math.max(-18, Math.min(18, kickVx * 0.04));
+
+    const omegaPos = (2 * Math.PI) / (isCard ? 0.44 : 0.34);
+    const omegaS = (2 * Math.PI) / (isCard ? 0.40 : 0.32);
+    const omegaSy = (2 * Math.PI) / (isCard ? 0.46 : 0.37); // Slight lag for real jello wobble
+    const kPos = omegaPos * omegaPos, cPos = 2 * 0.50 * omegaPos;
+    const kSx = omegaS * omegaS, cSx = 2 * (isCard ? 0.46 : 0.44) * omegaS;
+    const kSy = omegaSy * omegaSy, cSy = 2 * (isCard ? 0.50 : 0.48) * omegaSy;
+
+    let last = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.032, (now - last) / 1000);
+      last = now;
+      st.vx += (kPos * (0 - st.tx) - cPos * st.vx) * dt;
+      st.vy += (kPos * (0 - st.ty) - cPos * st.vy) * dt;
+      st.vrot += (kPos * (0 - st.rot) - cPos * st.vrot) * dt;
+      st.vsx += (kSx * (1 - st.sx) - cSx * st.vsx) * dt;
+      st.vsy += (kSy * (1 - st.sy) - cSy * st.vsy) * dt;
+
+      st.tx += st.vx * dt;
+      st.ty += st.vy * dt;
+      st.rot += st.vrot * dt;
+      st.sx += st.vsx * dt;
+      st.sy += st.vsy * dt;
+
+      applyRubberTransform(el, st);
+
+      const settled =
+        Math.abs(st.tx) < 0.08 && Math.abs(st.ty) < 0.08 && Math.abs(st.rot) < 0.04 &&
+        Math.abs(1 - st.sx) < 0.002 && Math.abs(1 - st.sy) < 0.002 &&
+        Math.abs(st.vx) < 1 && Math.abs(st.vy) < 1 &&
+        Math.abs(st.vsx) < 0.015 && Math.abs(st.vsy) < 0.015;
+
+      if (settled) {
+        st.tx = 0; st.ty = 0; st.rot = 0; st.sx = 1; st.sy = 1;
+        st.vx = 0; st.vy = 0; st.vrot = 0; st.vsx = 0; st.vsy = 0;
+        st.raf = null;
+        el.style.transform = "";
+        el.classList.remove("is-springing");
+        return;
+      }
+      st.raf = requestAnimationFrame(tick);
+    }
+    st.raf = requestAnimationFrame(tick);
+  }
+
+  const CARD_RUBBER_SEL = ".hero-main-card, .widget-profile, .kpi-widget, .signal-strip, .edu-card, .podium-card, .ribbon-card, .exp-card, .story-stat-block, .system-card, .repo-card";
+
+  let pressedEl = null;
+  let pressedIsCard = false;
+  let pressStartX = 0;
+  let pressStartY = 0;
+  let pressDragDist = 0;
+  let pressHist = [];
+  let suppressClickEl = null;
+
+  document.addEventListener("pointerdown", (e) => {
+    const target = e.target.closest(".rubber");
+    if (!target || target.closest("#cf-stage") || target.closest("#kpi-grid")) return;
+    const isCard = target.matches(CARD_RUBBER_SEL);
+    // Avoid double-squishing a parent card when pressing an inner interactive control
+    if (isCard) {
+      const inner = e.target.closest("a, button, input, iframe, .segmented");
+      if (inner && inner !== target && target.contains(inner)) return;
+    }
+
+    pressedEl = target;
+    pressedIsCard = isCard;
+    pressStartX = e.clientX;
+    pressStartY = e.clientY;
+    pressDragDist = 0;
+    pressHist = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
+
+    const st = getRubberState(target);
+    if (st.raf) { cancelAnimationFrame(st.raf); st.raf = null; }
+    if (!prefersReduced) {
+      target.classList.add("is-springing");
+      // Immediate volume-preserving press cushion on pointer-down (zero latency)
+      st.sx = isCard ? 0.974 : 1.055;
+      st.sy = isCard ? 0.952 : 0.895;
+      st.tx = 0; st.ty = 0; st.rot = 0;
+      applyRubberTransform(target, st);
+    }
+  }, { passive: true });
+
+  document.addEventListener("pointermove", (e) => {
+    if (!pressedEl || !pressedIsCard || prefersReduced || e.pointerType === "touch") return;
+    const dx = e.clientX - pressStartX;
+    const dy = e.clientY - pressStartY;
+    pressDragDist = Math.hypot(dx, dy);
+    const st = getRubberState(pressedEl);
+    st.tx = Math.sign(dx) * rubberband(Math.abs(dx), 42, 0.52);
+    st.ty = Math.sign(dy) * rubberband(Math.abs(dy), 30, 0.52);
+    // Directional rubber stretch along the pull axis + delicate tilt
+    st.sx = 0.986 + Math.min(0.06, Math.abs(st.tx) * 0.0028) - Math.min(0.03, Math.abs(st.ty) * 0.0016);
+    st.sy = 0.968 + Math.min(0.06, Math.abs(st.ty) * 0.0028) - Math.min(0.03, Math.abs(st.tx) * 0.0016);
+    st.rot = Math.max(-3.6, Math.min(3.6, st.tx * 0.14));
+    applyRubberTransform(pressedEl, st);
+
+    const now = performance.now();
+    pressHist.push({ x: e.clientX, y: e.clientY, t: now });
+    while (pressHist.length > 6 || (pressHist.length > 2 && now - pressHist[0].t > 120)) pressHist.shift();
+  }, { passive: true });
+
+  function finishPress(isCancel = false) {
+    if (!pressedEl) return;
+    const el = pressedEl;
+    const card = pressedIsCard;
+    let vx = 0, vy = 0;
+    if (!isCancel && pressHist.length >= 2) {
+      const a = pressHist[0], b = pressHist[pressHist.length - 1];
+      const dt = (b.t - a.t) / 1000;
+      if (dt > 0.008) {
+        vx = Math.max(-680, Math.min(680, ((b.x - a.x) / dt) * 0.48));
+        vy = Math.max(-680, Math.min(680, ((b.y - a.y) / dt) * 0.48));
+      }
+    }
+    if (!isCancel && pressDragDist > 16 && (el.tagName === "A" || el.tagName === "BUTTON")) {
+      suppressClickEl = el;
+      setTimeout(() => { if (suppressClickEl === el) suppressClickEl = null; }, 120);
+    }
+    pressedEl = null;
+    pressDragDist = 0;
+    pressHist = [];
+    settleRubber(el, card, vx, vy);
+  }
+  document.addEventListener("pointerup", () => finishPress(false), { passive: true });
+  document.addEventListener("pointercancel", () => finishPress(true), { passive: true });
+  document.addEventListener("click", (e) => {
+    if (suppressClickEl && (e.target === suppressClickEl || suppressClickEl.contains(e.target))) {
+      e.preventDefault();
+      e.stopPropagation();
+      suppressClickEl = null;
+    }
+  }, true);
+
+  // ─── #3 · iOS HOME-SCREEN REORDERABLE KPI TILES (FLIP + SPRING PHYSICS) ───
+  const kpiGrid = $("#kpi-grid");
+  const KPI_STORAGE_KEY = "aryan-kpi-order";
+
+  // Release entrance animation fill so JS inline transforms have full control on hero cards
+  $$(".hero-in").forEach((el) => {
+    el.addEventListener("animationend", () => {
+      el.style.opacity = "1";
+      el.classList.remove("hero-in");
+    }, { once: true });
+  });
+
+  if (kpiGrid) {
+    // Restore persisted tile order cleanly
+    try {
+      const saved = JSON.parse(localStorage.getItem(KPI_STORAGE_KEY) || "null");
+      if (Array.isArray(saved)) {
+        saved.forEach((id) => {
+          const tile = kpiGrid.querySelector(`[data-kpi-id="${id}"]`);
+          if (tile) kpiGrid.appendChild(tile);
+        });
+      }
+    } catch {}
+
+    let activeTile = null;
+    let pId = null;
+    let pType = "mouse";
+    let startX = 0, startY = 0;
+    let curX = 0, curY = 0;
+    let grabOffX = 0, grabOffY = 0;
+    let slotRel = [];
+    let activeSlotIdx = 0;
+    let lastTx = 0, lastTy = 0;
+    let reordering = false;
+    let holdTimer = null;
+    let hist = [];
+    let suppressNextClick = null;
+
+    function getTiles() { return $$(".kpi-widget", kpiGrid); }
+
+    function enterReorder(tile, cx, cy) {
+      if (reordering || !tile) return;
+      reordering = true;
+      haptic(10);
+      const tiles = getTiles();
+      const gRect = kpiGrid.getBoundingClientRect();
+      // Snapshot clean untransformed slot coordinates relative to kpiGrid
+      tiles.forEach((t) => {
+        t.style.opacity = "1";
+        t.classList.remove("hero-in");
+        const prev = activeSprings.get(t);
+        if (prev) cancelAnimationFrame(prev);
+        const st = getRubberState(t);
+        if (st.raf) { cancelAnimationFrame(st.raf); st.raf = null; }
+        t.style.transform = "";
       });
+      slotRel = tiles.map((t) => {
+        const r = t.getBoundingClientRect();
+        return { x: r.left - gRect.left, y: r.top - gRect.top, w: r.width, h: r.height };
+      });
+      activeSlotIdx = tiles.indexOf(tile);
+      const own = slotRel[activeSlotIdx];
+      grabOffX = cx - (gRect.left + own.x);
+      grabOffY = cy - (gRect.top + own.y);
+      startX = cx; startY = cy; curX = cx; curY = cy;
+      kpiGrid.classList.add("is-reordering");
+      tile.classList.add("is-dragging");
+      try { tile.setPointerCapture(pId); } catch {}
+      updateDraggedPos();
+    }
+
+    function updateDraggedPos() {
+      if (!activeTile || !slotRel[activeSlotIdx]) return;
+      const gRect = kpiGrid.getBoundingClientRect();
+      const slot = slotRel[activeSlotIdx];
+      lastTx = (curX - grabOffX) - (gRect.left + slot.x);
+      lastTy = (curY - grabOffY) - (gRect.top + slot.y);
+      const rot = Math.max(-4.5, Math.min(4.5, lastTx * 0.04));
+      activeTile.style.transform = `translate3d(${lastTx.toFixed(1)}px, ${lastTy.toFixed(1)}px, 0) scale(1.06) rotate(${rot.toFixed(2)}deg)`;
+    }
+
+    function flipSwapTo(targetIdx) {
+      const tiles = getTiles();
+      const curIdx = tiles.indexOf(activeTile);
+      if (curIdx === -1 || targetIdx === curIdx || targetIdx < 0 || targetIdx >= tiles.length) return;
+
+      // Record BEFORE visual positions relative to grid (siblings only)
+      const gRect = kpiGrid.getBoundingClientRect();
+      const firstPos = new Map(tiles.map((t) => {
+        const r = t.getBoundingClientRect();
+        return [t, { x: r.left - gRect.left, y: r.top - gRect.top }];
+      }));
+
+      // Reorder DOM node
+      const refNode = tiles[targetIdx];
+      if (targetIdx > curIdx) kpiGrid.insertBefore(activeTile, refNode.nextSibling);
+      else kpiGrid.insertBefore(activeTile, refNode);
+      activeSlotIdx = targetIdx;
+
+      // FLIP spring animate every shifted sibling into its new slot
+      getTiles().forEach((t, idx) => {
+        if (t === activeTile) return;
+        const first = firstPos.get(t);
+        const target = slotRel[idx];
+        const dx = first.x - target.x;
+        const dy = first.y - target.y;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+        springAnimate(t, {
+          from: 1, to: 0, velocity: 0, response: 0.34, damping: 0.72,
+          onUpdate: (p) => {
+            t.style.transform = `translate3d(${(dx * p).toFixed(1)}px, ${(dy * p).toFixed(1)}px, 0)`;
+          },
+          onDone: () => { t.style.transform = ""; }
+        });
+      });
+      // Immediately keep dragged tile glued 1:1 to pointer after DOM slot shift
+      updateDraggedPos();
+      haptic(6);
+    }
+
+    kpiGrid.addEventListener("pointerdown", (e) => {
+      if (e.button && e.button !== 0) return;
+      const tile = e.target.closest(".kpi-widget");
+      if (!tile) return;
+      activeTile = tile;
+      pId = e.pointerId;
+      pType = e.pointerType || "mouse";
+      startX = e.clientX; startY = e.clientY;
+      curX = e.clientX; curY = e.clientY;
+      lastTx = 0; lastTy = 0;
+      reordering = false;
+      hist = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
+
+      if (!prefersReduced) {
+        tile.style.opacity = "1";
+        tile.classList.remove("hero-in");
+        const st = getRubberState(tile);
+        if (st.raf) { cancelAnimationFrame(st.raf); st.raf = null; }
+        tile.classList.add("is-springing");
+        st.sx = 0.968; st.sy = 0.946; st.tx = 0; st.ty = 0; st.rot = 0;
+        applyRubberTransform(tile, st);
+      }
+
+      clearTimeout(holdTimer);
+      if (pType === "touch") {
+        // iOS Home Screen press-and-hold (220ms) so normal vertical page scroll stays untouched
+        holdTimer = setTimeout(() => {
+          if (activeTile === tile && !reordering) enterReorder(tile, curX, curY);
+        }, 220);
+      }
     }, { passive: true });
 
-    if (heroPass) {
-      heroPass.addEventListener("pointermove", (e) => {
-        const rect = heroPass.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        heroPass.style.transform = `rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
-      }, { passive: true });
-      heroPass.addEventListener("pointerleave", () => {
-        heroPass.style.transform = "";
-      });
-    }
-  }
+    kpiGrid.addEventListener("touchmove", (e) => {
+      if (reordering) e.preventDefault();
+    }, { passive: false });
 
-  // ─── THEME TOGGLE (OBSIDIAN DEFAULT + STUDIO LIGHT) ───
-  const themeBtn = $("#theme-toggle");
-  const sunIcon = $("#theme-icon-sun");
-  const moonIcon = $("#theme-icon-moon");
+    window.addEventListener("pointermove", (e) => {
+      if (!activeTile || e.pointerId !== pId) return;
+      curX = e.clientX; curY = e.clientY;
+      const dx = curX - startX;
+      const dy = curY - startY;
 
-  function setThemeDOM(theme) {
-    const next = theme === "light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("ap-studio-theme", next);
-    if (sunIcon && moonIcon) {
-      sunIcon.style.display = next === "dark" ? "block" : "none";
-      moonIcon.style.display = next === "light" ? "block" : "none";
-    }
-  }
-
-  function applyTheme(theme, animate = false) {
-    if (animate && !prefersReduced && typeof document.startViewTransition === "function") {
-      document.startViewTransition(() => setThemeDOM(theme));
-    } else {
-      setThemeDOM(theme);
-    }
-  }
-
-  applyTheme(localStorage.getItem("ap-studio-theme") || "dark", false);
-
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme");
-      applyTheme(cur === "dark" ? "light" : "dark", true);
-    });
-  }
-
-  // ─── HERO BENTO FOCUS FILTER ───
-  const focusStrip = $("#hero-focus-strip");
-  const bentoTiles = $$(".bento-overview .bento-tile");
-  if (focusStrip) {
-    focusStrip.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-focus]");
-      if (!btn) return;
-      const focus = btn.getAttribute("data-focus");
-      $$(".focus-btn", focusStrip).forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      bentoTiles.forEach((tile) => {
-        if (focus === "all") {
-          tile.classList.remove("is-dimmed", "is-focused");
+      if (!reordering) {
+        if (Math.hypot(dx, dy) > 8) {
+          clearTimeout(holdTimer);
+          if (pType === "touch") {
+            const rel = activeTile;
+            activeTile = null;
+            settleRubber(rel, true, 0, 0);
+            return;
+          }
+          enterReorder(activeTile, startX, startY);
+        } else {
           return;
         }
-        const domains = (tile.getAttribute("data-domains") || "").split(/\s+/);
-        const match = domains.includes(focus);
-        tile.classList.toggle("is-focused", match);
-        tile.classList.toggle("is-dimmed", !match);
+      }
+
+      updateDraggedPos();
+
+      // Hit-test pointer against the 4 fixed untransformed slot centers
+      const gRect = kpiGrid.getBoundingClientRect();
+      const relPx = curX - gRect.left;
+      const relPy = curY - gRect.top;
+      let bestIdx = activeSlotIdx;
+      let bestDist = Infinity;
+      slotRel.forEach((s, idx) => {
+        const d = Math.hypot(relPx - (s.x + s.w / 2), relPy - (s.y + s.h / 2));
+        if (d < bestDist) { bestDist = d; bestIdx = idx; }
       });
+      if (bestIdx !== activeSlotIdx) flipSwapTo(bestIdx);
+
+      const now = performance.now();
+      hist.push({ x: curX, y: curY, t: now });
+      while (hist.length > 5 || (hist.length > 2 && now - hist[0].t > 120)) hist.shift();
+    }, { passive: true });
+
+    function endTilePointer(e) {
+      if (!activeTile || (e.pointerId !== undefined && e.pointerId !== pId)) return;
+      clearTimeout(holdTimer);
+      const tile = activeTile;
+      const wasReordering = reordering;
+      activeTile = null;
+      reordering = false;
+      kpiGrid.classList.remove("is-reordering");
+      tile.classList.remove("is-dragging");
+
+      if (!wasReordering) {
+        settleRubber(tile, true, 0, 0);
+        return;
+      }
+
+      suppressNextClick = tile;
+      setTimeout(() => { if (suppressNextClick === tile) suppressNextClick = null; }, 160);
+
+      try {
+        localStorage.setItem(KPI_STORAGE_KEY, JSON.stringify(getTiles().map((t) => t.getAttribute("data-kpi-id"))));
+      } catch {}
+
+      let vx = 0, vy = 0;
+      if (hist.length >= 2) {
+        const a = hist[0], b = hist[hist.length - 1];
+        const dt = (b.t - a.t) / 1000;
+        if (dt > 0.008) { vx = ((b.x - a.x) / dt) * 0.35; vy = ((b.y - a.y) / dt) * 0.35; }
+      }
+      const st = getRubberState(tile);
+      st.tx = lastTx; st.ty = lastTy; st.sx = 1.06; st.sy = 1.06;
+      st.rot = Math.max(-4.5, Math.min(4.5, lastTx * 0.04));
+      lastTx = 0; lastTy = 0;
+      settleRubber(tile, true, vx, vy, true);
+      hist = [];
+    }
+
+    window.addEventListener("pointerup", endTilePointer, { passive: true });
+    window.addEventListener("pointercancel", endTilePointer, { passive: true });
+    kpiGrid.addEventListener("click", (e) => {
+      if (suppressNextClick && (e.target === suppressNextClick || suppressNextClick.contains(e.target))) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressNextClick = null;
+      }
+    }, true);
+    // Keep desktop HTML5 drag ghost from hijacking pointer drag on <a> tile
+    kpiGrid.addEventListener("dragstart", (e) => e.preventDefault());
+  }
+
+  // ─── LIGHTWEIGHT SCROLL-SPY + PROGRESS HAIRLINE + HEADER COMPRESSION ───
+  const siteHeader = $("#site-header");
+  const navProgress = $("#nav-progress");
+  const desktopNav = $("#desktop-nav");
+  const mobileDock = $("#mobile-dock");
+  const navLinks = $$(".nav-link", desktopNav || document);
+  const dockTabs = $$(".dock-tab", mobileDock || document);
+  const sections = $$("main section[id]");
+  let lastNavId = "";
+  let lastDockId = "";
+  let lastScrollY = 0;
+  let scrollResetTimer = null;
+  let scrollTick = false;
+
+  function onScroll() {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+      if (navProgress) {
+        navProgress.style.transform = `scaleX(${Math.max(0, Math.min(1, y / maxScroll)).toFixed(4)})`;
+      }
+
+      if (siteHeader && !prefersReduced) {
+        const speed = Math.abs(y - lastScrollY);
+        if (speed > 26 && y > 40) {
+          siteHeader.style.transform = "scale(0.986)";
+          clearTimeout(scrollResetTimer);
+          scrollResetTimer = setTimeout(() => { siteHeader.style.transform = ""; }, 160);
+        }
+      }
+      lastScrollY = y;
+
+      let cur = "";
+      for (const s of sections) {
+        if (y >= s.offsetTop - 165) cur = s.id;
+      }
+      if (y + window.innerHeight >= document.documentElement.scrollHeight - 80) cur = "contact";
+      if (!cur) cur = "story";
+
+      if (cur !== lastNavId) {
+        lastNavId = cur;
+        navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === `#${cur}`));
+        const activeNav = desktopNav?.querySelector(".nav-link.active");
+        if (desktopNav && activeNav) positionThumb(desktopNav, ".nav-thumb", activeNav, false);
+      }
+
+      const dockMap = y < 220 ? "top" : cur === "work" ? "work" : cur === "vault" ? "vault" : cur === "contact" ? "contact" : "top";
+      if (dockMap !== lastDockId) {
+        lastDockId = dockMap;
+        dockTabs.forEach((t) => t.classList.toggle("active", t.getAttribute("data-dock") === dockMap));
+        const activeDock = mobileDock?.querySelector(".dock-tab.active");
+        if (mobileDock && activeDock) positionThumb(mobileDock, ".dock-thumb", activeDock, false);
+      }
+
+      scrollTick = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // ─── iOS 26 LIQUID DROPLET SLIDING THUMB (VELOCITY STRETCH + SCRUB) ───
+  const thumbStates = new WeakMap();
+
+  function positionThumb(container, thumbSel, activeEl, instant = false) {
+    const thumb = container?.querySelector(thumbSel);
+    if (!thumb || !activeEl) return;
+    const cRect = container.getBoundingClientRect();
+    const aRect = activeEl.getBoundingClientRect();
+    if (!aRect.width || !cRect.width) return;
+
+    const padOffset = container.id === "mobile-dock" ? 5 : 4;
+    const targetX = aRect.left - cRect.left - padOffset;
+    const targetW = aRect.width;
+
+    let st = thumbStates.get(thumb);
+    if (!st) {
+      st = { x: targetX, w: targetW, vx: 0, vw: 0, raf: null, init: false };
+      thumbStates.set(thumb, st);
+    }
+
+    if (instant || !st.init || prefersReduced) {
+      if (st.raf) { cancelAnimationFrame(st.raf); st.raf = null; }
+      st.x = targetX; st.w = targetW; st.vx = 0; st.vw = 0; st.init = true;
+      thumb.style.width = `${targetW.toFixed(1)}px`;
+      thumb.style.transform = `translate3d(${targetX.toFixed(1)}px, 0, 0)`;
+      thumb.style.opacity = "1";
+      return;
+    }
+
+    if (st.raf) cancelAnimationFrame(st.raf);
+    thumb.style.opacity = "1";
+    const isDock = container.id === "mobile-dock";
+    const omega = (2 * Math.PI) / (isDock ? 0.36 : 0.34);
+    const k = omega * omega;
+    const c = 2 * (isDock ? 0.66 : 0.72) * omega;
+    let last = performance.now();
+
+    function frame(now) {
+      const dt = Math.min(0.032, (now - last) / 1000);
+      last = now;
+      st.vx += (k * (targetX - st.x) - c * st.vx) * dt;
+      st.vw += (k * (targetW - st.w) - c * st.vw) * dt;
+      st.x += st.vx * dt;
+      st.w += st.vw * dt;
+
+      // Liquid droplet elongation proportional to travel speed
+      const stretch = Math.min(0.2, Math.abs(st.vx) * 0.00024);
+      const sx = 1 + stretch;
+      const sy = 1 - stretch * 0.42;
+      thumb.style.width = `${Math.max(24, st.w).toFixed(1)}px`;
+      thumb.style.transform = `translate3d(${st.x.toFixed(1)}px, 0, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+
+      if (Math.abs(targetX - st.x) < 0.25 && Math.abs(targetW - st.w) < 0.25 && Math.abs(st.vx) < 2 && Math.abs(st.vw) < 2) {
+        st.x = targetX; st.w = targetW; st.vx = 0; st.vw = 0; st.raf = null;
+        thumb.style.width = `${targetW.toFixed(1)}px`;
+        thumb.style.transform = `translate3d(${targetX.toFixed(1)}px, 0, 0)`;
+        return;
+      }
+      st.raf = requestAnimationFrame(frame);
+    }
+    st.raf = requestAnimationFrame(frame);
+  }
+
+  // Interactive 1:1 scrubbing on iOS 26 segmented controls & bottom mobile dock
+  function enableThumbScrub(container, thumbSel, itemSel, onCommit) {
+    if (!container) return;
+    let scrubbing = false, captured = false, pId = null, startX = 0, lastHit = null;
+    container.addEventListener("pointerdown", (e) => {
+      if (e.button && e.button !== 0) return;
+      scrubbing = true; captured = false; pId = e.pointerId; startX = e.clientX;
+      lastHit = e.target.closest(itemSel);
+    });
+    container.addEventListener("pointermove", (e) => {
+      if (!scrubbing || e.pointerId !== pId) return;
+      if (Math.abs(e.clientX - startX) < 8) return;
+      if (!captured) {
+        captured = true;
+        try { container.setPointerCapture(pId); } catch {}
+      }
+      const thumb = container.querySelector(thumbSel);
+      const items = $$(itemSel, container);
+      if (!thumb || !items.length) return;
+      const cRect = container.getBoundingClientRect();
+      const pad = container.id === "mobile-dock" ? 5 : 4;
+      const hit = items.find((it) => {
+        const r = it.getBoundingClientRect();
+        return e.clientX >= r.left && e.clientX <= r.right;
+      }) || (e.clientX < cRect.left ? items[0] : items[items.length - 1]);
+      if (hit && hit !== lastHit) {
+        lastHit = hit;
+        haptic(5);
+      }
+      const st = thumbStates.get(thumb);
+      if (st?.raf) { cancelAnimationFrame(st.raf); st.raf = null; }
+      const rawW = hit.getBoundingClientRect().width;
+      const maxX = cRect.width - pad * 2 - rawW;
+      const rawX = e.clientX - cRect.left - pad - rawW / 2;
+      const clamped = rawX < 0 ? -rubberband(-rawX, 24, 0.35) : rawX > maxX ? maxX + rubberband(rawX - maxX, 24, 0.35) : rawX;
+      if (st) { st.x = clamped; st.w = rawW; st.init = true; }
+      thumb.style.opacity = "1";
+      thumb.style.width = `${rawW.toFixed(1)}px`;
+      thumb.style.transform = `translate3d(${clamped.toFixed(1)}px, 0, 0) scale(1.04, 1.07)`;
+    });
+    function endScrub(e) {
+      if (!scrubbing || (e.pointerId !== undefined && e.pointerId !== pId)) return;
+      scrubbing = false;
+      const dragged = captured;
+      captured = false;
+      if (dragged && lastHit) {
+        onCommit(lastHit);
+      } else {
+        const act = container.querySelector(`${itemSel}.active`);
+        if (act) positionThumb(container, thumbSel, act, false);
+      }
+      lastHit = null;
+    }
+    container.addEventListener("pointerup", endScrub);
+    container.addEventListener("pointercancel", endScrub);
+  }
+
+  function syncAllThumbs() {
+    $$(".segmented").forEach((seg) => {
+      const act = seg.querySelector(".seg-btn.active");
+      if (act) positionThumb(seg, ".seg-thumb", act, true);
+    });
+    const navAct = desktopNav?.querySelector(".nav-link.active");
+    if (desktopNav && navAct) positionThumb(desktopNav, ".nav-thumb", navAct, true);
+    const dockAct = mobileDock?.querySelector(".dock-tab.active");
+    if (mobileDock && dockAct) positionThumb(mobileDock, ".dock-thumb", dockAct, true);
+  }
+  window.addEventListener("resize", () => requestAnimationFrame(syncAllThumbs));
+
+  enableThumbScrub(mobileDock, ".dock-thumb", ".dock-tab", (el) => {
+    dockTabs.forEach((t) => t.classList.toggle("active", t === el));
+    positionThumb(mobileDock, ".dock-thumb", el, false);
+    el.click();
+  });
+  mobileDock?.addEventListener("click", (e) => {
+    const t = e.target.closest(".dock-tab");
+    if (!t) return;
+    haptic(6);
+    dockTabs.forEach((x) => x.classList.toggle("active", x === t));
+    positionThumb(mobileDock, ".dock-thumb", t, false);
+    const svg = t.querySelector("svg");
+    if (svg) popElement(svg, 1.18, 0.28, 0.5);
+  });
+
+  // ─── ROLLING / COUNTING NUMBER ENGINE ───
+  function animateCounter(el, duration = 950) {
+    const target = Number(el.getAttribute("data-count"));
+    if (Number.isNaN(target)) return;
+    const pre = el.getAttribute("data-prefix") || "";
+    const suf = el.getAttribute("data-suffix") || "";
+    const decimals = Number(el.getAttribute("data-decimals") || 0);
+    const fmt = (n) => {
+      if (decimals > 0) return n.toFixed(decimals);
+      return Math.round(n).toLocaleString("en-IN");
+    };
+
+    if (prefersReduced) {
+      el.textContent = `${pre}${fmt(target)}${suf}`;
+      return;
+    }
+
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / duration);
+      // Smooth exponential ease-out for crisp Apple odometer feel
+      const eased = 1 - Math.pow(1 - p, 4);
+      const val = target * eased;
+      el.textContent = `${pre}${fmt(val)}${suf}`;
+      if (p < 1) requestAnimationFrame(tick);
+      else {
+        el.textContent = `${pre}${fmt(target)}${suf}`;
+        if (!el.closest(".ring-svg-wrap")) popElement(el, 1.07, 0.28, 0.56);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function observeCounters(root = document) {
+    const els = $$("[data-count]", root);
+    if (!els.length) return;
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      els.forEach((el) => animateCounter(el, 0));
+      return;
+    }
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        cio.unobserve(el);
+        animateCounter(el, el.closest(".hero") ? 1100 : 880);
+      });
+    }, { threshold: 0.25 });
+    els.forEach((el) => {
+      // Trigger immediately for visible hero numbers
+      if (el.closest(".hero")) animateCounter(el, 1100);
+      else cio.observe(el);
     });
   }
 
-  // ─── ANIMATED STAT COUNT-UP ───
-  const statEls = $$("[data-count-to]");
-  if (!prefersReduced && "IntersectionObserver" in window && statEls.length) {
-    const statIO = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          statIO.unobserve(el);
-          const target = Number(el.getAttribute("data-count-to"));
-          const prefix = el.getAttribute("data-prefix") || "";
-          const suffix = el.getAttribute("data-suffix") || "";
-          const start = performance.now();
-          const duration = 680;
-
-          function tick(now) {
-            const p = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - p, 3);
-            const val = Math.round(target * eased);
-            el.textContent = `${prefix}${val.toLocaleString("en-IN")}${suffix}`;
-            if (p < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-        });
-      },
-      { threshold: 0.4 }
-    );
-    statEls.forEach((el) => statIO.observe(el));
-  }
-
-  // ─── LIVE IST CLOCK ───
-  const clockPill = $("#ist-clock-pill");
+  // ─── LIVE IST CLOCK & ROLE CYCLER ───
+  const istEl = $("#ist-clock");
   function updateClock() {
-    if (!clockPill) return;
+    if (!istEl) return;
     try {
-      const timeStr = new Intl.DateTimeFormat("en-IN", {
-        timeZone: "Asia/Kolkata",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
-      }).format(new Date());
-      clockPill.textContent = `Gandhinagar · IST ${timeStr}`;
+      const t = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true }).format(new Date());
+      istEl.textContent = `IST ${t}`;
     } catch {
-      clockPill.textContent = "Gandhinagar · IST";
+      istEl.textContent = "IST";
     }
   }
   updateClock();
@@ -206,506 +919,357 @@
   const yearEl = $("#year-now");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // ─── SCROLL ENGINE (PROGRESS RAIL, CHAPTER HUD, TIMELINE SPINE) ───
-  const scrollFill = $("#scroll-rail-fill");
-  const navLinks = $$(".nav-link");
-  const sections = $$("main section[id]");
-  const chapterHud = $("#chapter-hud");
-  const chapterHudLabel = $("#chapter-hud-label");
-  const chapterTopBtn = $("#chapter-top-btn");
-  const expSection = $("#experience");
-  const timelineFill = $("#timeline-fill");
-
-  const sectionNames = {
-    story: "01 · Builder’s Story",
-    automations: "02 · Architecture",
-    work: "03 · Works & Repos",
-    skills: "04 · Technical Skills",
-    experience: "05 · Career & Awards",
-    credentials: "06 · Certificates (43)",
-    contact: "07 · Contact"
-  };
-
-  let scrollTicking = false;
-  function onScroll() {
-    if (scrollTicking) return;
-    scrollTicking = true;
-    requestAnimationFrame(() => {
-      const top = window.scrollY || document.documentElement.scrollTop;
-      const max = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, top / max)) : 0;
-
-      if (scrollFill) scrollFill.style.transform = `scaleX(${ratio})`;
-
-      let activeId = "";
-      for (const sec of sections) {
-        if (top >= sec.offsetTop - 180) activeId = sec.id;
-      }
-      for (const link of navLinks) {
-        const href = link.getAttribute("href") || "";
-        link.classList.toggle("active", activeId && href === `#${activeId}`);
-      }
-
-      if (chapterHud && chapterHudLabel) {
-        chapterHud.classList.toggle("visible", top > 360);
-        chapterHudLabel.textContent = sectionNames[activeId] || "Overview";
-      }
-
-      scrollTicking = false;
-    });
-  }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  if (chapterTopBtn) {
-    chapterTopBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
-    });
-  }
-
-  // ─── MOBILE DRAWER ───
-  const drawer = $("#mobile-drawer");
-  const openDrawerBtn = $("#open-drawer-btn");
-  const closeDrawerBtn = $("#close-drawer-btn");
-  let drawerOpener = null;
-
-  function setDrawer(open) {
-    if (!drawer) return;
-    if (open) {
-      drawerOpener = document.activeElement;
-      drawer.removeAttribute("inert");
-      drawer.setAttribute("aria-hidden", "false");
-      drawer.classList.add("open");
-      document.body.style.overflow = "hidden";
-      closeDrawerBtn?.focus();
-    } else {
-      if (drawer.contains(document.activeElement)) {
-        document.activeElement.blur();
-      }
-      drawer.classList.remove("open");
-      drawer.setAttribute("aria-hidden", "true");
-      drawer.setAttribute("inert", "");
-      document.body.style.overflow = "";
-      if (drawerOpener && typeof drawerOpener.focus === "function" && drawerOpener.offsetParent !== null) {
-        drawerOpener.focus();
-      }
-    }
-  }
-
-  if (openDrawerBtn) openDrawerBtn.addEventListener("click", () => setDrawer(true));
-  if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", () => setDrawer(false));
-  if (drawer) {
-    drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
-  }
-
-  // ─── ROLE-BASED CV SWITCHER ───
-  const cvTabsEl = $("#cv-tabs");
-  const cvBadgeEl = $("#cv-badge-line");
-  const cvSummaryEl = $("#cv-summary-text");
-  const cvHighlightsEl = $("#cv-highlights");
-  const cvOpenBtn = $("#cv-open-btn");
-  const cvDlBtn = $("#cv-dl-btn");
-
-  function renderCVSwitcher(activeId = "software") {
-    if (!cvTabsEl) return;
-    cvTabsEl.innerHTML = DATA.cvTracks
-      .map(
-        (cv) => `<button class="cv-tab ${cv.id === activeId ? "active" : ""}" role="tab" aria-selected="${cv.id === activeId}" data-cv="${cv.id}" type="button">${cv.label.split(" ")[0]}</button>`
-      )
-      .join("");
-
-    const selected = DATA.cvTracks.find((c) => c.id === activeId) || DATA.cvTracks[0];
-    if (cvBadgeEl) cvBadgeEl.textContent = selected.badge;
-    if (cvSummaryEl) cvSummaryEl.textContent = selected.summary;
-    if (cvHighlightsEl && Array.isArray(selected.highlights)) {
-      cvHighlightsEl.innerHTML = selected.highlights.map((h) => `<li>${h}</li>`).join("");
-    }
-    if (cvOpenBtn) cvOpenBtn.href = selected.file;
-    if (cvDlBtn) cvDlBtn.href = selected.file;
-  }
-
-  if (cvTabsEl) {
-    cvTabsEl.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-cv]");
-      if (btn) renderCVSwitcher(btn.getAttribute("data-cv"));
-    });
-    renderCVSwitcher("software");
-  }
-
-  // ─── KINETIC STORYTELLING TIMELINE + EDITORIAL DECK ───
-  const storyRail = $("#story-rail");
-  const storyRailFill = $("#story-rail-fill");
-  const storyDeck = $("#story-deck");
-  let activeChapterIdx = 0;
-
-  const chapterVisuals = [
-    { icon: "gradCap", proofLabel: "Verify GTU Rank 1 Cert", certMatch: "GTU Diploma" },
-    { icon: "layers", proofLabel: "Explore Live Projects", href: "#work" },
-    { icon: "sparkles", proofLabel: "Inspect Wispa SSIP Letter", certMatch: "Wispa AI — SVBIT SSIP" },
-    { icon: "shield", proofLabel: "Inspect 178h Singapore Letter", certMatch: "Ascendant Globalcredit" }
-  ];
-
-  function renderStoryDeck(idx = 0, animate = false) {
-    if (!DATA.storyChapters || !storyRail || !storyDeck) return;
-    const len = DATA.storyChapters.length;
-    activeChapterIdx = ((idx % len) + len) % len;
-    const ch = DATA.storyChapters[activeChapterIdx];
-    const vis = chapterVisuals[activeChapterIdx] || chapterVisuals[0];
-
-    if (storyRailFill) {
-      storyRailFill.style.width = `${(activeChapterIdx / Math.max(1, len - 1)) * 100}%`;
-    }
-
-    storyRail.innerHTML = DATA.storyChapters
-      .map((item, i) => {
-        const iconName = (chapterVisuals[i] && chapterVisuals[i].icon) || "sparkles";
-        const isActive = i === activeChapterIdx;
-        const isPassed = i < activeChapterIdx;
-        return `
-        <button class="story-node ${isActive ? "active" : ""} ${isPassed ? "is-passed" : ""}" type="button" role="tab" aria-selected="${isActive}" data-story-idx="${i}">
-          <span class="story-node-badge">${svgIcon(isPassed ? "check" : iconName, 17, "")}</span>
-          <span class="story-node-num">CHAPTER ${item.num}</span>
-          <span class="story-node-label">${item.tag.split("·")[1]?.trim() || item.tag}</span>
-        </button>`;
-      })
-      .join("");
-
-    const injectDeck = () => {
-      const proofBtn = vis.certMatch
-        ? `<button class="btn btn-primary btn-sm" type="button" data-cert-match="${vis.certMatch}"><span>${vis.proofLabel}</span>${svgIcon("arrowUpRight", 14)}</button>`
-        : `<a class="btn btn-primary btn-sm" href="${vis.href || "#work"}"><span>${vis.proofLabel}</span>${svgIcon("arrowRight", 14)}</a>`;
-
-      storyDeck.innerHTML = `
-        <div class="story-deck-hero">
-          <span class="story-deck-watermark" aria-hidden="true">${ch.num}</span>
-          <div style="min-width:0;flex:1;">
-            <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-              <span class="pill pill-blue">${ch.tag}</span>
-              <span class="story-deck-metric">${ch.metric}</span>
-              <span class="mono" style="font-size:0.75rem;color:var(--text-dim);">${ch.metricLabel}</span>
-            </div>
-            <h3 class="story-deck-title" style="margin-top:0.55rem;">${ch.title}</h3>
-            <p class="story-deck-summary" style="margin-top:0.35rem;">${ch.summary}</p>
-          </div>
-          <div class="story-deck-controls">
-            <button class="btn btn-ghost btn-sm" type="button" id="story-prev-btn">${svgIcon("chevronLeft", 14)}<span>Prev</span></button>
-            <button class="btn btn-ghost btn-sm" type="button" id="story-next-btn"><span>Next</span>${svgIcon("chevronRight", 14)}</button>
-            ${proofBtn}
-          </div>
-        </div>
-        <div class="story-inflections">
-          ${ch.highlights
-            .map(
-              (h, hi) => `
-            <div class="story-inflection-card">
-              <span class="story-inflection-icon">${svgIcon("check", 14, "")}</span>
-              <div>
-                <div class="mono" style="font-size:0.66rem;color:var(--text-dim);margin-bottom:0.12rem;">STEP 0${hi + 1}</div>
-                <div style="font-size:0.83rem;font-weight:500;color:var(--text);line-height:1.4;">${h}</div>
-              </div>
-            </div>`
-            )
-            .join("")}
-        </div>
-      `;
-    };
-
-    if (animate && !prefersReduced) {
-      storyDeck.classList.add("swapping");
+  const rolePill = $("#hero-role-pill");
+  const roles = ["AI Automation Engineer", "Full-Stack Developer", "Cybersecurity & Cloud", "Client Web & SEO"];
+  if (rolePill && !prefersReduced) {
+    let rIdx = 0;
+    setInterval(() => {
+      rIdx = (rIdx + 1) % roles.length;
+      rolePill.style.opacity = "0";
+      rolePill.style.transform = "translateY(-8px) scale(0.95)";
       setTimeout(() => {
-        injectDeck();
-        storyDeck.classList.remove("swapping");
-      }, 120);
-    } else {
-      injectDeck();
+        rolePill.textContent = roles[rIdx];
+        rolePill.style.transform = "translateY(8px) scale(0.95)";
+        requestAnimationFrame(() => {
+          rolePill.style.opacity = "1";
+          rolePill.style.transform = "translateY(0) scale(1)";
+        });
+      }, 170);
+    }, 3000);
+  }
+
+  // ─── #5 · INTERACTIVE DYNAMIC ISLAND PILL ───
+  const island = $("#dynamic-island");
+  const islandToggle = $("#island-toggle");
+  const islandDrawer = $("#island-drawer");
+
+  function setIsland(open) {
+    if (!island || !islandToggle || !islandDrawer) return;
+    const isOpen = island.classList.contains("is-open");
+    if (open === isOpen) return;
+    island.classList.toggle("is-open", open);
+    islandToggle.setAttribute("aria-expanded", String(open));
+    islandDrawer.hidden = !open;
+    haptic(6);
+    if (!prefersReduced) {
+      popElement(island, open ? 0.96 : 1.03, 0.3, 0.62);
     }
   }
 
-  if (DATA.storyChapters && storyRail && storyDeck) {
-    renderStoryDeck(0, false);
-    storyRail.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-story-idx]");
-      if (btn) renderStoryDeck(Number(btn.getAttribute("data-story-idx")), true);
-    });
-    storyDeck.addEventListener("click", (e) => {
-      if (e.target.closest("#story-prev-btn")) renderStoryDeck(activeChapterIdx - 1, true);
-      else if (e.target.closest("#story-next-btn")) renderStoryDeck(activeChapterIdx + 1, true);
-    });
-  }
+  islandToggle?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setIsland(!island?.classList.contains("is-open"));
+  });
 
-  // ─── SYSTEM ARCHITECTURE & AI AUTOMATION BLUEPRINT STUDIO ───
-  const labTabsEl = $("#lab-tabs");
-  const labStageEl = $("#lab-stage");
-  let simTimer = null;
-  let currentAutoId = DATA.automations[0].id;
+  document.addEventListener("click", (e) => {
+    if (island?.classList.contains("is-open") && !island.contains(e.target)) setIsland(false);
+  });
 
-  const archSidebarMeta = {
-    "lead-gen": { icon: "sparkles", sub: "Claude · GLM · Webhooks" },
-    "algo-trading": { icon: "activity", sub: "Python · Market Rules" },
-    "linkedin-auto": { icon: "zap", sub: "Antigravity · Content" },
-    "client-seo": { icon: "globe", sub: "Next.js · Core Vitals" }
-  };
-  const nodeIcons = ["database", "cpu", "shield", "zap"];
+  // ─── #4 · MINI SWIPEABLE PROJECT FAN INSIDE HERO ───
+  const heroFan = $("#hero-fan");
+  const fanPrev = $("#fan-prev");
+  const fanNext = $("#fan-next");
+  const fanCounter = $("#hero-fan-counter");
 
-  function clearSimTimer() {
-    if (simTimer) {
-      clearInterval(simTimer);
-      simTimer = null;
-    }
-  }
+  if (heroFan && Array.isArray(DATA.featuredProjects) && DATA.featuredProjects.length) {
+    const preferredIds = ["empire799", "wispa", "nearkart"];
+    const fanItems = preferredIds
+      .map((id) => DATA.featuredProjects.find((p) => p.id === id))
+      .filter(Boolean);
+    const deck = fanItems.length >= 3 ? fanItems : DATA.featuredProjects.slice(0, 3);
+    const len = deck.length;
+    let fanPos = 0;
+    let fanTarget = 0;
+    let fanVel = 0;
+    let fanRaf = null;
 
-  function renderAutomationLab(activeId = DATA.automations[0].id, withTransition = false) {
-    if (!labTabsEl || !labStageEl) return;
-    clearSimTimer();
-    currentAutoId = activeId;
-
-    labTabsEl.innerHTML = DATA.automations
-      .map((item) => {
-        const meta = archSidebarMeta[item.id] || { icon: "cpu", sub: item.tag };
-        const isActive = item.id === activeId;
-        return `
-        <button class="arch-tab ${isActive ? "active" : ""}" type="button" role="tab" aria-selected="${isActive}" data-auto="${item.id}">
-          <span class="arch-tab-icon">${svgIcon(meta.icon, 17, "")}</span>
-          <span class="arch-tab-meta">
-            <span class="arch-tab-title" style="display:block;">${item.tabLabel}</span>
-            <span class="arch-tab-sub" style="display:block;">${meta.sub}</span>
-          </span>
-          <span class="arch-tab-led" aria-hidden="true"></span>
-        </button>`;
-      })
+    heroFan.innerHTML = deck
+      .map((p, i) => `
+      <div class="fan-card" data-fan-idx="${i}" data-proj-id="${p.id}" role="button" tabindex="0" aria-label="${p.title}">
+        <img class="fan-thumb" src="${p.image}" alt="${p.title}" loading="eager" draggable="false" />
+        <div class="fan-info">
+          <span class="fan-cat">${p.categoryLabel}</span>
+          <span class="fan-title">${p.title.split("—")[0].trim()}</span>
+          <span class="fan-domain">${p.domain || p.year}</span>
+        </div>
+        ${p.liveUrl ? `<a class="btn btn-glass btn-sm fan-open-btn rubber" href="${p.liveUrl}" target="_blank" rel="noopener">Live</a>` : `<span class="chip" style="font-size:0.66rem;">Case</span>`}
+      </div>`)
       .join("");
 
-    const active = DATA.automations.find((a) => a.id === activeId) || DATA.automations[0];
+    const fanCards = $$(".fan-card", heroFan);
 
-    const inject = () => {
-      labStageEl.innerHTML = `
-        <div class="arch-canvas-head">
-          <div>
-            <span class="pill pill-blue">${active.tag}</span>
-            <h3 class="arch-title">${active.title}</h3>
-            <p class="arch-desc">${active.summary}</p>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
-            <button class="btn btn-primary btn-sm" type="button" id="run-sim-btn">${svgIcon("play", 14)}<span>Run Simulation</span></button>
-            <a href="#contact" class="btn btn-ghost btn-sm"><span>Request Build</span>${svgIcon("arrowRight", 14)}</a>
-          </div>
-        </div>
-
-        <div class="arch-specs-row">
-          ${active.metrics
-            .map(
-              (m) => `
-            <div class="arch-spec">
-              <div class="arch-spec-k">${m.k}</div>
-              <div class="arch-spec-v">${m.v}</div>
-            </div>`
-            )
-            .join("")}
-        </div>
-
-        <div class="arch-flow-grid" id="pipeline-nodes">
-          ${active.nodes
-            .map(
-              (n, i) => `
-            <div class="arch-node" data-step-idx="${i}">
-              <div class="arch-node-top">
-                <span class="arch-node-icon">${svgIcon(nodeIcons[i] || "cpu", 14, "")}</span>
-                <span class="arch-node-status">NODE ${n.step} · IDLE</span>
-              </div>
-              <div class="arch-node-title">${n.title}</div>
-              <div class="arch-node-desc">${n.desc}</div>
-            </div>`
-            )
-            .join("")}
-        </div>
-
-        <div class="arch-console">
-          <div class="arch-console-bar">
-            <div style="display:flex;align-items:center;gap:0.55rem;">
-              <span class="project-chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">${active.sampleLabel}</span>
-            </div>
-            <button class="mini-chip" type="button" id="copy-arch-payload-btn" data-copy-target="${active.id}">
-              ${svgIcon("copy", 12, "")}
-              <span>Copy Payload</span>
-            </button>
-          </div>
-          <div class="arch-console-grid">
-            <div class="arch-terminal" id="sim-stream-box">
-              <div style="color:var(--text-dim);">// Architecture idle — click "Run Simulation" to trace execution telemetry across Nodes 01–04.</div>
-              ${(active.simLogs || []).slice(0, 1).map((l) => `<div style="margin-top:0.35rem;opacity:0.75;">READY: ${l}</div>`).join("")}
-            </div>
-            <pre class="arch-payload" id="lab-payload-pre"><code>${active.samplePayload}</code></pre>
-          </div>
-        </div>
-      `;
-    };
-
-    if (withTransition && !prefersReduced) {
-      labStageEl.classList.add("is-swapping");
-      setTimeout(() => {
-        inject();
-        labStageEl.classList.remove("is-swapping");
-      }, 120);
-    } else {
-      inject();
-    }
-  }
-
-  function runPipelineSimulation() {
-    clearSimTimer();
-    const active = DATA.automations.find((a) => a.id === currentAutoId);
-    const nodes = $$("#pipeline-nodes .arch-node");
-    const streamBox = $("#sim-stream-box");
-    const runBtn = $("#run-sim-btn");
-    if (!active || !nodes.length || !streamBox) return;
-
-    nodes.forEach((n, i) => {
-      n.classList.remove("is-running", "is-verified");
-      const st = n.querySelector(".arch-node-status");
-      if (st) st.textContent = `NODE 0${i + 1} · QUEUED`;
-    });
-    streamBox.innerHTML = "";
-    if (runBtn) runBtn.innerHTML = `${svgIcon("play", 14)}<span>Executing...</span>`;
-
-    let idx = 0;
-    function stepTick() {
-      if (idx > 0) {
-        const prev = nodes[idx - 1];
-        prev.classList.remove("is-running");
-        prev.classList.add("is-verified");
-        const pst = prev.querySelector(".arch-node-status");
-        if (pst) pst.textContent = `NODE 0${idx} · PASSED`;
-      }
-
-      if (idx >= nodes.length) {
-        clearSimTimer();
-        if (runBtn) runBtn.innerHTML = `${svgIcon("play", 14)}<span>Run Simulation Again</span>`;
-        return;
-      }
-
-      const cur = nodes[idx];
-      cur.classList.add("is-running");
-      const cst = cur.querySelector(".arch-node-status");
-      if (cst) cst.textContent = `NODE 0${idx + 1} · ACTIVE`;
-
-      if (active.simLogs && active.simLogs[idx]) {
-        streamBox.insertAdjacentHTML("beforeend", `<div>${active.simLogs[idx]}</div>`);
-      }
-      idx++;
+    function wrapFanDelta(i, pos) {
+      let d = i - pos;
+      const half = len / 2;
+      while (d > half) d -= len;
+      while (d < -half) d += len;
+      return d;
     }
 
-    stepTick();
-    simTimer = setInterval(stepTick, 460);
-  }
-
-  if (labTabsEl) {
-    labTabsEl.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-auto]");
-      if (btn) renderAutomationLab(btn.getAttribute("data-auto"), true);
-    });
-    renderAutomationLab(DATA.automations[0].id, false);
-  }
-
-  if (labStageEl) {
-    labStageEl.addEventListener("click", (e) => {
-      if (e.target.closest("#run-sim-btn")) {
-        runPipelineSimulation();
-        return;
-      }
-      const copyBtn = e.target.closest("#copy-arch-payload-btn");
-      if (copyBtn) {
-        const active = DATA.automations.find((a) => a.id === currentAutoId);
-        if (active && navigator.clipboard) {
-          navigator.clipboard.writeText(active.samplePayload).then(() => showToast("Copied blueprint payload!"));
-        }
-      }
-    });
-  }
-
-  // ─── WORK HUB (SELECTED BUILDS & GITHUB REPOS SWITCHER) ───
-  const workViewToggle = $("#work-view-toggle");
-  const featuredWorkPane = $("#featured-work-pane");
-  const githubWorkPane = $("#github-work-pane");
-
-  if (workViewToggle && featuredWorkPane && githubWorkPane) {
-    workViewToggle.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-work-mode]");
-      if (!btn) return;
-      const mode = btn.getAttribute("data-work-mode");
-      $$(".focus-btn", workViewToggle).forEach((b) => {
-        const act = b === btn;
-        b.classList.toggle("active", act);
-        b.setAttribute("aria-selected", String(act));
+    function paintFan() {
+      const idx = ((Math.round(fanTarget) % len) + len) % len;
+      if (fanCounter) fanCounter.textContent = `${idx + 1} / ${len}`;
+      fanCards.forEach((el, i) => {
+        const d = wrapFanDelta(i, fanPos);
+        const ad = Math.abs(d);
+        const tx = d * 24;
+        const ty = Math.min(ad, 1.5) * 4;
+        const rot = d * 3.8;
+        const sc = 1 - Math.min(ad, 2) * 0.055;
+        const op = Math.max(0.42, 1 - ad * 0.28);
+        el.style.zIndex = String(Math.round(20 - ad * 6));
+        el.style.opacity = op.toFixed(3);
+        el.style.pointerEvents = ad < 0.6 ? "auto" : "none";
+        el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
       });
-      featuredWorkPane.hidden = mode !== "featured";
-      githubWorkPane.hidden = mode !== "github";
-    });
-  }
-
-  // ─── FEATURED PROJECTS (COMPACT 3-COL STUDIO CHROME) ───
-  const projectsGrid = $("#projects-grid");
-  const projectFilters = $("#project-filters");
-
-  function renderProjects(filter = "all") {
-    if (!projectsGrid) return;
-    let items;
-    if (filter === "all") {
-      items = DATA.featuredProjects.filter((p) => ["nearkart", "empire799", "wispa"].includes(p.id));
-    } else if (filter === "show-all") {
-      items = DATA.featuredProjects;
-    } else {
-      items = DATA.featuredProjects.filter((p) => p.category === filter);
     }
 
-    projectsGrid.innerHTML = items
-      .map(
-        (p) => `
-      <article class="card project-card">
-        <div class="project-chrome">
-          <div style="display:flex;align-items:center;gap:0.55rem;min-width:0;">
-            <span class="project-chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span class="project-chrome-domain">${p.domain || "production-build"}</span>
-          </div>
-          <span class="project-live-badge ${p.liveUrl ? "" : "muted"}">
-            ${p.liveUrl ? `<span class="live-dot" style="width:6px;height:6px;"></span> LIVE` : "REPO"}
-          </span>
-        </div>
-        <div class="project-thumb-wrap">
-          <img class="project-thumb" src="${p.image}" alt="${p.title} preview" loading="lazy" />
-          <span class="project-year-badge">${p.year}</span>
-        </div>
-        <div class="project-body">
-          <div class="project-cat">${p.categoryLabel}</div>
-          <h3 class="project-title">${p.title}</h3>
-          <p class="project-summary">${p.summary}</p>
-          <div class="tag-row">
-            ${p.stack.slice(0, 3).map((t) => `<span class="tag">${t}</span>`).join("")}
-          </div>
-          <div class="project-footer">
-            <button class="btn btn-ghost btn-sm" type="button" data-project-id="${p.id}"><span>Case Study</span>${svgIcon("arrowRight", 14)}</button>
-            <div class="project-footer-links">
-              ${p.liveUrl ? `<a class="btn btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener"><span>Live</span>${svgIcon("arrowUpRight", 14)}</a>` : ""}
-              ${p.repoUrl ? `<a class="btn btn-ghost btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener"><span>Code</span>${svgIcon("arrowUpRight", 14)}</a>` : ""}
-            </div>
-          </div>
-        </div>
-      </article>`
-      )
-      .join("");
+    function stopFanSpring() {
+      if (fanRaf) { cancelAnimationFrame(fanRaf); fanRaf = null; }
+    }
+
+    function springFanTo(target, initialVel = 0, bouncy = false) {
+      stopFanSpring();
+      fanTarget = target;
+      const response = bouncy ? 0.32 : 0.36;
+      const damping = bouncy ? 0.72 : 0.92;
+      const omega = (2 * Math.PI) / response;
+      const k = omega * omega;
+      const c = 2 * damping * omega;
+      fanVel = initialVel;
+      let last = performance.now();
+
+      function tick(now) {
+        const dt = Math.min(0.032, (now - last) / 1000);
+        last = now;
+        const diff = fanTarget - fanPos;
+        fanVel += (k * diff - c * fanVel) * dt;
+        fanPos += fanVel * dt;
+        paintFan();
+        if (Math.abs(diff) < 0.002 && Math.abs(fanVel) < 0.006) {
+          fanPos = ((fanTarget % len) + len) % len;
+          fanTarget = fanPos;
+          fanVel = 0;
+          paintFan();
+          fanRaf = null;
+          return;
+        }
+        fanRaf = requestAnimationFrame(tick);
+      }
+      fanRaf = requestAnimationFrame(tick);
+    }
+
+    let fDrag = false, fId = null, fAxis = null, fStartX = 0, fStartY = 0, fStartPos = 0, fMoved = false, fHist = [];
+    heroFan.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("a.fan-open-btn")) return;
+      stopFanSpring();
+      fDrag = true; fMoved = false; fAxis = null; fId = e.pointerId;
+      fStartX = e.clientX; fStartY = e.clientY; fStartPos = fanPos;
+      fHist = [{ x: e.clientX, t: performance.now() }];
+      heroFan.classList.add("dragging");
+      try { heroFan.setPointerCapture(fId); } catch {}
+    });
+
+    heroFan.addEventListener("pointermove", (e) => {
+      if (!fDrag || e.pointerId !== fId) return;
+      const dx = e.clientX - fStartX;
+      const dy = e.clientY - fStartY;
+      if (!fAxis) {
+        if (Math.hypot(dx, dy) < 8) return;
+        fAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+        if (fAxis === "y") { fDrag = false; heroFan.classList.remove("dragging"); return; }
+      }
+      fMoved = true;
+      const w = Math.max(200, heroFan.clientWidth * 0.72);
+      fanPos = fStartPos - dx / w;
+      paintFan();
+      const now = performance.now();
+      fHist.push({ x: e.clientX, t: now });
+      while (fHist.length > 5 || (fHist.length > 2 && now - fHist[0].t > 120)) fHist.shift();
+    });
+
+    function endFanDrag(e) {
+      if (!fDrag || (e.pointerId !== undefined && e.pointerId !== fId)) return;
+      fDrag = false;
+      heroFan.classList.remove("dragging");
+      if (!fMoved) {
+        const curIdx = ((Math.round(fanTarget) % len) + len) % len;
+        if (deck[curIdx]) openProjectModal(deck[curIdx].id);
+        return;
+      }
+      let velSlides = 0;
+      if (fHist.length >= 2) {
+        const a = fHist[0], b = fHist[fHist.length - 1];
+        const dt = (b.t - a.t) / 1000;
+        const w = Math.max(200, heroFan.clientWidth * 0.72);
+        if (dt > 0.008) velSlides = -((b.x - a.x) / w) / dt;
+      }
+      const decel = 0.992;
+      const projected = fanPos + ((velSlides / 1000) * decel / (1 - decel)) * 1.1;
+      let snap = Math.round(projected);
+      const base = Math.round(fStartPos);
+      if (snap === base && Math.abs(velSlides) > 0.9) snap = base + Math.sign(velSlides);
+      haptic(5);
+      springFanTo(snap, velSlides, Math.abs(velSlides) > 0.55);
+    }
+
+    heroFan.addEventListener("pointerup", endFanDrag);
+    heroFan.addEventListener("pointercancel", endFanDrag);
+    fanPrev?.addEventListener("click", () => { haptic(5); springFanTo(Math.round(fanTarget) - 1, 0, true); });
+    fanNext?.addEventListener("click", () => { haptic(5); springFanTo(Math.round(fanTarget) + 1, 0, true); });
+    paintFan();
   }
 
-  if (projectFilters) {
-    projectFilters.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-filter]");
-      if (!btn) return;
-      $$(".filter-pill", projectFilters).forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderProjects(btn.getAttribute("data-filter"));
+  // ─── INTEGRATED HERO RESUME SWITCHER ───
+  const cvSeg = $("#cv-seg");
+  const cvOpen = $("#cv-open-btn");
+  const cvDl = $("#cv-dl-btn");
+  cvSeg?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cv]");
+    if (!btn) return;
+    const track = DATA.cvTracks.find((c) => c.id === btn.getAttribute("data-cv"));
+    if (!track) return;
+    haptic(6);
+    $$(".seg-btn", cvSeg).forEach((b) => {
+      const act = b === btn;
+      b.classList.toggle("active", act);
+      b.setAttribute("aria-selected", String(act));
     });
+    positionThumb(cvSeg, ".seg-thumb", btn);
+    if (cvOpen) cvOpen.href = track.file;
+    if (cvDl) cvDl.href = track.file;
+  });
+  enableThumbScrub(cvSeg, ".seg-thumb", ".seg-btn", (el) => el.click());
+
+  // ─── MOBILE iOS 26 SHEET DRAWER (VELOCITY-AWARE SPRING OPEN/CLOSE) ───
+  const openSheetBtn = $("#open-sheet-btn");
+  const sheetBackdrop = $("#sheet-backdrop");
+  const mobileSheet = $("#mobile-sheet");
+  let sheetOpener = null;
+  let sheetY = 0;
+
+  function setSheet(open, initialVel = 0) {
+    if (!mobileSheet || !sheetBackdrop) return;
+    const h = Math.max(260, mobileSheet.offsetHeight || 320);
+    if (open) {
+      sheetOpener = document.activeElement;
+      mobileSheet.removeAttribute("inert");
+      mobileSheet.setAttribute("aria-hidden", "false");
+      sheetBackdrop.setAttribute("aria-hidden", "false");
+      mobileSheet.classList.add("open");
+      sheetBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (!prefersReduced) {
+        springAnimate(mobileSheet, {
+          from: h + 30, to: 0, velocity: initialVel, response: 0.36, damping: 0.72,
+          onUpdate: (y) => {
+            sheetY = y;
+            mobileSheet.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+            sheetBackdrop.style.opacity = String(Math.max(0, Math.min(1, 1 - y / h)));
+          },
+          onDone: () => {
+            sheetY = 0;
+            mobileSheet.style.transform = "";
+            sheetBackdrop.style.opacity = "";
+          }
+        });
+      }
+    } else {
+      if (mobileSheet.contains(document.activeElement)) document.activeElement.blur();
+      sheetBackdrop.classList.remove("open");
+      mobileSheet.setAttribute("aria-hidden", "true");
+      sheetBackdrop.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (!prefersReduced && mobileSheet.classList.contains("open")) {
+        springAnimate(mobileSheet, {
+          from: sheetY, to: h + 40, velocity: initialVel, response: 0.30, damping: 0.9,
+          onUpdate: (y) => {
+            sheetY = y;
+            mobileSheet.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+            sheetBackdrop.style.opacity = String(Math.max(0, Math.min(1, 1 - y / h)));
+          },
+          onDone: () => {
+            mobileSheet.classList.remove("open");
+            mobileSheet.setAttribute("inert", "");
+            mobileSheet.style.transform = "";
+            sheetBackdrop.style.opacity = "";
+            sheetY = 0;
+          }
+        });
+      } else {
+        mobileSheet.classList.remove("open");
+        mobileSheet.setAttribute("inert", "");
+        mobileSheet.style.transform = "";
+        sheetBackdrop.style.opacity = "";
+        sheetY = 0;
+      }
+      if (sheetOpener && typeof sheetOpener.focus === "function" && sheetOpener.offsetParent !== null) {
+        sheetOpener.focus();
+      }
+    }
   }
-  renderProjects("all");
+  openSheetBtn?.addEventListener("click", () => { haptic(6); setSheet(true); });
+  sheetBackdrop?.addEventListener("click", () => setSheet(false));
+  mobileSheet?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setSheet(false)));
+
+  // Real iOS Swipe-Down-To-Dismiss + Rubber Over-Pull Physics on Mobile Glass Sheet
+  if (mobileSheet && sheetBackdrop) {
+    let sDrag = false, sId = null, sStartY = 0, sDy = 0, sHist = [];
+    mobileSheet.addEventListener("pointerdown", (e) => {
+      if (!mobileSheet.classList.contains("open") || e.target.closest("a, button")) return;
+      const prev = activeSprings.get(mobileSheet);
+      if (prev) cancelAnimationFrame(prev);
+      sDrag = true; sId = e.pointerId; sStartY = e.clientY - sheetY; sDy = sheetY;
+      sHist = [{ y: e.clientY, t: performance.now() }];
+      mobileSheet.classList.add("is-dragging");
+      try { mobileSheet.setPointerCapture(sId); } catch {}
+    });
+    mobileSheet.addEventListener("pointermove", (e) => {
+      if (!sDrag || e.pointerId !== sId) return;
+      const raw = e.clientY - sStartY;
+      sDy = raw < 0 ? -rubberband(-raw, 96, 0.36) : raw;
+      sheetY = sDy;
+      // Gentle upward rubber stretch if pulled past open ceiling
+      const sy = sDy < 0 ? 1 + Math.min(0.036, -sDy / 950) : 1;
+      mobileSheet.style.transform = `translate3d(0, ${sDy.toFixed(1)}px, 0) scaleY(${sy.toFixed(4)})`;
+      const progress = Math.max(0, Math.min(1, 1 - sDy / 300));
+      sheetBackdrop.style.opacity = String(progress);
+      const now = performance.now();
+      sHist.push({ y: e.clientY, t: now });
+      while (sHist.length > 5) sHist.shift();
+    });
+    function endSheetDrag(e) {
+      if (!sDrag || (e.pointerId !== undefined && e.pointerId !== sId)) return;
+      sDrag = false;
+      mobileSheet.classList.remove("is-dragging");
+      let vel = 0;
+      if (sHist.length >= 2) {
+        const a = sHist[0], b = sHist[sHist.length - 1];
+        const dt = (b.t - a.t) / 1000;
+        if (dt > 0.008) vel = (b.y - a.y) / dt;
+      }
+      if (sDy > 90 || vel > 460) {
+        haptic(6);
+        setSheet(false, vel);
+      } else {
+        springAnimate(mobileSheet, {
+          from: sDy, to: 0, velocity: vel, response: 0.34, damping: 0.64,
+          onUpdate: (y) => {
+            sheetY = y;
+            mobileSheet.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+            sheetBackdrop.style.opacity = String(Math.max(0, Math.min(1, 1 - y / 300)));
+          },
+          onDone: () => {
+            sheetY = 0;
+            mobileSheet.style.transform = "";
+            sheetBackdrop.style.opacity = "";
+          }
+        });
+      }
+    }
+    mobileSheet.addEventListener("pointerup", endSheetDrag);
+    mobileSheet.addEventListener("pointercancel", endSheetDrag);
+  }
 
   // ─── UNIFIED 43-CREDENTIAL DATASET ───
   const allCredentials = [
@@ -716,851 +1280,1251 @@
       issuer: d.issuer,
       date: d.date,
       category: d.category,
-      credentialId: "Verified Official Record",
+      credentialId: d.credentialId || "Verified Official Record",
       preview: d.preview,
       pdf: d.pdf,
       kind: "doc"
     }))
   ];
 
-  // ─── MODAL SYSTEM (PROJECTS & ALL 43 CREDENTIALS) ───
-  const modalBackdrop = $("#detail-modal");
-  const modalEyebrow = $("#modal-eyebrow");
-  const modalTitle = $("#modal-title");
-  const modalBody = $("#modal-body");
-  const modalCloseBtn = $("#modal-close-btn");
-  const modalPrevBtn = $("#modal-prev-btn");
-  const modalNextBtn = $("#modal-next-btn");
-  let modalOpener = null;
-  let modalCarousel = null;
-
-  function openModal(eyebrow, title, html, carousel = null) {
-    if (!modalBackdrop) return;
-    if (!modalBackdrop.classList.contains("open")) {
-      modalOpener = document.activeElement;
-    }
-    modalCarousel = carousel;
-    if (modalPrevBtn && modalNextBtn) {
-      const showNav = Boolean(carousel);
-      modalPrevBtn.hidden = !showNav;
-      modalNextBtn.hidden = !showNav;
-    }
-    modalEyebrow.textContent = eyebrow;
-    modalTitle.textContent = title;
-    modalBody.innerHTML = html;
-    modalBackdrop.removeAttribute("inert");
-    modalBackdrop.classList.add("open");
-    modalBackdrop.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    modalCloseBtn?.focus();
+  function findCred(query) {
+    if (!query) return null;
+    const q = query.toLowerCase();
+    return allCredentials.find((c) => c.id.toLowerCase() === q || c.title.toLowerCase().includes(q)) || null;
   }
 
-  function closeModal() {
-    if (!modalBackdrop) return;
-    if (modalBackdrop.contains(document.activeElement)) {
-      document.activeElement.blur();
-    }
-    modalCarousel = null;
-    modalBackdrop.classList.remove("open");
-    modalBackdrop.setAttribute("aria-hidden", "true");
-    modalBackdrop.setAttribute("inert", "");
-    document.body.style.overflow = "";
-    if (modalOpener && typeof modalOpener.focus === "function" && modalOpener.offsetParent !== null) {
-      modalOpener.focus();
-    }
-  }
+  // ─── 01 · BUILDER STORY (SINGLE GLASS STAGE + COUNTING METRICS) ───
+  const storySeg = $("#story-seg");
+  const storyShell = $("#story-shell");
+  const storyLabels = ["2019–22", "2023–25", "2025–26", "Now"];
+  const storyTones = ["chip-accent", "chip-mint", "chip-indigo", "chip-amber"];
+  const storyCounts = [
+    { num: 1, pre: "Rank ", suf: "" },
+    { num: 59, pre: "", suf: "+ Repos" },
+    { num: 100, pre: "", suf: "K+ Views" },
+    { num: 178, pre: "", suf: " hrs" }
+  ];
+  const storyProofs = [
+    { label: "Diploma Cert", match: "GTU Diploma" },
+    { label: "View Projects", href: "#work" },
+    { label: "Wispa SSIP Letter", match: "Wispa AI — SVBIT SSIP" },
+    { label: "178h Letter", match: "Ascendant Globalcredit" }
+  ];
+  let storyIdx = 0;
 
-  if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
-  if (modalBackdrop) {
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) closeModal();
-    });
-  }
-
-  function openProjectModal(projectId) {
-    const idx = DATA.featuredProjects.findIndex((item) => item.id === projectId);
-    if (idx === -1) return;
-    const p = DATA.featuredProjects[idx];
-    openModal(
-      `${p.categoryLabel} · ${p.year} (${idx + 1}/${DATA.featuredProjects.length})`,
-      p.title,
-      `
-      <div class="modal-case-grid">
-        <div>
-          <img src="${p.image}" alt="${p.title}" style="width:100%;border-radius:14px;border:1px solid var(--border);margin-bottom:0.9rem;max-height:260px;object-fit:cover;object-position:top;" />
-          ${p.outcome ? `<div class="project-outcome" style="margin-bottom:0.9rem;">✓ ${p.outcome}</div>` : ""}
-          <div class="tag-row" style="margin-bottom:1rem;">
-            ${p.stack.map((s) => `<span class="tag">${s}</span>`).join("")}
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
-            ${p.liveUrl ? `<a class="btn btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener">Open Live Site ↗</a>` : ""}
-            ${p.repoUrl ? `<a class="btn btn-ghost btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener">View on GitHub ↗</a>` : ""}
-          </div>
-        </div>
-        <div style="display:grid;gap:0.8rem;">
-          <p style="color:var(--text-muted);font-size:0.92rem;">${p.summary}</p>
-          <div style="padding:0.95rem;border-radius:12px;background:var(--surface-alt);border:1px solid var(--border);">
-            <div style="font-size:0.72rem;font-weight:700;color:var(--amber);margin-bottom:0.25rem;text-transform:uppercase;">Problem</div>
-            <p style="font-size:0.88rem;color:var(--text-muted);">${p.problem}</p>
-          </div>
-          <div style="padding:0.95rem;border-radius:12px;background:var(--surface-alt);border:1px solid var(--border);">
-            <div style="font-size:0.72rem;font-weight:700;color:var(--blue);margin-bottom:0.25rem;text-transform:uppercase;">Architecture</div>
-            <p style="font-size:0.88rem;color:var(--text-muted);">${p.architecture}</p>
-          </div>
-        </div>
-      </div>
-      `,
-      { type: "project", index: idx }
+  if (storySeg && storyShell && Array.isArray(DATA.storyChapters)) {
+    storySeg.insertAdjacentHTML(
+      "beforeend",
+      DATA.storyChapters.map((c, i) => `<button class="seg-btn ${i === 0 ? "active" : ""}" type="button" role="tab" aria-selected="${i === 0}" data-story="${i}">${storyLabels[i] || c.num}</button>`).join("")
     );
-  }
 
-  function openCertModal(credId, list = allCredentials) {
-    const idx = list.findIndex((item) => item.id === credId);
-    if (idx === -1) return;
-    const c = list[idx];
-    openModal(
-      `${c.issuer} · ${c.date} (${idx + 1}/${list.length})`,
-      c.title,
-      `
-      <img src="${c.preview}" alt="${c.title}" style="width:100%;max-height:62vh;object-fit:contain;border-radius:14px;border:1px solid var(--border);margin-bottom:1rem;background:#0f131c;" />
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.85rem;">
-        <div class="mono" style="font-size:0.78rem;color:var(--text-muted);">Ref: ${c.credentialId}</div>
-        <a class="btn btn-primary btn-sm" href="${encodeURI(c.pdf)}" target="_blank" rel="noopener">Open Official File ↗</a>
-      </div>
-      `,
-      { type: "cert", index: idx, list }
-    );
-  }
+    function renderStory(idx, animate = false) {
+      const len = DATA.storyChapters.length;
+      storyIdx = ((idx % len) + len) % len;
+      const ch = DATA.storyChapters[storyIdx];
+      const proof = storyProofs[storyIdx] || storyProofs[0];
+      const tone = storyTones[storyIdx] || "chip-accent";
+      const cnt = storyCounts[storyIdx];
 
-  function stepModal(delta) {
-    if (!modalCarousel) return;
-    if (modalCarousel.type === "project") {
-      const len = DATA.featuredProjects.length;
-      const nextIdx = (modalCarousel.index + delta + len) % len;
-      openProjectModal(DATA.featuredProjects[nextIdx].id);
-    } else if (modalCarousel.type === "cert") {
-      const list = modalCarousel.list || allCredentials;
-      const len = list.length;
-      const nextIdx = (modalCarousel.index + delta + len) % len;
-      openCertModal(list[nextIdx].id, list);
-    }
-  }
+      $$(".seg-btn", storySeg).forEach((b, bi) => {
+        const act = bi === storyIdx;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-selected", String(act));
+        if (act) positionThumb(storySeg, ".seg-thumb", b);
+      });
 
-  if (modalPrevBtn) modalPrevBtn.addEventListener("click", () => stepModal(-1));
-  if (modalNextBtn) modalNextBtn.addEventListener("click", () => stepModal(1));
+      const fill = () => {
+        const actionBtn = proof.match
+          ? `<button class="btn btn-glass btn-sm rubber" type="button" data-cert-match="${proof.match}"><span>${proof.label}</span>${icon("arrowUpRight", 13)}</button>`
+          : `<a class="btn btn-glass btn-sm rubber" href="${proof.href}"><span>${proof.label}</span>${icon("arrowRight", 13)}</a>`;
 
-  // Helper to resolve matching certificate/letter inside the 43-item vault
-  function findCredentialByQuery(q) {
-    if (!q) return null;
-    const needle = q.toLowerCase();
-    return allCredentials.find((c) => c.id.toLowerCase() === needle || c.title.toLowerCase().includes(needle)) || null;
-  }
-
-  document.addEventListener("click", (e) => {
-    const projBtn = e.target.closest("[data-project-id]");
-    if (projBtn) {
-      openProjectModal(projBtn.getAttribute("data-project-id"));
-      return;
-    }
-    const certCard = e.target.closest("[data-cert-id]");
-    if (certCard) {
-      openCertModal(certCard.getAttribute("data-cert-id"), allCredentials);
-      return;
-    }
-    const matchBtn = e.target.closest("[data-cert-match]");
-    if (matchBtn) {
-      const found = findCredentialByQuery(matchBtn.getAttribute("data-cert-match"));
-      if (found) openCertModal(found.id, allCredentials);
-    }
-  });
-
-  // ─── GITHUB EXPLORER ───
-  const reposGrid = $("#repos-grid");
-  const repoSearch = $("#repo-search");
-  const repoLangFilters = $("#repo-lang-filters");
-  const githubStatusText = $("#github-status-text");
-  const langBarEl = $("#lang-telemetry-bar");
-  const langLegendEl = $("#lang-legend");
-  const reposToggleBtn = $("#repos-toggle-btn");
-
-  const langColors = { TypeScript: "#3b82f6", JavaScript: "#f59e0b", HTML: "#10b981", CSS: "#818cf8", PHP: "#fb7185" };
-
-  let allRepos = DATA.githubFallbackRepos.slice();
-  let repoLang = "all";
-  let repoQuery = "";
-  let repoExpanded = false;
-
-  function renderLanguageTelemetry(repos) {
-    if (!langBarEl || !langLegendEl) return;
-    const counts = {};
-    let total = 0;
-    for (const r of repos) {
-      if (!r.language) continue;
-      counts[r.language] = (counts[r.language] || 0) + 1;
-      total++;
-    }
-    if (!total) return;
-    const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
-
-    langBarEl.innerHTML = sorted
-      .map(([lang, cnt]) => `<div style="width:${((cnt / total) * 100).toFixed(1)}%;background:${langColors[lang] || "#64748b"};" title="${lang}"></div>`)
-      .join("");
-
-    langLegendEl.innerHTML = sorted
-      .map(([lang, cnt]) => `<span><i class="lang-dot" style="background:${langColors[lang] || "#64748b"};"></i>${lang} ${Math.round((cnt / total) * 100)}% (${cnt})</span>`)
-      .join("");
-  }
-
-  function renderRepos() {
-    if (!reposGrid) return;
-    const filtered = allRepos.filter((r) => {
-      const langMatch = repoLang === "all" || (r.language || "").toLowerCase() === repoLang.toLowerCase();
-      const q = repoQuery.trim().toLowerCase();
-      const textMatch =
-        !q ||
-        r.name.toLowerCase().includes(q) ||
-        (r.description || "").toLowerCase().includes(q) ||
-        (r.language || "").toLowerCase().includes(q);
-      return langMatch && textMatch;
-    });
-
-    const limit = repoExpanded ? 15 : 6;
-    const visible = filtered.slice(0, limit);
-    if (reposToggleBtn) {
-      reposToggleBtn.hidden = filtered.length <= 6;
-      reposToggleBtn.textContent = repoExpanded ? "Show Fewer Repositories" : `Show More (${filtered.length} Total)`;
-    }
-    if (!visible.length) {
-      reposGrid.innerHTML = `<div style="grid-column:1/-1;color:var(--text-muted);font-size:0.9rem;">No repositories matched "${repoQuery}".</div>`;
-      return;
-    }
-
-    reposGrid.innerHTML = visible
-      .map(
-        (r) => `
-      <div class="repo-item">
-        <div>
-          <div class="repo-head">
-            <span class="repo-name">${r.name}</span>
-            ${r.language ? `<span class="repo-lang">${r.language}</span>` : ""}
+        storyShell.innerHTML = `
+          <div class="story-body" id="story-body">
+            <div class="story-stat-block rubber">
+              <span class="chip ${tone}" style="align-self:flex-start;">Chapter ${ch.num}</span>
+              <div class="story-big-metric" id="story-metric-num" style="margin-top:0.3rem;" data-count="${cnt.num}" data-prefix="${cnt.pre}" data-suffix="${cnt.suf}">${ch.metric}</div>
+              <div class="story-metric-label">${ch.metricLabel}</div>
+            </div>
+            <div class="story-content">
+              <h3 class="story-headline">${ch.title}</h3>
+              <p class="story-text">${ch.summary}</p>
+              <div class="story-pills-row">
+                ${ch.highlights.map((h) => `<span class="chip">${h}</span>`).join("")}
+              </div>
+            </div>
           </div>
-          <p class="repo-desc" style="margin-top:0.45rem;">${r.description || "Production / experimental repository by Aryan Patel."}</p>
-        </div>
-        <div class="repo-links">
-          <a href="${r.html_url}" target="_blank" rel="noopener">GitHub ↗</a>
-          ${r.homepage ? `<a href="${r.homepage}" target="_blank" rel="noopener">Live Demo ↗</a>` : ""}
-        </div>
-      </div>`
-      )
-      .join("");
-  }
+          <div class="story-nav-row">
+            <div style="display:flex;gap:0.4rem;">
+              <button class="btn btn-glass btn-sm rubber" type="button" data-story-step="-1">Prev</button>
+              <button class="btn btn-glass btn-sm rubber" type="button" data-story-step="1">Next</button>
+            </div>
+            ${actionBtn}
+          </div>
+        `;
+        const metricEl = $("#story-metric-num", storyShell);
+        if (metricEl && animate) animateCounter(metricEl, 700);
+      };
 
-  if (repoSearch) {
-    repoSearch.addEventListener("input", (e) => {
-      repoQuery = e.target.value;
-      renderRepos();
-    });
-  }
-  if (repoLangFilters) {
-    repoLangFilters.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-lang]");
-      if (!btn) return;
-      $$(".filter-pill", repoLangFilters).forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      repoLang = btn.getAttribute("data-lang");
-      renderRepos();
-    });
-  }
-  if (reposToggleBtn) {
-    reposToggleBtn.addEventListener("click", () => {
-      repoExpanded = !repoExpanded;
-      renderRepos();
-    });
-  }
-
-  renderLanguageTelemetry(allRepos);
-  renderRepos();
-
-  (async function syncGitHub() {
-    try {
-      const [userRes, reposRes] = await Promise.all([
-        fetch("https://api.github.com/users/codewitharyan-01"),
-        fetch("https://api.github.com/users/codewitharyan-01/repos?per_page=100&sort=updated")
-      ]);
-      if (!userRes.ok || !reposRes.ok) throw new Error("API limit");
-      const userData = await userRes.json();
-      const reposData = await reposRes.json();
-      if (Array.isArray(reposData) && reposData.length > 0) {
-        allRepos = reposData;
-        if (githubStatusText) {
-          const liveCount = reposData.filter((r) => r.homepage && r.homepage.trim()).length;
-          githubStatusText.textContent = `Synced from GitHub · ${userData.public_repos || reposData.length} public repositories · ${liveCount} live deployments.`;
-        }
-        renderLanguageTelemetry(allRepos);
-        renderRepos();
-      }
-    } catch {
-      if (githubStatusText) {
-        githubStatusText.textContent = "Showing verified snapshot of @codewitharyan-01 repositories (59 public repos).";
+      const body = $("#story-body", storyShell);
+      if (animate && body && !prefersReduced) {
+        body.classList.add("swapping");
+        setTimeout(fill, 150);
+      } else {
+        fill();
       }
     }
-  })();
 
-  // ─── INTERACTIVE SKILLS INSPECTOR + TELEMETRY BAR ───
-  const skillsBento = $("#skills-bento");
-  const evidenceName = $("#evidence-skill-name");
-  const evidenceText = $("#evidence-skill-text");
-  const evidenceTrack = $("#evidence-skill-track");
-  const evidenceMeter = $("#evidence-skill-meter");
-  const evidencePct = $("#evidence-skill-pct");
-
-  function selectSkillInspector(skillName, groupName, accentKey) {
-    if (!skillsBento) return;
-    $$(".skill-chip", skillsBento).forEach((c) => {
-      c.classList.toggle("active-skill", c.getAttribute("data-skill") === skillName);
+    renderStory(0, false);
+    storySeg.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-story]");
+      if (btn) { haptic(6); renderStory(Number(btn.getAttribute("data-story")), true); }
     });
-    const pctMap = {
-      emerald: 92,
-      indigo: 94,
-      amber: 88,
-      neutral: 90
-    };
-    const pct = pctMap[accentKey] || 90;
-    if (evidenceName) evidenceName.textContent = skillName;
-    if (evidenceTrack) evidenceTrack.textContent = groupName || "Verified Stack";
-    if (evidencePct) evidencePct.textContent = `${pct}% Verified`;
-    if (evidenceMeter) evidenceMeter.style.width = `${pct}%`;
-    if (evidenceText) {
-      evidenceText.textContent =
-        (DATA.skillEvidence && DATA.skillEvidence[skillName]) ||
-        `Applied across real client deliverables, internships, and coursework in Aryan’s 59+ repository engineering portfolio.`;
-    }
+    enableThumbScrub(storySeg, ".seg-thumb", ".seg-btn", (el) => el.click());
+    storyShell.addEventListener("click", (e) => {
+      const stepBtn = e.target.closest("[data-story-step]");
+      if (stepBtn) { haptic(5); renderStory(storyIdx + Number(stepBtn.getAttribute("data-story-step")), true); }
+    });
   }
 
-  if (skillsBento) {
-    const badgeColor = { emerald: "pill-green", indigo: "pill-indigo", amber: "pill-amber", neutral: "pill-blue" };
-    skillsBento.innerHTML = DATA.skillsMatrix
-      .map(
-        (group) => `
-      <div class="card skill-box" data-accent="${group.accent || "neutral"}">
-        <div class="skill-box-head">
-          <h3 class="skill-box-title">${group.group}</h3>
-          <span class="pill ${badgeColor[group.accent] || "pill-blue"}">${group.items.length} skills</span>
-        </div>
-        <div class="skill-chips">
-          ${group.items
-            .map(
-              (item, i) =>
-                `<button type="button" class="skill-chip ${group.accent === "amber" && i < 5 ? "highlight" : ""}" data-skill="${item}" data-skill-group="${group.group}" data-skill-accent="${group.accent || "neutral"}"><span class="skill-chip-dot" aria-hidden="true"></span>${item}</button>`
-            )
-            .join("")}
-        </div>
-      </div>`
-      )
-      .join("");
-
-    skillsBento.addEventListener("click", (e) => {
-      const chip = e.target.closest("[data-skill]");
-      if (!chip) return;
-      selectSkillInspector(
-        chip.getAttribute("data-skill"),
-        chip.getAttribute("data-skill-group"),
-        chip.getAttribute("data-skill-accent")
-      );
-    });
-
-    selectSkillInspector("Python (Learning & Automation)", "Career Focus: Python · Security · Cloud", "amber");
-  }
-
-  // ─── UNIFIED CAREER HUB (INTERNSHIPS · AWARDS · EDUCATION) ───
-  const careerTabs = $("#career-tabs");
-  const careerPanes = {
-    exp: $("#career-pane-exp"),
-    awards: $("#career-pane-awards"),
-    edu: $("#career-pane-edu")
+  // ─── 02 · SYSTEMS & AI AUTOMATIONS (2×2 GLASS BENTO — NO TERMINALS) ───
+  const systemsGrid = $("#systems-grid");
+  const sysMeta = {
+    "lead-gen": { icon: "sparkles", bg: "var(--indigo-soft)", color: "var(--indigo)", sub: "Claude · GLM · Webhooks" },
+    "algo-trading": { icon: "activity", bg: "var(--mint-soft)", color: "var(--mint)", sub: "Python · Signal Rules" },
+    "linkedin-auto": { icon: "zap", bg: "var(--accent-soft)", color: "var(--accent)", sub: "Antigravity · Outreach" },
+    "client-seo": { icon: "globe", bg: "var(--amber-soft)", color: "var(--amber)", sub: "Web Builds · SEO Ops" }
   };
 
-  function switchCareerTab(tabName) {
-    if (!careerTabs) return;
-    $$("[data-career-tab]", careerTabs).forEach((b) => {
-      const act = b.getAttribute("data-career-tab") === tabName;
+  if (systemsGrid && Array.isArray(DATA.automations)) {
+    systemsGrid.innerHTML = DATA.automations
+      .map((a) => {
+        const m = sysMeta[a.id] || { icon: "layers", bg: "var(--accent-soft)", color: "var(--accent)", sub: a.tag };
+        return `
+        <article class="glass system-card rubber" data-sys="${a.id}">
+          <div class="system-title-group">
+            <span class="system-icon-box" style="background:${m.bg};color:${m.color};">${icon(m.icon, 18)}</span>
+            <div>
+              <h3 class="system-title">${a.tabLabel}</h3>
+              <div class="system-sub">${m.sub}</div>
+            </div>
+          </div>
+          <p class="system-desc">${a.summary}</p>
+          <div class="system-flow">
+            ${a.nodes.map((n, ni) => `<button class="flow-step rubber ${ni === 0 ? "active" : ""}" type="button" data-sys-step="${ni}" data-desc="${n.desc.replace(/"/g, "&quot;")}"><span class="flow-num">${n.step}</span><span class="flow-label">${n.title}</span></button>`).join("")}
+          </div>
+          <div class="flow-detail">${a.nodes[0]?.desc || ""}</div>
+        </article>`;
+      })
+      .join("");
+
+    systemsGrid.addEventListener("click", (e) => {
+      const step = e.target.closest("[data-sys-step]");
+      if (!step) return;
+      const card = step.closest(".system-card");
+      if (!card) return;
+      haptic(5);
+      $$(".flow-step", card).forEach((b) => b.classList.remove("active"));
+      step.classList.add("active");
+      const detail = $(".flow-detail", card);
+      if (detail) {
+        detail.textContent = step.getAttribute("data-desc") || "";
+        popElement(detail, 1.03, 0.28, 0.6);
+      }
+    });
+  }
+
+  // ─── 03 · REDESIGNED PRODUCTS & LIVE BUILDS (SPOTLIGHT STAGE + DOCK) ───
+  function canEmbedUrl(url) {
+    if (!url) return false;
+    try {
+      const host = new URL(url).hostname.toLowerCase();
+      if (["near-kart-iota.vercel.app", "forb-tech-solutions.vercel.app", "github.com"].includes(host)) return false;
+      return host.endsWith(".github.io") || host.endsWith(".vercel.app") || host === "empire799.com";
+    } catch {
+      return false;
+    }
+  }
+
+  const workSeg = $("#work-seg");
+  const featuredPane = $("#work-featured-pane");
+  const githubPane = $("#work-github-pane");
+
+  workSeg?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-work]");
+    if (!btn) return;
+    haptic(6);
+    const mode = btn.getAttribute("data-work");
+    $$(".seg-btn", workSeg).forEach((b) => {
+      const act = b === btn;
       b.classList.toggle("active", act);
       b.setAttribute("aria-selected", String(act));
     });
-    Object.entries(careerPanes).forEach(([k, el]) => {
-      if (!el) return;
-      el.hidden = k !== tabName;
-      if (k === tabName) {
-        $$(".reveal", el).forEach((r) => r.classList.add("is-visible"));
-      }
-    });
-  }
-
-  if (careerTabs) {
-    careerTabs.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-career-tab]");
-      if (btn) switchCareerTab(btn.getAttribute("data-career-tab"));
-    });
-  }
-
-  document.addEventListener("click", (e) => {
-    const link = e.target.closest('a[href="#awards"]');
-    if (link) {
-      switchCareerTab("awards");
-      setDrawer(false);
-    }
-    const expLink = e.target.closest('a[href="#experience"]');
-    if (expLink) {
-      switchCareerTab("exp");
-    }
+    positionThumb(workSeg, ".seg-thumb", btn);
+    featuredPane.hidden = mode !== "featured";
+    githubPane.hidden = mode !== "github";
+    if (mode === "github") githubPane.classList.add("in");
   });
-  window.addEventListener("hashchange", () => {
-    if (location.hash === "#awards") switchCareerTab("awards");
-    else if (location.hash === "#experience") switchCareerTab("exp");
-  });
+  enableThumbScrub(workSeg, ".seg-thumb", ".seg-btn", (el) => el.click());
 
-  // ─── COMPACT 3X2 INTERNSHIPS GRID ───
-  const expList = $("#experience-list");
-  const expMatchQueries = [
-    "Ascendant Globalcredit",
-    "YuvaIntern",
-    "PING Digital Broadcast",
-    "Talrop RISA Xchange",
-    "Webito Infotech",
-    "iClerisy Technologies"
-  ];
-  if (expList) {
-    expList.innerHTML = DATA.experiences
-      .map((exp, idx) => {
-        const matchedCred = findCredentialByQuery(expMatchQueries[idx]);
-        return `
-      <article class="card exp-card">
-        <div class="exp-top">
-          <div class="exp-top-row">
-            <span class="pill pill-blue">${exp.badge}</span>
-            <span class="exp-period">${exp.period}</span>
+  const spotlightStage = $("#spotlight-stage");
+  const workDock = $("#work-dock");
+  const projectFilters = $("#project-filters");
+  let projFilter = "all";
+  let activeProjId = DATA.featuredProjects[0]?.id || "nearkart";
+  let liveOnId = null;
+
+  function getFilteredProjects() {
+    if (projFilter === "all") return DATA.featuredProjects;
+    return DATA.featuredProjects.filter((p) => p.category === projFilter);
+  }
+
+  function renderSpotlight(animate = false) {
+    if (!spotlightStage || !workDock) return;
+    const list = getFilteredProjects();
+    if (!list.length) return;
+    if (!list.some((p) => p.id === activeProjId)) activeProjId = list[0].id;
+    const p = list.find((item) => item.id === activeProjId) || list[0];
+    const safe = canEmbedUrl(p.liveUrl);
+    const isLive = safe && liveOnId === p.id;
+
+    const fill = () => {
+      spotlightStage.innerHTML = `
+        <div class="spotlight-browser">
+          <div class="browser-bar">
+            <div style="display:flex;align-items:center;gap:0.55rem;min-width:0;">
+              <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="browser-url">${p.domain || "project"}</span>
+            </div>
+            ${safe ? `<button class="live-toggle rubber ${isLive ? "is-on" : ""}" type="button" data-stage-live="${p.id}">${isLive ? "Live On" : "Live View"}</button>` : `<span class="chip" style="font-size:0.64rem;padding:0.16rem 0.5rem;">${p.year}</span>`}
           </div>
-          <h3 class="exp-role" style="margin-top:0.25rem;">${exp.role}</h3>
-          <div class="exp-org">${exp.org}</div>
-        </div>
-        <p class="exp-summary-line">${exp.highlights[0] || ""}</p>
-        <div class="exp-footer">
-          <div class="tag-row">
-            ${exp.tags.slice(0, 2).map((t) => `<span class="tag">${t}</span>`).join("")}
+          <div class="spotlight-viewport">
+            ${
+              isLive
+                ? `<div class="project-iframe-wrap"><iframe src="${p.liveUrl}" title="${p.title}" loading="eager" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>`
+                : `<img class="project-thumb" src="${p.image}" alt="${p.title}" loading="eager" />`
+            }
           </div>
-          ${matchedCred ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${matchedCred.id}"><span>Letter</span>${svgIcon("arrowUpRight", 13)}</button>` : ""}
         </div>
-      </article>`;
-      })
-      .join("");
-  }
 
-  // ─── AWARDS BENTO PODIUM (CRISP SVG SEALS) ───
-  const awardsGrid = $("#awards-grid");
-  if (awardsGrid) {
-    const sealIcons = ["trophy", "award", "play", "rocket", "cloud", "award", "gradCap", "globe"];
-    awardsGrid.innerHTML = DATA.leadershipAndAwards
-      .map((a, idx) => {
-        const cardClass = idx === 0 ? "award-featured" : idx === 2 ? "award-media" : "";
-        const pillClass = idx === 2 ? "pill-coral" : idx === 0 || idx === 1 ? "pill-amber" : "pill-blue";
-        const linkedId = a.certId
-          ? a.certId
-          : a.docUrl
-          ? findCredentialByQuery(idx === 3 ? "Wispa AI — SVBIT SSIP" : "GTU Diploma")?.id
-          : null;
-
-        return `
-      <article class="card award-card ${cardClass}">
-        <div>
-          <div class="award-badge-row">
-            <span class="pill ${pillClass}">${a.highlight}</span>
-            <span class="award-seal" aria-hidden="true">${svgIcon(sealIcons[idx] || "award", 17, "")}</span>
+        <div class="spotlight-info">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+              <span class="chip chip-accent">${p.categoryLabel}</span>
+              <span class="chip">${p.year}</span>
+            </div>
+            <h3 class="spotlight-title">${p.title}</h3>
+            <p class="spotlight-summary" style="margin-top:0.55rem;">${p.summary}</p>
+            ${p.outcome ? `<div class="spotlight-outcome" style="margin-top:0.75rem;">${p.outcome}</div>` : ""}
+            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.75rem;">
+              ${p.stack.map((t) => `<span class="chip" style="font-size:0.7rem;">${t}</span>`).join("")}
+            </div>
           </div>
-          <h3 class="award-title">${a.title}</h3>
-          <div class="award-org">${a.org} · ${a.date}</div>
-          <p class="award-desc">${a.desc}</p>
+
+          <div class="spotlight-actions">
+            ${p.liveUrl ? `<a class="btn btn-primary btn-sm rubber" href="${p.liveUrl}" target="_blank" rel="noopener"><span>Open Live</span>${icon("arrowUpRight", 13)}</a>` : ""}
+            <button class="btn btn-glass btn-sm rubber" type="button" data-project-id="${p.id}">Case Study</button>
+            ${p.repoUrl ? `<a class="btn btn-glass btn-sm rubber" href="${p.repoUrl}" target="_blank" rel="noopener">${icon("code", 14)}<span>Code</span></a>` : ""}
+          </div>
         </div>
-        <div class="award-footer">
-          <span class="mono" style="font-size:0.71rem;color:var(--text-dim);">${a.date}</span>
-          ${
-            linkedId
-              ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${linkedId}"><span>Inspect Certificate</span>${svgIcon("arrowRight", 14)}</button>`
-              : `<span class="pill pill-green">${a.statusText || "Verified Creator"}</span>`
-          }
-        </div>
-      </article>`;
-      })
-      .join("");
-  }
+      `;
+    };
 
-  // ─── 3D CERTIFICATE COVERFLOW + ALL 43 GALLERY WALL ───
-  const coverflowShell = $("#coverflow-shell");
-  const coverflowStage = $("#coverflow-stage");
-  const coverflowCaption = $("#coverflow-caption");
-  const certsGrid = $("#certs-grid");
-  const certFilters = $("#cert-filters");
-  const certSearch = $("#cert-search");
-  const vaultViewToggle = $("#vault-view-toggle");
-
-  let certCat = "all";
-  let certQuery = "";
-  let vaultMode = "coverflow"; // 'coverflow' | 'grid'
-  let cfIndex = 0;
-
-  const filterMeta = [
-    { key: "all", label: "All Credentials" },
-    { key: "internship", label: "Internships & Letters" },
-    { key: "cyber-cloud", label: "Security & Cloud" },
-    { key: "ai-data", label: "AI & Data" },
-    { key: "web-mobile", label: "Web & Mobile" },
-    { key: "leadership", label: "Awards & Leadership" }
-  ];
-
-  if (certFilters) {
-    certFilters.innerHTML = filterMeta
-      .map((f) => {
-        const count = f.key === "all" ? allCredentials.length : allCredentials.filter((c) => c.category === f.key).length;
-        return `<button class="filter-pill ${f.key === certCat ? "active" : ""}" data-cat="${f.key}" type="button">${f.label} (${count})</button>`;
-      })
-      .join("");
-  }
-
-  function getFilteredCredentials() {
-    const q = certQuery.trim().toLowerCase();
-    return allCredentials.filter((c) => {
-      const catMatch = certCat === "all" || c.category === certCat;
-      const qMatch =
-        !q ||
-        c.title.toLowerCase().includes(q) ||
-        c.issuer.toLowerCase().includes(q) ||
-        (c.credentialId || "").toLowerCase().includes(q);
-      return catMatch && qMatch;
-    });
-  }
-
-  function updateCoverflowPositions(items) {
-    if (!coverflowStage || !coverflowCaption) return;
-    if (!items.length) {
-      coverflowStage.innerHTML = `<div style="color:var(--text-muted);">No credentials matched "${certQuery}".</div>`;
-      coverflowCaption.innerHTML = "";
-      return;
+    if (animate && !prefersReduced) {
+      spotlightStage.classList.add("swapping");
+      setTimeout(() => {
+        fill();
+        spotlightStage.classList.remove("swapping");
+        popElement(spotlightStage, 0.985, 0.34, 0.62);
+      }, 130);
+    } else {
+      fill();
     }
 
-    const len = items.length;
-    cfIndex = ((cfIndex % len) + len) % len;
-    const cards = $$(".cf-card", coverflowStage);
-
-    cards.forEach((card, i) => {
-      let diff = i - cfIndex;
-      if (len >= 5) {
-        if (diff > len / 2) diff -= len;
-        if (diff < -len / 2) diff += len;
-      }
-      const pos = Math.abs(diff) <= 2 ? String(diff) : "hidden";
-      card.setAttribute("data-pos", pos);
-    });
-
-    const cur = items[cfIndex];
-    coverflowCaption.innerHTML = `
-      <div style="min-width:0;flex:1;">
-        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
-          <span class="pill pill-blue">${cur.issuer}</span>
-          <span class="mono" style="font-size:0.74rem;color:var(--text-dim);">${String(cfIndex + 1).padStart(2, "0")} / ${String(len).padStart(2, "0")} · ${cur.date}</span>
-        </div>
-        <h3 style="font-family:var(--font-display);font-size:1.18rem;margin-top:0.45rem;">${cur.title}</h3>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
-        <button class="btn btn-ghost btn-sm" type="button" id="cf-prev-btn">${svgIcon("chevronLeft", 14)}<span>Prev</span></button>
-        <button class="btn btn-ghost btn-sm" type="button" id="cf-next-btn"><span>Next</span>${svgIcon("chevronRight", 14)}</button>
-        <button class="btn btn-ghost btn-sm" type="button" id="cf-zoom-btn">${svgIcon("zoom", 14)}<span>Zoom</span></button>
-        <a class="btn btn-primary btn-sm" href="${encodeURI(cur.pdf)}" target="_blank" rel="noopener"><span>Open File</span>${svgIcon("arrowUpRight", 14)}</a>
-      </div>
-    `;
-  }
-
-  function renderVault() {
-    const items = getFilteredCredentials();
-    if (coverflowShell && certsGrid) {
-      coverflowShell.hidden = vaultMode !== "coverflow";
-      certsGrid.hidden = vaultMode !== "grid";
-    }
-
-    if (vaultMode === "coverflow" && coverflowStage) {
-      cfIndex = 0;
-      coverflowStage.innerHTML = items
-        .map(
-          (item, i) => `
-        <div class="cf-card" data-cf-idx="${i}" data-pos="hidden" role="button" tabindex="0" aria-label="${item.title}">
-          <img src="${item.preview}" alt="${item.title}" loading="eager" decoding="async" />
-        </div>`
-        )
-        .join("");
-      updateCoverflowPositions(items);
-    } else if (certsGrid) {
-      if (!items.length) {
-        certsGrid.innerHTML = `<div style="grid-column:1/-1;color:var(--text-muted);">No credentials matched "${certQuery}".</div>`;
-        return;
-      }
-      certsGrid.innerHTML = items
-        .map(
-          (c) => `
-        <article class="card cert-card" data-grid-cred="${c.id}" tabindex="0" role="button" aria-label="Preview ${c.title}">
-          <div class="cert-preview-wrap">
-            <img class="cert-preview-img" src="${c.preview}" alt="${c.title} preview" loading="eager" decoding="async" />
-          </div>
-          <div class="cert-body">
-            <div class="cert-issuer">${c.issuer}</div>
-            <h3 class="cert-title">${c.title}</h3>
-            <div class="cert-meta">${c.date} · ${c.credentialId}</div>
-          </div>
-        </article>`
-        )
-        .join("");
-    }
-  }
-
-  if (coverflowStage) {
-    coverflowStage.addEventListener("click", (e) => {
-      const card = e.target.closest("[data-cf-idx]");
-      if (!card) return;
-      const items = getFilteredCredentials();
-      const clickedIdx = Number(card.getAttribute("data-cf-idx"));
-      if (clickedIdx === cfIndex) {
-        openCertModal(items[cfIndex].id, items);
-      } else {
-        cfIndex = clickedIdx;
-        updateCoverflowPositions(items);
-      }
-    });
-  }
-
-  if (coverflowCaption) {
-    coverflowCaption.addEventListener("click", (e) => {
-      const items = getFilteredCredentials();
-      if (!items.length) return;
-      if (e.target.closest("#cf-prev-btn")) {
-        cfIndex--;
-        updateCoverflowPositions(items);
-      } else if (e.target.closest("#cf-next-btn")) {
-        cfIndex++;
-        updateCoverflowPositions(items);
-      } else if (e.target.closest("#cf-zoom-btn")) {
-        openCertModal(items[cfIndex].id, items);
-      }
-    });
-  }
-
-  if (certsGrid) {
-    certsGrid.addEventListener("click", (e) => {
-      const card = e.target.closest("[data-grid-cred]");
-      if (!card) return;
-      const items = getFilteredCredentials();
-      openCertModal(card.getAttribute("data-grid-cred"), items);
-    });
-  }
-
-  if (vaultViewToggle) {
-    vaultViewToggle.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-vault-mode]");
-      if (!btn) return;
-      $$(".focus-btn", vaultViewToggle).forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      vaultMode = btn.getAttribute("data-vault-mode");
-      renderVault();
-    });
-  }
-
-  if (certFilters) {
-    certFilters.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-cat]");
-      if (!btn) return;
-      $$(".filter-pill", certFilters).forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      certCat = btn.getAttribute("data-cat");
-      renderVault();
-    });
-  }
-
-  if (certSearch) {
-    certSearch.addEventListener("input", (e) => {
-      certQuery = e.target.value;
-      renderVault();
-    });
-  }
-
-  renderVault();
-
-  // ─── COMMAND PALETTE ───
-  const cmdPalette = $("#cmd-palette");
-  const cmdInput = $("#cmd-input");
-  const cmdResults = $("#cmd-results");
-  const openCmdBtn = $("#open-cmd-btn");
-  const mobileCmdBtn = $("#mobile-cmd-btn");
-
-  const cmdActions = [
-    { label: "Jump to Builder’s Story", sub: "Section 01", run: () => location.hash = "#story" },
-    { label: "Jump to Systems & AI Automations", sub: "Section 02", run: () => location.hash = "#automations" },
-    { label: "Jump to Selected Projects & GitHub", sub: "Section 03", run: () => location.hash = "#work" },
-    { label: "Jump to Technical Skills", sub: "Section 04", run: () => location.hash = "#skills" },
-    { label: "Jump to Experience & Internships", sub: "Section 05", run: () => { switchCareerTab("exp"); location.hash = "#experience"; } },
-    { label: "Jump to Awards & YouTube", sub: "Section 05", run: () => { switchCareerTab("awards"); location.hash = "#awards"; } },
-    { label: "Jump to Education & Rank 1", sub: "Section 05", run: () => { switchCareerTab("edu"); location.hash = "#experience"; } },
-    { label: "Jump to 3D Certificate Coverflow (43)", sub: "Section 06", run: () => location.hash = "#credentials" },
-    { label: "Jump to Direct Contact", sub: "Section 07", run: () => location.hash = "#contact" },
-    { label: "Call Aryan (+91 90236 68571)", sub: "Phone", run: () => window.open("tel:+919023668571") },
-    { label: "Open Software Development CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Software-Development-CV.pdf", "_blank", "noopener") },
-    { label: "Open Cybersecurity CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Cybersecurity-CV.pdf", "_blank", "noopener") },
-    { label: "Open Cloud Engineering CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Cloud-Engineering-CV.pdf", "_blank", "noopener") },
-    { label: "Toggle Dark / Light Mode", sub: "Appearance", run: () => themeBtn?.click() },
-    { label: "Copy Email (aryan04102001@gmail.com)", sub: "Clipboard", run: () => navigator.clipboard?.writeText("aryan04102001@gmail.com").then(() => showToast("Copied email!")) },
-    { label: "Visit GitHub (@codewitharyan-01)", sub: "External", run: () => window.open(DATA.profile.github, "_blank", "noopener") },
-    { label: "Visit LinkedIn Profile", sub: "External", run: () => window.open(DATA.profile.linkedin, "_blank", "noopener") }
-  ];
-
-  let cmdIndex = 0;
-  let filteredCmds = cmdActions.slice();
-  let cmdOpener = null;
-
-  function renderCmdList() {
-    if (!cmdResults) return;
-    cmdResults.innerHTML = filteredCmds
+    workDock.innerHTML = list
       .map(
-        (c, idx) => `
-      <button class="cmd-item ${idx === cmdIndex ? "selected" : ""}" type="button" data-cmd-idx="${idx}">
-        <span>${c.label}</span>
-        <span class="cmd-item-sub">${c.sub}</span>
+        (item) => `
+      <button class="work-tile rubber ${item.id === p.id ? "active" : ""}" type="button" role="tab" aria-selected="${item.id === p.id}" data-pick-proj="${item.id}">
+        <img class="work-tile-img" src="${item.image}" alt="${item.title}" loading="lazy" />
+        <span class="work-tile-name">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.title.split("—")[0].trim()}</span>
+          ${item.liveUrl ? `<span class="status-dot" style="width:6px;height:6px;" title="Live"></span>` : ""}
+        </span>
       </button>`
       )
       .join("");
   }
 
-  function openCmd() {
-    if (!cmdPalette) return;
-    cmdOpener = document.activeElement;
-    setDrawer(false);
-    cmdPalette.removeAttribute("inert");
-    cmdPalette.classList.add("open");
-    cmdPalette.setAttribute("aria-hidden", "false");
-    filteredCmds = cmdActions.slice();
-    cmdIndex = 0;
-    renderCmdList();
-    if (cmdInput) {
-      cmdInput.value = "";
-      cmdInput.focus();
-    }
+  renderSpotlight(false);
+
+  projectFilters?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-filter]");
+    if (!b) return;
+    $$(".pill-btn", projectFilters).forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    projFilter = b.getAttribute("data-filter");
+    liveOnId = null;
+    renderSpotlight(true);
+  });
+
+  workDock?.addEventListener("click", (e) => {
+    const tile = e.target.closest("[data-pick-proj]");
+    if (!tile) return;
+    const pid = tile.getAttribute("data-pick-proj");
+    if (pid === activeProjId) return;
+    activeProjId = pid;
+    liveOnId = null;
+    renderSpotlight(true);
+  });
+
+  spotlightStage?.addEventListener("click", (e) => {
+    const tog = e.target.closest("[data-stage-live]");
+    if (!tog) return;
+    const pid = tog.getAttribute("data-stage-live");
+    liveOnId = liveOnId === pid ? null : pid;
+    renderSpotlight(false);
+  });
+
+  // GitHub Explorer
+  const reposGrid = $("#repos-grid");
+  const repoSearch = $("#repo-search");
+  const repoLangs = $("#repo-langs");
+  const ghStatus = $("#gh-status");
+  const langBar = $("#lang-bar");
+  const langLegend = $("#lang-legend");
+  const moreBtn = $("#repos-more-btn");
+  const langColors = { TypeScript: "#0071e3", JavaScript: "#d97706", HTML: "#0fa37c", CSS: "#5e5ce6", PHP: "#e11d48" };
+  let allRepos = DATA.githubFallbackRepos.slice();
+  let repoLang = "all";
+  let repoQuery = "";
+  let repoExp = false;
+
+  function renderLangStats(repos) {
+    if (!langBar || !langLegend) return;
+    const counts = {};
+    let total = 0;
+    repos.forEach((r) => { if (r.language) { counts[r.language] = (counts[r.language] || 0) + 1; total++; } });
+    if (!total) return;
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    langBar.innerHTML = top.map(([l, c]) => `<div style="width:${((c / total) * 100).toFixed(1)}%;background:${langColors[l] || "#94a3b8"};"></div>`).join("");
+    langLegend.innerHTML = top.map(([l, c]) => `<span><i class="lang-dot" style="background:${langColors[l] || "#94a3b8"};"></i>${l} ${Math.round((c / total) * 100)}%</span>`).join("");
   }
 
-  function closeCmd() {
-    if (!cmdPalette) return;
-    if (cmdPalette.contains(document.activeElement)) {
-      document.activeElement.blur();
-    }
-    cmdPalette.classList.remove("open");
-    cmdPalette.setAttribute("aria-hidden", "true");
-    cmdPalette.setAttribute("inert", "");
-    if (cmdOpener && typeof cmdOpener.focus === "function" && cmdOpener.offsetParent !== null) {
-      cmdOpener.focus();
-    }
-  }
-
-  if (openCmdBtn) openCmdBtn.addEventListener("click", openCmd);
-  if (mobileCmdBtn) mobileCmdBtn.addEventListener("click", openCmd);
-  if (cmdPalette) {
-    cmdPalette.addEventListener("click", (e) => {
-      if (e.target === cmdPalette) closeCmd();
+  function renderRepos() {
+    if (!reposGrid) return;
+    const q = repoQuery.trim().toLowerCase();
+    const list = allRepos.filter((r) => {
+      const lm = repoLang === "all" || (r.language || "").toLowerCase() === repoLang.toLowerCase();
+      const qm = !q || r.name.toLowerCase().includes(q) || (r.description || "").toLowerCase().includes(q);
+      return lm && qm;
     });
+    const shown = list.slice(0, repoExp ? 18 : 6);
+    if (moreBtn) { moreBtn.hidden = list.length <= 6; moreBtn.textContent = repoExp ? "Show Less" : `Show More (${list.length})`; }
+    reposGrid.innerHTML = shown.length
+      ? shown.map((r) => {
+          const home = r.homepage && r.homepage.trim();
+          const safe = canEmbedUrl(home);
+          return `
+          <div class="repo-card rubber">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.4rem;">
+                <span class="repo-name">${r.name}</span>
+                ${r.language ? `<span class="chip" style="font-size:0.65rem;padding:0.15rem 0.5rem;">${r.language}</span>` : ""}
+              </div>
+              <p class="repo-desc" style="margin-top:0.35rem;">${r.description || "Repository by Aryan Patel."}</p>
+            </div>
+            <div class="repo-foot">
+              <a href="${r.html_url}" target="_blank" rel="noopener">GitHub</a>
+              ${home ? `<a href="${home}" target="_blank" rel="noopener">Live</a>` : ""}
+              ${safe ? `<button class="live-toggle rubber" type="button" data-embed-url="${home}" data-embed-title="${r.name}" style="margin-left:auto;">Preview</button>` : ""}
+            </div>
+          </div>`;
+        }).join("")
+      : `<div style="grid-column:1/-1;color:var(--ink-tertiary);font-size:0.86rem;">No repositories matched "${repoQuery}".</div>`;
   }
 
-  if (cmdInput) {
-    cmdInput.addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      filteredCmds = cmdActions.filter(
-        (c) => c.label.toLowerCase().includes(q) || c.sub.toLowerCase().includes(q)
-      );
-      cmdIndex = 0;
-      renderCmdList();
+  repoSearch?.addEventListener("input", (e) => { repoQuery = e.target.value; renderRepos(); });
+  repoLangs?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lang]");
+    if (!b) return;
+    $$(".pill-btn", repoLangs).forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    repoLang = b.getAttribute("data-lang");
+    renderRepos();
+  });
+  moreBtn?.addEventListener("click", () => { repoExp = !repoExp; renderRepos(); });
+  renderLangStats(allRepos);
+  renderRepos();
+
+  (async function syncGH() {
+    try {
+      const [uRes, rRes] = await Promise.all([
+        fetch("https://api.github.com/users/codewitharyan-01"),
+        fetch("https://api.github.com/users/codewitharyan-01/repos?per_page=100&sort=updated")
+      ]);
+      if (!uRes.ok || !rRes.ok) throw new Error("rate limit");
+      const u = await uRes.json();
+      const rs = await rRes.json();
+      if (Array.isArray(rs) && rs.length) {
+        allRepos = rs;
+        const liveCnt = rs.filter((r) => r.homepage && r.homepage.trim()).length;
+        if (ghStatus) ghStatus.textContent = `${u.public_repos || rs.length} repos · ${liveCnt} live`;
+        renderLangStats(allRepos);
+        renderRepos();
+      }
+    } catch {
+      if (ghStatus) ghStatus.textContent = "59 public repos (snapshot)";
+    }
+  })();
+
+  // ─── 04 · REDESIGNED CAPABILITIES (ANIMATED SVG RINGS + SKILL CLOUD) ───
+  const capRings = $("#cap-rings");
+  const capCloud = $("#cap-cloud");
+  const skillPopover = $("#skill-popover");
+  const ringMeta = [
+    { id: 0, label: "Full-Stack & Web", pct: 92, color: "#0fa37c" },
+    { id: 1, label: "AI & Automation", pct: 94, color: "#5e5ce6" },
+    { id: 2, label: "Python · Sec · Cloud", pct: 88, color: "#d97706" },
+    { id: 3, label: "Ops & Delivery", pct: 90, color: "#0071e3" }
+  ];
+  const shortSkill = (s) => ({
+    "Python (Learning & Automation)": "Python",
+    "Cybersecurity Ops (IAM / SecOps)": "IAM / SecOps",
+    "Cyber Hygiene (MeitY ISEA)": "Cyber Hygiene",
+    "Cloud Computing Basics": "Cloud",
+    "Linux / Network Basics": "Linux & Networks",
+    "Git & GitHub (59+ Repos)": "Git & GitHub",
+    "Remote IT Support (178h)": "IT Support",
+    "Project Management (CPM)": "Project Mgmt",
+    "YouTube Tech Education (1K+ Subs)": "YouTube 1K+",
+    "Client Requirement & SEO Audits": "SEO Audits",
+    "JavaScript (ES6+)": "JavaScript",
+    "ChatGPT / Gemini": "Gemini / GPT"
+  }[s] || s);
+
+  let activeCapGroup = "all";
+  const circ = 2 * Math.PI * 24;
+
+  function renderCapCloud() {
+    if (!capCloud || !Array.isArray(DATA.skillsMatrix)) return;
+    const items = [];
+    DATA.skillsMatrix.forEach((g, gi) => {
+      if (activeCapGroup !== "all" && activeCapGroup !== gi) return;
+      const col = ringMeta[gi]?.color || "#0071e3";
+      g.items.forEach((s) => items.push({ raw: s, label: shortSkill(s), color: col }));
     });
+    capCloud.innerHTML = items
+      .map((it) => `<button class="skill-pill rubber" type="button" data-skill="${it.raw.replace(/"/g, "&quot;")}"><span class="skill-dot" style="background:${it.color};"></span><span>${it.label}</span></button>`)
+      .join("");
   }
 
-  if (cmdResults) {
-    cmdResults.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-cmd-idx]");
+  if (capRings && Array.isArray(DATA.skillsMatrix)) {
+    capRings.innerHTML = ringMeta
+      .map((m) => {
+        const count = DATA.skillsMatrix[m.id]?.items?.length || 0;
+        return `
+        <button class="glass ring-card rubber" type="button" data-cap-group="${m.id}">
+          <span class="ring-svg-wrap">
+            <svg viewBox="0 0 58 58" aria-hidden="true">
+              <circle class="ring-track" cx="29" cy="29" r="24"></circle>
+              <circle class="ring-fill" cx="29" cy="29" r="24" stroke="${m.color}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${circ.toFixed(1)}" data-target-offset="${(circ * (1 - m.pct / 100)).toFixed(1)}"></circle>
+            </svg>
+            <span class="ring-pct" data-count="${m.pct}" data-suffix="%">0%</span>
+          </span>
+          <span style="min-width:0;">
+            <span class="ring-title" style="display:block;">${m.label}</span>
+            <span class="ring-count" style="display:block;">${count} skills</span>
+          </span>
+        </button>`;
+      })
+      .join("");
+
+    renderCapCloud();
+
+    // Animate SVG progress rings smoothly once visible
+    if ("IntersectionObserver" in window && !prefersReduced) {
+      const ringIO = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          ringIO.unobserve(en.target);
+          $$(".ring-fill", capRings).forEach((circle) => {
+            circle.style.strokeDashoffset = circle.getAttribute("data-target-offset");
+          });
+        });
+      }, { threshold: 0.25 });
+      ringIO.observe(capRings);
+    } else {
+      $$(".ring-fill", capRings).forEach((circle) => {
+        circle.style.strokeDashoffset = circle.getAttribute("data-target-offset");
+      });
+    }
+
+    capRings.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-cap-group]");
+      if (!card) return;
+      const gi = Number(card.getAttribute("data-cap-group"));
+      activeCapGroup = activeCapGroup === gi ? "all" : gi;
+      $$(".ring-card", capRings).forEach((c) => c.classList.toggle("active", Number(c.getAttribute("data-cap-group")) === activeCapGroup));
+      if (skillPopover) skillPopover.hidden = true;
+      renderCapCloud();
+    });
+
+    capCloud?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-skill]");
       if (!btn) return;
-      const item = filteredCmds[Number(btn.getAttribute("data-cmd-idx"))];
-      if (item) {
-        closeCmd();
-        item.run();
+      const raw = btn.getAttribute("data-skill");
+      const wasSel = btn.classList.contains("selected");
+      $$(".skill-pill", capCloud).forEach((p) => p.classList.remove("selected"));
+      if (wasSel && skillPopover) { skillPopover.hidden = true; return; }
+      btn.classList.add("selected");
+      haptic(5);
+      if (skillPopover) {
+        const label = btn.textContent.trim() || raw;
+        const note = (DATA.skillEvidence && DATA.skillEvidence[raw]) || "Applied across client projects, internships, and coursework.";
+        skillPopover.innerHTML = `<strong>${label}</strong><span>${note}</span>`;
+        skillPopover.hidden = false;
+        popElement(skillPopover, 0.96, 0.3, 0.6);
       }
     });
   }
+
+  // ─── 05 · REDESIGNED RECOGNITION & CAREER (FLOATING PODIUM + SPINE) ───
+  const careerSeg = $("#career-seg");
+  const careerPanes = { awards: $("#pane-awards"), exp: $("#pane-exp"), edu: $("#pane-edu") };
+
+  careerSeg?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-career]");
+    if (!btn) return;
+    haptic(6);
+    const key = btn.getAttribute("data-career");
+    $$(".seg-btn", careerSeg).forEach((b) => {
+      const act = b === btn;
+      b.classList.toggle("active", act);
+      b.setAttribute("aria-selected", String(act));
+    });
+    positionThumb(careerSeg, ".seg-thumb", btn);
+    Object.entries(careerPanes).forEach(([k, el]) => {
+      if (!el) return;
+      el.hidden = k !== key;
+      if (k === key) {
+        $$(".reveal", el).forEach((r) => r.classList.add("in"));
+        if (k === "edu") {
+          $$("[data-count]", el).forEach((c) => animateCounter(c, 850));
+          requestAnimationFrame(() => $("#edu-bar")?.classList.add("filled"));
+        }
+      }
+    });
+  });
+  enableThumbScrub(careerSeg, ".seg-thumb", ".seg-btn", (el) => el.click());
+
+  const podiumGrid = $("#podium-grid");
+  const honorsRibbon = $("#honors-ribbon");
+  if (podiumGrid && honorsRibbon && Array.isArray(DATA.leadershipAndAwards)) {
+    const awards = DATA.leadershipAndAwards;
+    // Podium order: Left = 1st Place Technovations, Center = ₹30K TOI Runner-Up (Elevated), Right = YouTube @Gsa-3
+    const podiumEntries = [
+      { idx: 1, label: "Gold · 1st Place", metric: "#1", iconName: "award", color: "var(--amber)", bg: "var(--amber-soft)", center: false },
+      { idx: 0, label: "National 2nd Runner-Up", metric: "₹30,000", count: { n: 30000, pre: "₹", suf: "" }, iconName: "trophy", color: "#b45309", bg: "var(--amber-soft)", center: true },
+      { idx: 2, label: "Creator · @Gsa-3", metric: "100K+", count: { n: 100, pre: "", suf: "K+ Views" }, iconName: "play", color: "#ff0033", bg: "var(--rose-soft)", center: false }
+    ];
+
+    podiumGrid.innerHTML = podiumEntries
+      .map((pe) => {
+        const a = awards[pe.idx];
+        if (!a) return "";
+        const linked = a.certId || null;
+        const btnHtml = linked
+          ? `<button class="btn btn-glass btn-sm rubber" type="button" data-cert-id="${linked}">Certificate</button>`
+          : a.externalUrl
+          ? `<a class="btn btn-glass btn-sm rubber" href="${a.externalUrl}" target="_blank" rel="noopener"><span>Open @Gsa-3</span>${icon("arrowUpRight", 13)}</a>`
+          : "";
+        const metricHtml = pe.count
+          ? `<div class="podium-metric" data-count="${pe.count.n}" data-prefix="${pe.count.pre}" data-suffix="${pe.count.suf}">${pe.metric}</div>`
+          : `<div class="podium-metric" style="color:var(--ink);">${pe.metric}</div>`;
+        return `
+        <article class="glass glass-strong podium-card rubber ${pe.center ? "podium-center" : ""}">
+          <div>
+            <div class="honor-top">
+              <span class="podium-rank" style="color:${pe.color};">${pe.label}</span>
+              <span class="honor-icon" style="background:${pe.bg};color:${pe.color};">${icon(pe.iconName, 16)}</span>
+            </div>
+            <div style="margin-top:0.55rem;">${metricHtml}</div>
+            <h3 class="podium-title" style="margin-top:0.3rem;">${a.title.split("—")[0].trim()}</h3>
+            <div class="honor-org">${a.org}</div>
+            <p class="honor-desc">${a.desc}</p>
+          </div>
+          <div class="honor-foot">
+            <span style="font-size:0.72rem;font-weight:700;color:var(--ink-tertiary);">${a.date}</span>
+            ${btnHtml}
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    const ribbonIcons = [
+      { idx: 3, ic: "rocket", bg: "var(--indigo-soft)", col: "var(--indigo)", match: "Wispa AI — SVBIT SSIP" },
+      { idx: 4, ic: "cloud", bg: "var(--accent-soft)", col: "var(--accent)", cert: "genai-exchange" },
+      { idx: 5, ic: "award", bg: "var(--mint-soft)", col: "var(--mint)", cert: "technolympics-2nd" },
+      { idx: 6, ic: "gradCap", bg: "var(--amber-soft)", col: "var(--amber)", match: "GTU Diploma" },
+      { idx: 7, ic: "globe", bg: "var(--accent-soft)", col: "var(--accent)", cert: "gsa-2026" }
+    ];
+
+    honorsRibbon.innerHTML = ribbonIcons
+      .map((ri) => {
+        const a = awards[ri.idx];
+        if (!a) return "";
+        const linked = ri.cert || findCred(ri.match)?.id;
+        return `
+        <article class="glass ribbon-card rubber">
+          <div>
+            <div class="honor-top">
+              <span class="chip" style="font-size:0.64rem;padding:0.18rem 0.52rem;">${a.highlight}</span>
+              <span class="honor-icon" style="width:28px;height:28px;background:${ri.bg};color:${ri.col};">${icon(ri.ic, 14)}</span>
+            </div>
+            <h3 class="honor-title">${a.title.split("—")[0].trim()}</h3>
+            <div class="honor-org" style="font-size:0.71rem;">${a.org.split("·")[0].trim()}</div>
+          </div>
+          <div class="honor-foot" style="padding-top:0.45rem;">
+            <span style="font-size:0.68rem;font-weight:700;color:var(--ink-tertiary);">${a.date}</span>
+            ${linked ? `<button class="btn btn-glass btn-sm rubber" style="min-height:28px;padding:0 0.65rem;font-size:0.7rem;" type="button" data-cert-id="${linked}">View</button>` : ""}
+          </div>
+        </article>`;
+      })
+      .join("");
+  }
+
+  // Floating Glass Spine Internships
+  const expGrid = $("#exp-grid");
+  const expMatches = ["Ascendant Globalcredit", "YuvaIntern", "PING Digital Broadcast", "Talrop RISA Xchange", "Webito Infotech", "iClerisy Technologies"];
+  if (expGrid && Array.isArray(DATA.experiences)) {
+    expGrid.insertAdjacentHTML(
+      "beforeend",
+      DATA.experiences
+        .map((e, i) => {
+          const match = findCred(expMatches[i]);
+          return `
+          <article class="glass exp-card rubber">
+            <div>
+              <div class="honor-top">
+                <span class="chip chip-accent">${e.badge}</span>
+                <span style="font-size:0.7rem;font-weight:700;color:var(--ink-tertiary);white-space:nowrap;">${e.period.replace(/\s*\([^)]*\)/, "")}</span>
+              </div>
+              <h3 class="honor-title">${e.role}</h3>
+              <div class="honor-org">${e.org}</div>
+              <p class="honor-desc">${e.highlights[0] || ""}</p>
+            </div>
+            <div class="honor-foot">
+              <span style="font-size:0.71rem;font-weight:600;color:var(--ink-tertiary);">${e.tags.slice(0, 2).join(" · ")}</span>
+              ${match ? `<button class="btn btn-glass btn-sm rubber" type="button" data-cert-id="${match.id}">Letter</button>` : ""}
+            </div>
+          </article>`;
+        })
+        .join("")
+    );
+  }
+
+  // ─── 06 · 3D CERTIFICATE COVERFLOW (ONLY — 1:1 SWIPE + SPRING FLICK) ───
+  const cfStage = $("#cf-stage");
+  const cfPrevBtn = $("#cf-prev");
+  const cfNextBtn = $("#cf-next");
+  const cfDots = $("#cf-dots");
+  const cfCounter = $("#cf-counter");
+  const cfMetaBar = $("#cf-meta-bar");
+  const certFilters = $("#cert-filters");
+  const certSearch = $("#cert-search");
+  const filterDefs = [
+    { k: "all", label: "All" },
+    { k: "leadership", label: "Awards" },
+    { k: "internship", label: "Letters" },
+    { k: "cyber-cloud", label: "Security & Cloud" },
+    { k: "ai-data", label: "AI & Data" },
+    { k: "web-mobile", label: "Web & Mobile" }
+  ];
+
+  let certCat = "all";
+  let certQuery = "";
+  let cfItems = allCredentials.slice();
+  let cfPos = 0;
+  let cfVel = 0;
+  let cfTarget = 0;
+  let cfSpringRaf = null;
+  let cfSlides = [];
+
+  if (certFilters) {
+    certFilters.innerHTML = filterDefs
+      .map((f) => {
+        const cnt = f.k === "all" ? allCredentials.length : allCredentials.filter((c) => c.category === f.k).length;
+        return `<button class="pill-btn rubber ${f.k === "all" ? "active" : ""}" type="button" data-cat="${f.k}">${f.label} (${cnt})</button>`;
+      })
+      .join("");
+  }
+
+  let lastCfHapticIdx = -1;
+
+  function wrapDelta(i, pos, len) {
+    let d = i - pos;
+    if (len >= 5) {
+      const half = len / 2;
+      while (d > half) d -= len;
+      while (d < -half) d += len;
+    }
+    return d;
+  }
+
+  function paintCoverflow() {
+    const len = cfItems.length;
+    if (!len) return;
+    const vw = cfStage?.clientWidth || 600;
+    const spread = Math.min(vw * 0.44, 290);
+    const mobile = vw < 540;
+    const tilt = Math.max(-5.5, Math.min(5.5, -cfVel * 0.85));
+    const stretch = Math.min(0.055, Math.abs(cfVel) * 0.012);
+    cfSlides.forEach((el, i) => {
+      const d = wrapDelta(i, cfPos, len);
+      const ad = Math.abs(d);
+      if (ad > 2.65) {
+        el.style.opacity = "0";
+        el.style.pointerEvents = "none";
+        el.style.transform = `translate3d(${Math.sign(d) * spread * 1.9}px, 0, -240px) scale(0.62)`;
+        return;
+      }
+      const tx = d * (mobile ? spread * 0.92 : spread);
+      const tz = -Math.min(ad, 2.5) * 95;
+      const ry = Math.max(-34, Math.min(34, -d * 22));
+      const rz = ad < 0.8 ? tilt * (1 - ad) * 0.65 : 0;
+      const sc = 1 - Math.min(ad, 2.5) * 0.17;
+      const sx = sc * (1 + stretch);
+      const sy = sc * (1 - stretch * 0.45);
+      const op = ad < 0.05 ? 1 : Math.max(0.18, 1 - ad * 0.34);
+      el.style.zIndex = String(Math.round(30 - ad * 10));
+      el.style.opacity = op.toFixed(3);
+      el.style.pointerEvents = ad < 1.9 ? "auto" : "none";
+      el.style.transform = `translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) scale(${sx.toFixed(3)}, ${sy.toFixed(3)}) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+    });
+  }
+
+  function updateCfMeta() {
+    const len = cfItems.length;
+    if (!len) {
+      if (cfMetaBar) cfMetaBar.innerHTML = `<div style="color:var(--ink-tertiary);font-size:0.86rem;">No matching credentials.</div>`;
+      if (cfDots) cfDots.innerHTML = "";
+      if (cfCounter) cfCounter.textContent = "0 / 0";
+      return;
+    }
+    const idx = ((Math.round(cfTarget) % len) + len) % len;
+    const item = cfItems[idx];
+    if (cfCounter) cfCounter.textContent = `${idx + 1} / ${len}`;
+    if (cfDots) {
+      const dotCount = Math.min(len, 7);
+      const activeDot = len <= 7 ? idx : Math.round((idx / Math.max(1, len - 1)) * 6);
+      cfDots.innerHTML = Array.from({ length: dotCount }, (_, di) => `<span class="cf-dot ${di === activeDot ? "active" : ""}"></span>`).join("");
+    }
+    if (cfMetaBar) {
+      cfMetaBar.innerHTML = `
+        <div class="cf-info">
+          <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+            <span class="chip chip-accent">${item.issuer}</span>
+            <span style="font-size:0.73rem;font-weight:700;color:var(--ink-tertiary);">${item.date}</span>
+          </div>
+          <div class="cf-title">${item.title}</div>
+        </div>
+        <div style="display:flex;gap:0.42rem;align-items:center;flex-shrink:0;">
+          <button class="btn btn-glass btn-sm rubber" type="button" id="cf-zoom-btn">${icon("zoom", 14)}<span>Zoom</span></button>
+          <a class="btn btn-primary btn-sm rubber" href="${encodeURI(item.pdf)}" target="_blank" rel="noopener"><span>Open</span>${icon("arrowUpRight", 13)}</a>
+        </div>
+      `;
+    }
+  }
+
+  function stopSpring() { if (cfSpringRaf) { cancelAnimationFrame(cfSpringRaf); cfSpringRaf = null; } }
+
+  function animateSpringTo(target, initialVel = 0, bouncy = false) {
+    stopSpring();
+    const len = cfItems.length;
+    if (!len) return;
+    cfTarget = len >= 5 ? target : Math.max(0, Math.min(len - 1, target));
+    updateCfMeta();
+    if (prefersReduced) { cfPos = ((cfTarget % len) + len) % len; cfVel = 0; paintCoverflow(); return; }
+    const response = bouncy ? 0.34 : 0.38;
+    const dampingRatio = bouncy ? 0.78 : 1.0;
+    const omega = (2 * Math.PI) / response;
+    const k = omega * omega;
+    const c = 2 * dampingRatio * omega;
+    cfVel = initialVel;
+    let lastT = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.032, (now - lastT) / 1000);
+      lastT = now;
+      const diff = cfTarget - cfPos;
+      cfVel += (k * diff - c * cfVel) * dt;
+      cfPos += cfVel * dt;
+      paintCoverflow();
+      if (Math.abs(diff) < 0.002 && Math.abs(cfVel) < 0.006) {
+        cfPos = ((cfTarget % len) + len) % len;
+        cfTarget = cfPos;
+        cfVel = 0;
+        paintCoverflow();
+        cfSpringRaf = null;
+        return;
+      }
+      cfSpringRaf = requestAnimationFrame(tick);
+    }
+    cfSpringRaf = requestAnimationFrame(tick);
+  }
+
+  function buildCoverflow() {
+    stopSpring();
+    const q = certQuery.trim().toLowerCase();
+    cfItems = allCredentials.filter((c) => {
+      const cm = certCat === "all" || c.category === certCat;
+      const qm = !q || c.title.toLowerCase().includes(q) || c.issuer.toLowerCase().includes(q);
+      return cm && qm;
+    });
+    if (!cfStage) return;
+    $$(".cf-slide", cfStage).forEach((el) => el.remove());
+    cfSlides = cfItems.map((item, i) => {
+      const div = document.createElement("div");
+      div.className = "cf-slide";
+      div.setAttribute("data-slide-idx", String(i));
+      div.setAttribute("role", "button");
+      div.setAttribute("tabindex", "0");
+      div.setAttribute("aria-label", item.title);
+      div.innerHTML = `<img src="${item.preview}" alt="${item.title}" loading="eager" decoding="async" draggable="false" />`;
+      cfStage.appendChild(div);
+      return div;
+    });
+    cfPos = 0; cfTarget = 0; cfVel = 0;
+    paintCoverflow();
+    updateCfMeta();
+  }
+
+  if (cfStage) {
+    let dragging = false, pointerId = null, axisLocked = null, startX = 0, startY = 0, startPos = 0, moved = false, pressedSlide = null, history = [];
+    cfStage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".cf-nav-arrow") || !cfItems.length) return;
+      stopSpring();
+      cfVel = 0;
+      dragging = true; moved = false; axisLocked = null; pointerId = e.pointerId;
+      startX = e.clientX; startY = e.clientY; startPos = cfPos;
+      pressedSlide = e.target.closest?.(".cf-slide") || null;
+      history = [{ x: e.clientX, t: performance.now() }];
+      cfStage.classList.add("dragging");
+      try { cfStage.setPointerCapture(pointerId); } catch {}
+    });
+    cfStage.addEventListener("pointermove", (e) => {
+      if (!dragging || e.pointerId !== pointerId) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!axisLocked) {
+        if (Math.hypot(dx, dy) < 8) return;
+        axisLocked = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+        if (axisLocked === "y") { dragging = false; cfStage.classList.remove("dragging"); return; }
+      }
+      moved = true;
+      const slideW = Math.min((cfStage.clientWidth || 360) * 0.65, 290);
+      let nextPos = startPos - dx / slideW;
+      const len = cfItems.length;
+      if (len < 5) {
+        if (nextPos < 0) nextPos = -rubberband(-nextPos, 1.2);
+        else if (nextPos > len - 1) nextPos = (len - 1) + rubberband(nextPos - (len - 1), 1.2);
+      }
+      cfPos = nextPos;
+      const liveIdx = ((Math.round(cfPos) % len) + len) % len;
+      if (liveIdx !== lastCfHapticIdx) { lastCfHapticIdx = liveIdx; haptic(4); }
+      const now = performance.now();
+      history.push({ x: e.clientX, t: now });
+      while (history.length > 6 || (history.length > 2 && now - history[0].t > 120)) history.shift();
+      if (history.length >= 2) {
+        const a = history[0], b = history[history.length - 1];
+        const dt = (b.t - a.t) / 1000;
+        if (dt > 0.008) cfVel = Math.max(-6, Math.min(6, -((b.x - a.x) / slideW) / dt));
+      }
+      paintCoverflow();
+    });
+    function endDrag(e) {
+      if (!dragging || (e.pointerId !== undefined && e.pointerId !== pointerId)) return;
+      dragging = false;
+      cfStage.classList.remove("dragging");
+      const len = cfItems.length;
+      if (!len) return;
+      if (!moved) {
+        const slideEl = pressedSlide || document.elementFromPoint(e.clientX, e.clientY)?.closest?.(".cf-slide");
+        pressedSlide = null;
+        if (slideEl) {
+          const clicked = Number(slideEl.getAttribute("data-slide-idx"));
+          const curIdx = ((Math.round(cfTarget) % len) + len) % len;
+          if (clicked === curIdx) openCertModal(cfItems[curIdx].id, cfItems);
+          else animateSpringTo(cfPos + wrapDelta(clicked, cfPos, len), 0, false);
+        } else animateSpringTo(Math.round(cfPos), 0, false);
+        return;
+      }
+      pressedSlide = null;
+      let velSlides = 0;
+      if (history.length >= 2) {
+        const a = history[0], b = history[history.length - 1];
+        const dt = (b.t - a.t) / 1000;
+        const slideW = Math.min((cfStage.clientWidth || 360) * 0.65, 290);
+        if (dt > 0.008) velSlides = -((b.x - a.x) / slideW) / dt;
+      }
+      // Apple exponential momentum projection (decelerationRate = 0.992)
+      const decel = 0.992;
+      const projected = cfPos + ((velSlides / 1000) * decel / (1 - decel)) * 1.4;
+      let snap = Math.round(projected);
+      const base = Math.round(startPos);
+      if (snap === base && Math.abs(velSlides) > 1.05) snap = base + Math.sign(velSlides);
+      animateSpringTo(snap, velSlides, Math.abs(velSlides) > 0.65);
+    }
+    cfStage.addEventListener("pointerup", endDrag);
+    cfStage.addEventListener("pointercancel", endDrag);
+    cfStage.setAttribute("tabindex", "0");
+    cfStage.addEventListener("keydown", (e) => {
+      if (!cfItems.length) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); haptic(5); animateSpringTo(Math.round(cfTarget) - 1, 0, true); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); haptic(5); animateSpringTo(Math.round(cfTarget) + 1, 0, true); }
+    });
+    let wheelTimer = null;
+    cfStage.addEventListener("wheel", (e) => {
+      if (!cfItems.length || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      stopSpring();
+      const slideW = Math.min((cfStage.clientWidth || 360) * 0.65, 290);
+      cfPos += e.deltaX / (slideW * 1.15);
+      cfVel = Math.max(-4, Math.min(4, e.deltaX / 90));
+      paintCoverflow();
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(() => { animateSpringTo(Math.round(cfPos), cfVel * 0.35, true); }, 95);
+    }, { passive: false });
+  }
+
+  cfPrevBtn?.addEventListener("click", () => { if (!cfItems.length) return; haptic(5); pulseArrow(cfPrevBtn, -1); animateSpringTo(Math.round(cfTarget) - 1, 0, true); });
+  cfNextBtn?.addEventListener("click", () => { if (!cfItems.length) return; haptic(5); pulseArrow(cfNextBtn, 1); animateSpringTo(Math.round(cfTarget) + 1, 0, true); });
+  cfMetaBar?.addEventListener("click", (e) => {
+    if (!e.target.closest("#cf-zoom-btn") || !cfItems.length) return;
+    const idx = ((Math.round(cfTarget) % cfItems.length) + cfItems.length) % cfItems.length;
+    openCertModal(cfItems[idx].id, cfItems);
+  });
+  certFilters?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cat]");
+    if (!b) return;
+    $$(".pill-btn", certFilters).forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    certCat = b.getAttribute("data-cat");
+    buildCoverflow();
+  });
+  certSearch?.addEventListener("input", (e) => { certQuery = e.target.value; buildCoverflow(); });
+  window.addEventListener("resize", () => requestAnimationFrame(paintCoverflow));
+  buildCoverflow();
+
+  // ─── MODAL (SPRING POP + 1:1 SWIPE-DOWN DISMISS) ───
+  const modalBg = $("#detail-modal");
+  const modalDialog = $("#modal-dialog");
+  const modalHead = $("#modal-head");
+  const modalEye = $("#modal-eyebrow");
+  const modalTitle = $("#modal-title");
+  const modalBody = $("#modal-body");
+  const modalClose = $("#modal-close");
+  const modalPrev = $("#modal-prev");
+  const modalNext = $("#modal-next");
+  let modalOpener = null, modalNav = null, modalY = 0;
+
+  function openModal(eye, title, html, nav = null) {
+    if (!modalBg) return;
+    if (!modalBg.classList.contains("open")) modalOpener = document.activeElement;
+    modalNav = nav;
+    modalY = 0;
+    if (modalPrev && modalNext) { modalPrev.hidden = !nav; modalNext.hidden = !nav; }
+    modalEye.textContent = eye;
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    modalBg.removeAttribute("inert");
+    modalBg.setAttribute("aria-hidden", "false");
+    modalBg.classList.add("open");
+    modalBg.style.opacity = "";
+    if (modalDialog && !prefersReduced) {
+      springAnimate(modalDialog, {
+        from: 0, to: 1, velocity: 0, response: 0.36, damping: 0.72,
+        onUpdate: (t) => {
+          const sc = 0.92 + 0.08 * t;
+          const ty = 22 * (1 - t);
+          modalDialog.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+          modalDialog.style.opacity = String(Math.max(0, Math.min(1, t * 1.4)));
+        },
+        onDone: () => {
+          modalDialog.style.transform = "";
+          modalDialog.style.opacity = "";
+        }
+      });
+    }
+    document.body.style.overflow = "hidden";
+    modalClose?.focus();
+  }
+
+  function closeModal(velY = 0) {
+    if (!modalBg) return;
+    if (modalBg.contains(document.activeElement)) document.activeElement.blur();
+    modalNav = null;
+    if (modalDialog && !prefersReduced && modalBg.classList.contains("open")) {
+      springAnimate(modalDialog, {
+        from: modalY, to: 260, velocity: velY, response: 0.28, damping: 0.92,
+        onUpdate: (y) => {
+          modalY = y;
+          const p = Math.max(0, Math.min(1, 1 - y / 260));
+          modalDialog.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${(0.92 + 0.08 * p).toFixed(4)})`;
+          modalDialog.style.opacity = String(p);
+          modalBg.style.opacity = String(p);
+        },
+        onDone: () => {
+          modalBg.classList.remove("open");
+          modalBg.setAttribute("aria-hidden", "true");
+          modalBg.setAttribute("inert", "");
+          modalBg.style.opacity = "";
+          modalDialog.style.transform = "";
+          modalDialog.style.opacity = "";
+          modalY = 0;
+        }
+      });
+    } else {
+      modalBg.classList.remove("open");
+      modalBg.setAttribute("aria-hidden", "true");
+      modalBg.setAttribute("inert", "");
+      modalBg.style.opacity = "";
+      if (modalDialog) { modalDialog.style.transform = ""; modalDialog.style.opacity = ""; }
+      modalY = 0;
+    }
+    document.body.style.overflow = "";
+    if (modalOpener && typeof modalOpener.focus === "function" && modalOpener.offsetParent !== null) modalOpener.focus();
+  }
+
+  if (modalHead && modalDialog && modalBg) {
+    let mDrag = false, mId = null, mStartY = 0, mHist = [];
+    modalHead.addEventListener("pointerdown", (e) => {
+      if (!modalBg.classList.contains("open") || e.target.closest("button")) return;
+      const prev = activeSprings.get(modalDialog);
+      if (prev) cancelAnimationFrame(prev);
+      mDrag = true; mId = e.pointerId; mStartY = e.clientY - modalY;
+      mHist = [{ y: e.clientY, t: performance.now() }];
+      modalDialog.classList.add("is-dragging");
+      try { modalHead.setPointerCapture(mId); } catch {}
+    });
+    modalHead.addEventListener("pointermove", (e) => {
+      if (!mDrag || e.pointerId !== mId) return;
+      const raw = e.clientY - mStartY;
+      modalY = raw < 0 ? -rubberband(-raw, 60, 0.35) : raw;
+      const p = Math.max(0.25, Math.min(1, 1 - modalY / 420));
+      modalDialog.style.transform = `translate3d(0, ${modalY.toFixed(1)}px, 0) scale(${(0.95 + 0.05 * p).toFixed(4)})`;
+      modalBg.style.opacity = String(p);
+      mHist.push({ y: e.clientY, t: performance.now() });
+      while (mHist.length > 5) mHist.shift();
+    });
+    function endModalDrag(e) {
+      if (!mDrag || (e.pointerId !== undefined && e.pointerId !== mId)) return;
+      mDrag = false;
+      modalDialog.classList.remove("is-dragging");
+      let vel = 0;
+      if (mHist.length >= 2) {
+        const a = mHist[0], b = mHist[mHist.length - 1];
+        const dt = (b.t - a.t) / 1000;
+        if (dt > 0.008) vel = (b.y - a.y) / dt;
+      }
+      if (modalY > 105 || vel > 480) { haptic(6); closeModal(vel); }
+      else {
+        springAnimate(modalDialog, {
+          from: modalY, to: 0, velocity: vel, response: 0.34, damping: 0.66,
+          onUpdate: (y) => {
+            modalY = y;
+            modalDialog.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+            modalBg.style.opacity = String(Math.max(0.4, Math.min(1, 1 - y / 420)));
+          },
+          onDone: () => { modalY = 0; modalDialog.style.transform = ""; modalBg.style.opacity = ""; }
+        });
+      }
+    }
+    modalHead.addEventListener("pointerup", endModalDrag);
+    modalHead.addEventListener("pointercancel", endModalDrag);
+  }
+
+  function openProjectModal(id) {
+    const idx = DATA.featuredProjects.findIndex((p) => p.id === id);
+    if (idx === -1) return;
+    const p = DATA.featuredProjects[idx];
+    openModal(
+      `${p.categoryLabel} · ${p.year}`,
+      p.title,
+      `<div class="modal-case-grid">
+        <div>
+          <img src="${p.image}" alt="${p.title}" style="width:100%;border-radius:16px;border:1px solid var(--glass-hairline);max-height:240px;object-fit:cover;object-position:top;margin-bottom:0.85rem;" />
+          <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:0.9rem;">${p.stack.map((s) => `<span class="chip">${s}</span>`).join("")}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+            ${p.liveUrl ? `<a class="btn btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener"><span>Open Site</span>${icon("arrowUpRight", 13)}</a>` : ""}
+            ${p.repoUrl ? `<a class="btn btn-glass btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener"><span>Code</span>${icon("arrowUpRight", 13)}</a>` : ""}
+          </div>
+        </div>
+        <div style="display:grid;gap:0.75rem;">
+          <p style="font-size:0.89rem;color:var(--ink-secondary);line-height:1.5;">${p.summary}</p>
+          <div style="padding:0.85rem;border-radius:14px;background:rgba(15,23,42,0.04);">
+            <div style="font-size:0.69rem;font-weight:800;color:var(--amber);text-transform:uppercase;margin-bottom:0.2rem;">Problem</div>
+            <p style="font-size:0.84rem;color:var(--ink-secondary);">${p.problem}</p>
+          </div>
+          <div style="padding:0.85rem;border-radius:14px;background:rgba(15,23,42,0.04);">
+            <div style="font-size:0.69rem;font-weight:800;color:var(--accent);text-transform:uppercase;margin-bottom:0.2rem;">Architecture</div>
+            <p style="font-size:0.84rem;color:var(--ink-secondary);">${p.architecture}</p>
+          </div>
+        </div>
+      </div>`,
+      { type: "project", idx }
+    );
+  }
+
+  function openCertModal(id, list = allCredentials) {
+    const idx = list.findIndex((c) => c.id === id);
+    if (idx === -1) return;
+    const c = list[idx];
+    openModal(
+      `${c.issuer} · ${c.date} (${idx + 1}/${list.length})`,
+      c.title,
+      `<img src="${c.preview}" alt="${c.title}" style="width:100%;max-height:62vh;object-fit:contain;border-radius:14px;background:#f8fafc;border:1px solid var(--glass-hairline);margin-bottom:0.9rem;" />
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.7rem;">
+        <span style="font-size:0.76rem;font-weight:600;color:var(--ink-tertiary);">${c.credentialId}</span>
+        <a class="btn btn-primary btn-sm" href="${encodeURI(c.pdf)}" target="_blank" rel="noopener"><span>Open File</span>${icon("arrowUpRight", 13)}</a>
+      </div>`,
+      { type: "cert", idx, list }
+    );
+  }
+
+  function stepModal(delta) {
+    if (!modalNav) return;
+    if (modalNav.type === "project") {
+      const len = DATA.featuredProjects.length;
+      openProjectModal(DATA.featuredProjects[(modalNav.idx + delta + len) % len].id);
+    } else if (modalNav.type === "cert") {
+      const l = modalNav.list;
+      openCertModal(l[(modalNav.idx + delta + l.length) % l.length].id, l);
+    }
+  }
+
+  modalClose?.addEventListener("click", () => closeModal(0));
+  modalPrev?.addEventListener("click", () => stepModal(-1));
+  modalNext?.addEventListener("click", () => stepModal(1));
+  modalBg?.addEventListener("click", (e) => { if (e.target === modalBg) closeModal(0); });
+
+  document.addEventListener("click", (e) => {
+    const pBtn = e.target.closest("[data-project-id]");
+    if (pBtn) return openProjectModal(pBtn.getAttribute("data-project-id"));
+    const cBtn = e.target.closest("[data-cert-id]");
+    if (cBtn) return openCertModal(cBtn.getAttribute("data-cert-id"), allCredentials);
+    const mBtn = e.target.closest("[data-cert-match]");
+    if (mBtn) { const f = findCred(mBtn.getAttribute("data-cert-match")); if (f) openCertModal(f.id, allCredentials); return; }
+    const em = e.target.closest("[data-embed-url]");
+    if (em) {
+      const url = em.getAttribute("data-embed-url");
+      const title = em.getAttribute("data-embed-title") || "Live Preview";
+      openModal(
+        `Live Site · ${new URL(url).hostname}`,
+        title,
+        `<div class="modal-iframe-wrap"><iframe src="${url}" title="${title}" loading="eager" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>
+         <div style="display:flex;justify-content:flex-end;"><a class="btn btn-primary btn-sm" href="${url}" target="_blank" rel="noopener"><span>Open Full Tab</span>${icon("arrowUpRight", 13)}</a></div>`
+      );
+    }
+  });
+
+  // ─── COMMAND PALETTE (INSTANT) ───
+  const cmdBg = $("#cmd-palette");
+  const cmdIn = $("#cmd-input");
+  const cmdList = $("#cmd-list");
+  const cmdActions = [
+    { label: "Story", sub: "01", run: () => location.hash = "#story" },
+    { label: "Systems & Automations", sub: "02", run: () => location.hash = "#systems" },
+    { label: "Products & Live Builds", sub: "03", run: () => location.hash = "#work" },
+    { label: "Capabilities & Stack", sub: "04", run: () => location.hash = "#skills" },
+    { label: "Awards & Internships", sub: "05", run: () => location.hash = "#honors" },
+    { label: "3D Certificates (43)", sub: "06", run: () => location.hash = "#vault" },
+    { label: "YouTube Channel (@Gsa-3)", sub: "1K+ Subs", run: () => window.open("https://youtube.com/@Gsa-3", "_blank", "noopener") },
+    { label: "Contact Footer", sub: "Direct", run: () => location.hash = "#contact" },
+    { label: "Software Development CV", sub: "PDF", run: () => window.open("assets/cv/Aryan-Patel-Software-Development-CV.pdf", "_blank", "noopener") },
+    { label: "Cybersecurity CV", sub: "PDF", run: () => window.open("assets/cv/Aryan-Patel-Cybersecurity-CV.pdf", "_blank", "noopener") },
+    { label: "Cloud Engineering CV", sub: "PDF", run: () => window.open("assets/cv/Aryan-Patel-Cloud-Engineering-CV.pdf", "_blank", "noopener") },
+    { label: "Copy Email", sub: "Gmail", run: () => navigator.clipboard?.writeText("aryan04102001@gmail.com").then(() => showToast("Copied aryan04102001@gmail.com")) },
+    { label: "Call +91 90236 68571", sub: "Phone", run: () => window.open("tel:+919023668571") }
+  ];
+  let cmdIdx = 0, cmdShown = cmdActions.slice(), cmdOpener = null;
+
+  function renderCmd() {
+    if (!cmdList) return;
+    cmdList.innerHTML = cmdShown.map((a, i) => `<button class="cmd-item ${i === cmdIdx ? "selected" : ""}" type="button" data-ci="${i}"><span>${a.label}</span><span class="cmd-sub">${a.sub}</span></button>`).join("");
+  }
+  function openCmd() {
+    if (!cmdBg) return;
+    cmdOpener = document.activeElement;
+    setSheet(false);
+    cmdBg.removeAttribute("inert"); cmdBg.setAttribute("aria-hidden", "false"); cmdBg.classList.add("open");
+    cmdShown = cmdActions.slice(); cmdIdx = 0; renderCmd();
+    if (cmdIn) { cmdIn.value = ""; cmdIn.focus(); }
+  }
+  function closeCmd() {
+    if (!cmdBg) return;
+    if (cmdBg.contains(document.activeElement)) document.activeElement.blur();
+    cmdBg.classList.remove("open"); cmdBg.setAttribute("aria-hidden", "true"); cmdBg.setAttribute("inert", "");
+    if (cmdOpener && typeof cmdOpener.focus === "function" && cmdOpener.offsetParent !== null) cmdOpener.focus();
+  }
+  $("#open-cmd-btn")?.addEventListener("click", openCmd);
+  $("#sheet-cmd-btn")?.addEventListener("click", openCmd);
+  cmdBg?.addEventListener("click", (e) => { if (e.target === cmdBg) closeCmd(); });
+  cmdIn?.addEventListener("input", (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    cmdShown = cmdActions.filter((a) => a.label.toLowerCase().includes(q) || a.sub.toLowerCase().includes(q));
+    cmdIdx = 0; renderCmd();
+  });
+  cmdList?.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ci]");
+    if (!b) return;
+    const item = cmdShown[Number(b.getAttribute("data-ci"))];
+    closeCmd(); item?.run();
+  });
 
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      if (cmdPalette?.classList.contains("open")) closeCmd();
-      else openCmd();
+      cmdBg?.classList.contains("open") ? closeCmd() : openCmd();
       return;
     }
     if (e.key === "Escape") {
-      if (cmdPalette?.classList.contains("open")) closeCmd();
-      if (modalBackdrop?.classList.contains("open")) closeModal();
-      if (drawer?.classList.contains("open")) setDrawer(false);
+      if (island?.classList.contains("is-open")) setIsland(false);
+      if (cmdBg?.classList.contains("open")) closeCmd();
+      if (modalBg?.classList.contains("open")) closeModal(0);
+      if (mobileSheet?.classList.contains("open")) setSheet(false);
       return;
     }
-    if (modalBackdrop?.classList.contains("open") && modalCarousel) {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        stepModal(-1);
-        return;
-      }
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
-        stepModal(1);
-        return;
-      }
+    if (modalBg?.classList.contains("open") && modalNav) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); stepModal(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); stepModal(1); }
+      return;
     }
-    if (cmdPalette?.classList.contains("open") && filteredCmds.length > 0) {
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        cmdIndex = (cmdIndex + 1) % filteredCmds.length;
-        renderCmdList();
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        cmdIndex = (cmdIndex - 1 + filteredCmds.length) % filteredCmds.length;
-        renderCmdList();
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        const item = filteredCmds[cmdIndex];
-        if (item) {
-          closeCmd();
-          item.run();
-        }
-      }
+    if (cmdBg?.classList.contains("open") && cmdShown.length) {
+      if (e.key === "ArrowDown") { e.preventDefault(); cmdIdx = (cmdIdx + 1) % cmdShown.length; renderCmd(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); cmdIdx = (cmdIdx - 1 + cmdShown.length) % cmdShown.length; renderCmd(); }
+      else if (e.key === "Enter") { e.preventDefault(); const item = cmdShown[cmdIdx]; closeCmd(); item?.run(); }
     }
   });
 
-  // ─── SCROLL REVEAL ───
-  const revealEls = $$(".reveal");
+  // ─── SCROLL REVEALS ───
+  const reveals = $$(".reveal");
   if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
-    );
-    revealEls.forEach((el) => io.observe(el));
+    const rio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("in"); rio.unobserve(en.target); }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+    reveals.forEach((el) => rio.observe(el));
     window.addEventListener("hashchange", () => {
-      const target = location.hash ? $(location.hash) : null;
-      if (target) {
-        $$(".reveal", target).forEach((el) => el.classList.add("is-visible"));
-      }
+      const t = location.hash ? $(location.hash) : null;
+      if (t) $$(".reveal", t).forEach((el) => el.classList.add("in"));
     });
   } else {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
+    reveals.forEach((el) => el.classList.add("in"));
   }
+
+  // Kick off counters, scroll progress & sliding thumbs
+  observeCounters(document);
+  onScroll();
+  requestAnimationFrame(syncAllThumbs);
+  window.addEventListener("load", () => { syncAllThumbs(); onScroll(); });
 })();
