@@ -82,21 +82,32 @@ window.PORTFOLIO_DATA = {
     "JavaScript (ES6+)": "Interactive healthcare booking (Anaya Dental), OET Prep, Shiftly & portfolio engineering.",
     "PHP": "Custom invoice/tax billing system at Iclerisy Technologies & backend client portals.",
     "MySQL": "Relational database schemas for client e-commerce, billing & membership systems.",
+    "HTML5 / CSS3": "freeCodeCamp Responsive Web Design & Scrimba Frontend Path (81.5h) certified; semantic accessible markup.",
     "WordPress": "Commercial client storefronts, theme customization, updates & speed optimization.",
+    "REST APIs": "API integrations, webhook pipelines & TOPS React JS API Calls certified.",
     "Technical SEO": "Core Web Vitals, JSON-LD schema, OpenGraph & local search optimization for empire799.com and SME clients.",
     "Claude": "Prompt engineering, code architecture & AI automation synthesis pipelines.",
     "GLM": "Integrated into multi-model AI lead scoring and content generation workflows.",
     "Antigravity": "Agentic development workflows, rapid full-stack prototyping & automation orchestration.",
+    "Prompt Engineering": "Scrimba Prompt Engineering & Udemy ChatGPT Masterclass certified; powering multi-step AI agents.",
     "AI Lead Generation": "Automated prospect discovery, site auditing & LLM intent scoring pipelines.",
     "Algo Trading Bots": "Rule-based market signal ingestion, risk/stop-loss guards & webhook execution alerts.",
     "LinkedIn Automation": "Topic radar, commit-to-post synthesis & targeted outreach workflows.",
+    "ChatGPT / Gemini": "Google Student Ambassador for Gemini (2025 & 2026 cohorts) + Outskill Gen AI Mastermind.",
     "Python (Learning & Automation)": "TOPS Python with AI certified; applying Python to security scripting & algo automation.",
     "Cybersecurity Ops (IAM / SecOps)": "Tata & Forage Cybersecurity Analyst IAM job simulation + B.E. InfoSec coursework.",
     "Cyber Hygiene (MeitY ISEA)": "Verified Certified Cyber Hygiene Practitioner (CDACHYD/ISEA/CHP/133597).",
     "Email Security": "Scored 80% in MeitY ISEA Phase-II National Cyber Security Awareness certification.",
     "Cloud Computing Basics": "Google Cloud Gen AI Exchange Hackathon & remote infrastructure operations.",
+    "Google Cloud Gen AI": "Built Personalized Career & Skills Advisor AI prototype for Google Cloud Gen AI Exchange.",
     "Backup & Recovery": "Implemented data backup & business continuity strategies at Webito Infotech.",
-    "Git & GitHub (59+ Repos)": "59+ public repositories, branch workflows, Vercel & GitHub Pages CI deployments."
+    "Linux / Network Basics": "SVBIT B.E. Computer Networks coursework & Webito Infotech networking fundamentals.",
+    "Git & GitHub (59+ Repos)": "59+ public repositories, branch workflows, Vercel & GitHub Pages CI deployments.",
+    "Vercel & GitHub Pages": "Automated CI/CD static and TypeScript app hosting across 10+ live client & personal builds.",
+    "Remote IT Support (178h)": "178 hours completed remotely with Ascendant Globalcredit Group (Singapore team) handling ops & documentation.",
+    "Project Management (CPM)": "Certified Project Manager (CPM-IAPM 101) covering sprint planning & scope control.",
+    "YouTube Tech Education (1K+ Subs)": "Independent coding & AI tools channel with 1,000+ subscribers and 100,000+ views.",
+    "Client Requirement & SEO Audits": "End-to-end discovery, Core Web Vitals optimization & technical retainers for SMEs and empire799.com."
   },
 
   cvTracks: [
@@ -681,6 +692,7 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
       issuer: "Virtual Internships",
       date: "Feb 2026",
       category: "internship",
+      preview: "assets/docs/previews/Ascendant-Globalcredit-178h-Completion.webp",
       pdf: "assets/docs/Ascendant-Globalcredit-178h-Completion.pdf"
     },
     {
@@ -688,6 +700,7 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
       issuer: "PING Network",
       date: "Jan 2026",
       category: "internship",
+      preview: "assets/docs/previews/PING-Digital-Broadcast-Experience-Letter.webp",
       pdf: "assets/docs/PING-Digital-Broadcast-Experience-Letter.pdf"
     },
     {
@@ -695,13 +708,31 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
       issuer: "PING Network",
       date: "Dec 2025",
       category: "leadership",
+      preview: "assets/docs/previews/PING-GSA-Appreciation-Letter.webp",
       pdf: "assets/docs/PING-GSA-Appreciation-Letter.pdf"
+    },
+    {
+      title: "Google Student Ambassador — 2025 Program Completion",
+      issuer: "Google · PING Network",
+      date: "Dec 2025",
+      category: "leadership",
+      preview: "assets/docs/previews/Google-Student-Ambassador-2025.webp",
+      pdf: "assets/docs/Google-Student-Ambassador-2025.pdf"
+    },
+    {
+      title: "Google Gemini — Student Ambassador Welcome Card",
+      issuer: "Team Google Gemini",
+      date: "Feb 2026",
+      category: "leadership",
+      preview: "assets/docs/previews/Google-Gemini-Welcome-Card.webp",
+      pdf: "assets/docs/Google-Gemini-Welcome-Card.jpg"
     },
     {
       title: "YuvaIntern — Junior Web Developer Experience Certificate",
       issuer: "YuvaIntern (YI/2026/152223/358064)",
       date: "Aug 2026",
       category: "internship",
+      preview: "assets/docs/previews/YuvaIntern-Experience-Certificate.webp",
       pdf: "assets/docs/YuvaIntern-Experience-Certificate.pdf"
     },
     {
@@ -709,13 +740,15 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
       issuer: "Talrop Kerala",
       date: "Mar 2025",
       category: "internship",
+      preview: "assets/docs/previews/Talrop-RISA-Xchange-Internship.webp",
       pdf: "assets/docs/Talrop-RISA-Xchange-Internship.pdf"
     },
     {
-      title: "iClerisy Technologies — Junior PHP & Web Developer Letters",
+      title: "iClerisy Technologies — Junior PHP Developer Letter",
       issuer: "iClerisy Technologies",
-      date: "2023–2024",
+      date: "May 2023",
       category: "internship",
+      preview: "assets/docs/previews/iClerisy-Junior-PHP-Experience-Letter.webp",
       pdf: "assets/docs/iClerisy-Junior-PHP-Experience-Letter.pdf"
     },
     {
@@ -723,13 +756,23 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
       issuer: "Webito Infotech",
       date: "Aug 2024",
       category: "internship",
+      preview: "assets/docs/previews/Webito-Infotech-ReactJS-Offer.webp",
       pdf: "assets/docs/Webito-Infotech-ReactJS-Offer.pdf"
+    },
+    {
+      title: "GTU Diploma Computer Engineering — Passing Certificate",
+      issuer: "Gujarat Technological University · Rank 1",
+      date: "Feb 2023",
+      category: "internship",
+      preview: "assets/docs/previews/GTU-Diploma-Passing-Certificate.webp",
+      pdf: "assets/docs/GTU-Diploma-Passing-Certificate.pdf"
     },
     {
       title: "ISEA Email Security Quiz (Score: 80%)",
       issuer: "MeitY · ISEA/NCSAM/EMLSEC/33509",
       date: "Apr 2025",
       category: "cyber-cloud",
+      preview: "assets/docs/previews/ISEA-Email-Security-Quiz.webp",
       pdf: "assets/docs/ISEA-Email-Security-Quiz.pdf"
     },
     {
@@ -737,6 +780,7 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
       issuer: "TOPS Technologies",
       date: "Feb 2026",
       category: "ai-data",
+      preview: "assets/docs/previews/TOPS-Python-with-AI.webp",
       pdf: "assets/docs/TOPS-Python-with-AI.pdf"
     },
     {
@@ -744,6 +788,7 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
       issuer: "Udemy (UC-4bb6af97-5042-4ad1-85dd-c5d16a1e858a)",
       date: "Aug 2024",
       category: "ai-data",
+      preview: "assets/docs/previews/Udemy-ChatGPT-Prompt-Engineering.webp",
       pdf: "assets/docs/Udemy-ChatGPT-Prompt-Engineering.pdf"
     },
     {
@@ -751,27 +796,135 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
       issuer: "Scrimba",
       date: "Apr 2025",
       category: "ai-data",
+      preview: "assets/docs/previews/Scrimba-Prompt-Engineering.webp",
       pdf: "assets/docs/Scrimba-Prompt-Engineering.pdf"
+    },
+    {
+      title: "Be10x — AI Tools and ChatGPT Workshop",
+      issuer: "Be10x",
+      date: "Jun 2025",
+      category: "ai-data",
+      preview: "assets/docs/previews/Be10x-AI-Tools-Workshop.webp",
+      pdf: "assets/docs/Be10x-AI-Tools-Workshop.pdf"
+    },
+    {
+      title: "Outskill — Generative AI Mastermind",
+      issuer: "Outskill",
+      date: "Aug 2025",
+      category: "ai-data",
+      preview: "assets/docs/previews/Outskill-Generative-AI-Mastermind.webp",
+      pdf: "assets/docs/Outskill-Generative-AI-Mastermind.pdf"
     },
     {
       title: "Preparing Data for Analysis with Excel",
       issuer: "Microsoft & Coursera (EBSKNB6ENDUK)",
       date: "Mar 2024",
       category: "ai-data",
+      preview: "assets/docs/previews/Microsoft-Coursera-Excel-Data-Analysis.webp",
       pdf: "assets/docs/Microsoft-Coursera-Excel-Data-Analysis.pdf"
+    },
+    {
+      title: "TOPS Technologies — React JS API Calls",
+      issuer: "TOPS Technologies",
+      date: "Nov 2024",
+      category: "web-mobile",
+      preview: "assets/docs/previews/TOPS-ReactJS-API-Calls.webp",
+      pdf: "assets/docs/TOPS-ReactJS-API-Calls.pdf"
+    },
+    {
+      title: "TOPS Technologies — PHP with Laravel",
+      issuer: "TOPS Technologies",
+      date: "Feb 2025",
+      category: "web-mobile",
+      preview: "assets/docs/previews/TOPS-PHP-Laravel.webp",
+      pdf: "assets/docs/TOPS-PHP-Laravel.pdf"
+    },
+    {
+      title: "TOPS Technologies — UI & UX Design for Websites",
+      issuer: "TOPS Technologies",
+      date: "Feb 2025",
+      category: "web-mobile",
+      preview: "assets/docs/previews/TOPS-UI-UX-Design.webp",
+      pdf: "assets/docs/TOPS-UI-UX-Design.pdf"
+    },
+    {
+      title: "Scrimba — Learn HTML and CSS",
+      issuer: "Scrimba",
+      date: "Apr 2025",
+      category: "web-mobile",
+      preview: "assets/docs/previews/Scrimba-Learn-HTML-CSS.webp",
+      pdf: "assets/docs/Scrimba-Learn-HTML-CSS.pdf"
+    },
+    {
+      title: "Codecademy — Learn HTML",
+      issuer: "Codecademy",
+      date: "Mar 2024",
+      category: "web-mobile",
+      preview: "assets/docs/previews/Codecademy-Learn-HTML.webp",
+      pdf: "assets/docs/Codecademy-Learn-HTML.pdf"
+    },
+    {
+      title: "Udemy — The Complete HTML Course",
+      issuer: "Udemy",
+      date: "Nov 2024",
+      category: "web-mobile",
+      preview: "assets/docs/previews/Udemy-Complete-HTML-Course.webp",
+      pdf: "assets/docs/Udemy-Complete-HTML-Course.pdf"
     },
     {
       title: "IIT Bombay Techfest — College Ambassador Appreciation",
       issuer: "IIT Bombay Techfest",
       date: "2025–2026",
       category: "leadership",
+      preview: "assets/docs/previews/IIT-Bombay-Techfest-Ambassador.webp",
       pdf: "assets/docs/IIT-Bombay-Techfest-Ambassador.pdf"
+    },
+    {
+      title: "Internshala Student Partner — Direct Entry Certificate",
+      issuer: "Internshala",
+      date: "Sep 2025",
+      category: "leadership",
+      preview: "assets/docs/previews/Internshala-Student-Partner.webp",
+      pdf: "assets/docs/Internshala-Student-Partner.pdf"
+    },
+    {
+      title: "LetsUpgrade — Bronze Student Ambassador",
+      issuer: "LetsUpgrade",
+      date: "2025",
+      category: "leadership",
+      preview: "assets/docs/previews/LetsUpgrade-Bronze-Ambassador.webp",
+      pdf: "assets/docs/LetsUpgrade-Bronze-Ambassador.pdf"
+    },
+    {
+      title: "EMPI Business School — E-Commerce Appreciation",
+      issuer: "EMPI Business School",
+      date: "Apr 2025",
+      category: "leadership",
+      preview: "assets/docs/previews/EMPI-E-Commerce-Appreciation.webp",
+      pdf: "assets/docs/EMPI-E-Commerce-Appreciation.pdf"
+    },
+    {
+      title: "Virtual Internships — CareerBridge Launcher Badge",
+      issuer: "Virtual Internships",
+      date: "Aug 2025",
+      category: "leadership",
+      preview: "assets/docs/previews/CareerBridge-Career-Launcher.webp",
+      pdf: "assets/docs/CareerBridge-Career-Launcher.pdf"
+    },
+    {
+      title: "NISM & SEBI — National Financial Literacy Quiz",
+      issuer: "NISM · SEBI",
+      date: "2026",
+      category: "leadership",
+      preview: "assets/docs/previews/NISM-SEBI-Financial-Literacy-2026.webp",
+      pdf: "assets/docs/NISM-SEBI-Financial-Literacy-2026.pdf"
     },
     {
       title: "Wispa AI — SVBIT SSIP Startup Support Selection Letter",
       issuer: "SVBIT SSIP Cell",
       date: "Sep 2025",
       category: "leadership",
+      preview: "assets/docs/previews/Wispa-SVBIT-SSIP-Selection-Letter.webp",
       pdf: "assets/docs/Wispa-SVBIT-SSIP-Selection-Letter.jpg"
     },
     {
@@ -779,6 +932,7 @@ result: fast_first_paint + whatsapp_lead_conversion_ready`
       issuer: "PR Head Gujarat · Talrop",
       date: "2025",
       category: "leadership",
+      preview: "assets/docs/previews/PR-Head-Gujarat-Global-Business-Ecosystems.webp",
       pdf: "assets/docs/PR-Head-Gujarat-Global-Business-Ecosystems.pdf"
     }
   ],

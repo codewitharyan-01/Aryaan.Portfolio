@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   PORTFOLIO KINETIC ENGINE — Aryan Patel
-   View Transitions · Scrollytelling · Timeline Spine Progress ·
-   Spotlight Sheen · Stat Count-Up · Skill Evidence · Modal Carousel
+   PORTFOLIO KINETIC ENGINE — Aryan Patel (Apple Pro Studio Edition)
+   3D Tilt Pass · 3D Certificate Coverflow (43 Real Previews) ·
+   View Transitions · Scrollytelling · Timeline Spine · Modal Carousel
    ═══════════════════════════════════════════════════════════════════════ */
 
 (function () {
@@ -37,8 +37,9 @@
     }
   });
 
-  // ─── POINTER-GATED SPOTLIGHT SHEEN ON CARDS & BENTO TILES ───
-  if (finePointer) {
+  // ─── POINTER-GATED SPOTLIGHT SHEEN & 3D HERO PASS TILT ───
+  const heroPass = $("#hero-pass");
+  if (finePointer && !prefersReduced) {
     let spotRaf = null;
     let lastEvent = null;
     document.addEventListener("pointermove", (e) => {
@@ -54,17 +55,29 @@
         spotRaf = null;
       });
     }, { passive: true });
+
+    if (heroPass) {
+      heroPass.addEventListener("pointermove", (e) => {
+        const rect = heroPass.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        heroPass.style.transform = `rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+      }, { passive: true });
+      heroPass.addEventListener("pointerleave", () => {
+        heroPass.style.transform = "";
+      });
+    }
   }
 
-  // ─── THEME TOGGLE WITH VIEW TRANSITIONS API ───
+  // ─── THEME TOGGLE (OBSIDIAN DEFAULT + STUDIO LIGHT) ───
   const themeBtn = $("#theme-toggle");
   const sunIcon = $("#theme-icon-sun");
   const moonIcon = $("#theme-icon-moon");
 
   function setThemeDOM(theme) {
-    const next = theme === "dark" ? "dark" : "light";
+    const next = theme === "light" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("ap-theme-mode", next);
+    localStorage.setItem("ap-studio-theme", next);
     if (sunIcon && moonIcon) {
       sunIcon.style.display = next === "dark" ? "block" : "none";
       moonIcon.style.display = next === "light" ? "block" : "none";
@@ -79,12 +92,12 @@
     }
   }
 
-  applyTheme(localStorage.getItem("ap-theme-mode") || "light", false);
+  applyTheme(localStorage.getItem("ap-studio-theme") || "dark", false);
 
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme");
-      applyTheme(cur === "light" ? "dark" : "light", true);
+      applyTheme(cur === "dark" ? "light" : "dark", true);
     });
   }
 
@@ -125,7 +138,7 @@
           const prefix = el.getAttribute("data-prefix") || "";
           const suffix = el.getAttribute("data-suffix") || "";
           const start = performance.now();
-          const duration = 700;
+          const duration = 680;
 
           function tick(now) {
             const p = Math.min(1, (now - start) / duration);
@@ -165,7 +178,6 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   // ─── SCROLL ENGINE (PROGRESS RAIL, CHAPTER HUD, TIMELINE SPINE) ───
-  const headerEl = $("#site-header");
   const scrollFill = $("#scroll-rail-fill");
   const navLinks = $$(".nav-link");
   const sections = $$("main section[id]");
@@ -182,7 +194,7 @@
     skills: "04 · Technical Skills",
     experience: "05 · Experience",
     awards: "06 · Awards",
-    credentials: "07 · Credentials",
+    credentials: "07 · Certificates (43)",
     contact: "08 · Contact"
   };
 
@@ -196,7 +208,6 @@
       const ratio = max > 0 ? Math.min(1, Math.max(0, top / max)) : 0;
 
       if (scrollFill) scrollFill.style.transform = `scaleX(${ratio})`;
-      if (headerEl) headerEl.classList.toggle("is-scrolled", top > 12);
 
       let activeId = "";
       for (const sec of sections) {
@@ -212,7 +223,6 @@
         chapterHudLabel.textContent = sectionNames[activeId] || "Overview";
       }
 
-      // Timeline spine scroll fill
       if (expSection && timelineFill) {
         const rect = expSection.getBoundingClientRect();
         const vh = window.innerHeight || 800;
@@ -302,7 +312,7 @@
     renderCVSwitcher("software");
   }
 
-  // ─── SCROLL STORYTELLING ("THE BUILDER'S ARC") ───
+  // ─── SCROLL STORYTELLING ───
   const storyStageContent = $("#story-stage-content");
   const storyDots = $("#story-progress-dots");
   const storyList = $("#story-chapters-list");
@@ -324,11 +334,11 @@
     setTimeout(() => {
       storyStageContent.innerHTML = `
         <span class="pill pill-blue">${ch.tag}</span>
-        <div class="bento-big-num" style="margin-top:0.9rem;color:var(--blue);">${ch.metric}</div>
-        <div style="font-size:0.84rem;font-weight:600;color:var(--text-dim);margin-top:0.2rem;">${ch.metricLabel}</div>
-        <h3 style="font-family:var(--font-display);font-size:1.35rem;margin-top:0.9rem;line-height:1.2;">${ch.title}</h3>
-        <p style="font-size:0.92rem;color:var(--text-muted);margin-top:0.65rem;line-height:1.6;">${ch.summary}</p>
-        <ul class="cv-highlights" style="margin-top:1rem;">
+        <div class="bento-big-num" style="margin-top:0.85rem;color:var(--blue);">${ch.metric}</div>
+        <div style="font-size:0.83rem;font-weight:600;color:var(--text-dim);margin-top:0.18rem;">${ch.metricLabel}</div>
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;margin-top:0.85rem;line-height:1.2;">${ch.title}</h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0.6rem;line-height:1.58;">${ch.summary}</p>
+        <ul class="cv-highlights" style="margin-top:0.9rem;">
           ${ch.highlights.map((h) => `<li>${h}</li>`).join("")}
         </ul>
       `;
@@ -341,12 +351,12 @@
       .map(
         (ch) => `
       <article class="story-step-card ${ch.id === activeChapterId ? "active" : ""}" data-chapter="${ch.id}" tabindex="0">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.32rem;">
           <span class="story-step-num">CHAPTER ${ch.num}</span>
-          <span class="mono" style="font-size:0.72rem;color:var(--text-dim);">${ch.tag}</span>
+          <span class="mono" style="font-size:0.71rem;color:var(--text-dim);">${ch.tag}</span>
         </div>
-        <h3 style="font-family:var(--font-display);font-size:1.08rem;font-weight:700;">${ch.title}</h3>
-        <div style="font-size:0.82rem;color:var(--text-muted);margin-top:0.28rem;">${ch.metric} · ${ch.metricLabel}</div>
+        <h3 style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;">${ch.title}</h3>
+        <div style="font-size:0.81rem;color:var(--text-muted);margin-top:0.25rem;">${ch.metric} · ${ch.metricLabel}</div>
       </article>`
       )
       .join("");
@@ -384,7 +394,7 @@
     }
   }
 
-  // ─── AI AUTOMATIONS & CLIENT SYSTEMS ───
+  // ─── AI AUTOMATIONS LAB ───
   const labTabsEl = $("#lab-tabs");
   const labStageEl = $("#lab-stage");
   let simTimer = null;
@@ -454,7 +464,7 @@
 
         <div class="trace-toggle-wrap">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
-            <span class="mono" style="font-size:0.74rem;color:var(--text-dim);">Technical Payload · ${active.sampleLabel}</span>
+            <span class="mono" style="font-size:0.73rem;color:var(--text-dim);">Technical Payload · ${active.sampleLabel}</span>
             <button class="mini-chip" type="button" data-toggle-payload>Show Payload Trace</button>
           </div>
           <div class="sim-stream-box" id="sim-stream-box" hidden></div>
@@ -555,7 +565,7 @@
     });
   }
 
-  // ─── FEATURED PROJECTS ───
+  // ─── FEATURED PROJECTS (CREATIVE STUDIO CHROME CARDS) ───
   const projectsGrid = $("#projects-grid");
   const projectFilters = $("#project-filters");
 
@@ -570,6 +580,15 @@
       .map(
         (p, idx) => `
       <article class="card project-card ${filter === "all" && idx === 0 ? "featured-wide" : ""}">
+        <div class="project-chrome">
+          <div style="display:flex;align-items:center;gap:0.55rem;min-width:0;">
+            <span class="project-chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="project-chrome-domain">${p.domain || "production-build"}</span>
+          </div>
+          <span class="project-live-badge ${p.liveUrl ? "" : "muted"}">
+            ${p.liveUrl ? `<span class="live-dot" style="width:6px;height:6px;"></span> LIVE` : "REPO"}
+          </span>
+        </div>
         <div class="project-thumb-wrap">
           <img class="project-thumb" src="${p.image}" alt="${p.title} preview" loading="lazy" />
           <span class="project-year-badge">${p.year}</span>
@@ -578,15 +597,15 @@
           <div class="project-cat">${p.categoryLabel}</div>
           <h3 class="project-title">${p.title}</h3>
           <p class="project-summary">${p.summary}</p>
-          ${p.outcome ? `<div class="project-outcome">✓ ${p.outcome}</div>` : ""}
+          ${p.outcome ? `<div class="project-outcome-pill">✓ ${p.outcome}</div>` : ""}
           <div class="tag-row">
             ${p.stack.map((t) => `<span class="tag">${t}</span>`).join("")}
           </div>
           <div class="project-footer">
-            <button class="btn btn-ghost btn-sm" type="button" data-project-id="${p.id}">Case Study</button>
-            <div style="display:flex;gap:0.42rem;">
-              ${p.liveUrl ? `<a class="btn btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener">Live ↗</a>` : ""}
-              ${p.repoUrl ? `<a class="btn btn-ghost btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener">Code ↗</a>` : ""}
+            <button class="btn btn-ghost btn-sm" type="button" data-project-id="${p.id}">Case Study <span class="btn-arrow">→</span></button>
+            <div class="project-footer-links">
+              ${p.liveUrl ? `<a class="btn btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener">Live <span class="btn-arrow">↗</span></a>` : ""}
+              ${p.repoUrl ? `<a class="btn btn-ghost btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener">Code <span class="btn-arrow">↗</span></a>` : ""}
             </div>
           </div>
         </div>
@@ -606,7 +625,23 @@
   }
   renderProjects("all");
 
-  // ─── MODAL SYSTEM WITH PREV/NEXT KEYBOARD CAROUSEL ───
+  // ─── UNIFIED 43-CREDENTIAL DATASET ───
+  const allCredentials = [
+    ...DATA.certificates.map((c) => ({ ...c, kind: "cert" })),
+    ...DATA.additionalCredentials.map((d, i) => ({
+      id: `doc-${i}`,
+      title: d.title,
+      issuer: d.issuer,
+      date: d.date,
+      category: d.category,
+      credentialId: "Verified Official Record",
+      preview: d.preview,
+      pdf: d.pdf,
+      kind: "doc"
+    }))
+  ];
+
+  // ─── MODAL SYSTEM (PROJECTS & ALL 43 CREDENTIALS) ───
   const modalBackdrop = $("#detail-modal");
   const modalEyebrow = $("#modal-eyebrow");
   const modalTitle = $("#modal-title");
@@ -615,7 +650,7 @@
   const modalPrevBtn = $("#modal-prev-btn");
   const modalNextBtn = $("#modal-next-btn");
   let modalOpener = null;
-  let modalCarousel = null; // { type: 'project'|'cert', index: number }
+  let modalCarousel = null;
 
   function openModal(eyebrow, title, html, carousel = null) {
     if (!modalBackdrop) return;
@@ -697,21 +732,21 @@
     );
   }
 
-  function openCertModal(certId) {
-    const idx = DATA.certificates.findIndex((item) => item.id === certId);
+  function openCertModal(credId, list = allCredentials) {
+    const idx = list.findIndex((item) => item.id === credId);
     if (idx === -1) return;
-    const c = DATA.certificates[idx];
+    const c = list[idx];
     openModal(
-      `${c.issuer} · ${c.date} (${idx + 1}/${DATA.certificates.length})`,
+      `${c.issuer} · ${c.date} (${idx + 1}/${list.length})`,
       c.title,
       `
-      <img src="${c.preview}" alt="${c.title}" style="width:100%;border-radius:14px;border:1px solid var(--border);margin-bottom:1rem;background:var(--surface-alt);" />
+      <img src="${c.preview}" alt="${c.title}" style="width:100%;max-height:62vh;object-fit:contain;border-radius:14px;border:1px solid var(--border);margin-bottom:1rem;background:#0f131c;" />
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.85rem;">
-        <div class="mono" style="font-size:0.78rem;color:var(--text-muted);">Credential Ref: ${c.credentialId}</div>
-        <a class="btn btn-primary btn-sm" href="${encodeURI(c.pdf)}" target="_blank" rel="noopener">Open Official PDF ↗</a>
+        <div class="mono" style="font-size:0.78rem;color:var(--text-muted);">Ref: ${c.credentialId}</div>
+        <a class="btn btn-primary btn-sm" href="${encodeURI(c.pdf)}" target="_blank" rel="noopener">Open Official File ↗</a>
       </div>
       `,
-      { type: "cert", index: idx }
+      { type: "cert", index: idx, list }
     );
   }
 
@@ -722,14 +757,22 @@
       const nextIdx = (modalCarousel.index + delta + len) % len;
       openProjectModal(DATA.featuredProjects[nextIdx].id);
     } else if (modalCarousel.type === "cert") {
-      const len = DATA.certificates.length;
+      const list = modalCarousel.list || allCredentials;
+      const len = list.length;
       const nextIdx = (modalCarousel.index + delta + len) % len;
-      openCertModal(DATA.certificates[nextIdx].id);
+      openCertModal(list[nextIdx].id, list);
     }
   }
 
   if (modalPrevBtn) modalPrevBtn.addEventListener("click", () => stepModal(-1));
   if (modalNextBtn) modalNextBtn.addEventListener("click", () => stepModal(1));
+
+  // Helper to resolve matching certificate/letter inside the 43-item vault
+  function findCredentialByQuery(q) {
+    if (!q) return null;
+    const needle = q.toLowerCase();
+    return allCredentials.find((c) => c.id.toLowerCase() === needle || c.title.toLowerCase().includes(needle)) || null;
+  }
 
   document.addEventListener("click", (e) => {
     const projBtn = e.target.closest("[data-project-id]");
@@ -739,7 +782,13 @@
     }
     const certCard = e.target.closest("[data-cert-id]");
     if (certCard) {
-      openCertModal(certCard.getAttribute("data-cert-id"));
+      openCertModal(certCard.getAttribute("data-cert-id"), allCredentials);
+      return;
+    }
+    const matchBtn = e.target.closest("[data-cert-match]");
+    if (matchBtn) {
+      const found = findCredentialByQuery(matchBtn.getAttribute("data-cert-match"));
+      if (found) openCertModal(found.id, allCredentials);
     }
   });
 
@@ -750,20 +799,14 @@
   const githubStatusText = $("#github-status-text");
   const langBarEl = $("#lang-telemetry-bar");
   const langLegendEl = $("#lang-legend");
+  const reposToggleBtn = $("#repos-toggle-btn");
 
-  const langColors = {
-    TypeScript: "#0071e3",
-    JavaScript: "#f9ab00",
-    HTML: "#188038",
-    CSS: "#5e5ce6",
-    PHP: "#d93025"
-  };
+  const langColors = { TypeScript: "#3b82f6", JavaScript: "#f59e0b", HTML: "#10b981", CSS: "#818cf8", PHP: "#fb7185" };
 
   let allRepos = DATA.githubFallbackRepos.slice();
   let repoLang = "all";
   let repoQuery = "";
   let repoExpanded = false;
-  const reposToggleBtn = $("#repos-toggle-btn");
 
   function renderLanguageTelemetry(repos) {
     if (!langBarEl || !langLegendEl) return;
@@ -778,19 +821,11 @@
     const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
 
     langBarEl.innerHTML = sorted
-      .map(([lang, cnt]) => {
-        const pct = ((cnt / total) * 100).toFixed(1);
-        const col = langColors[lang] || "#86868b";
-        return `<div style="width:${pct}%;background:${col};" title="${lang}: ${pct}%"></div>`;
-      })
+      .map(([lang, cnt]) => `<div style="width:${((cnt / total) * 100).toFixed(1)}%;background:${langColors[lang] || "#64748b"};" title="${lang}"></div>`)
       .join("");
 
     langLegendEl.innerHTML = sorted
-      .map(([lang, cnt]) => {
-        const pct = Math.round((cnt / total) * 100);
-        const col = langColors[lang] || "#86868b";
-        return `<span><i class="lang-dot" style="background:${col};"></i>${lang} ${pct}% (${cnt})</span>`;
-      })
+      .map(([lang, cnt]) => `<span><i class="lang-dot" style="background:${langColors[lang] || "#64748b"};"></i>${lang} ${Math.round((cnt / total) * 100)}% (${cnt})</span>`)
       .join("");
   }
 
@@ -889,25 +924,52 @@
     }
   })();
 
-  // ─── INTERACTIVE SKILLS & EVIDENCE INSPECTOR ───
+  // ─── INTERACTIVE SKILLS INSPECTOR + TELEMETRY BAR ───
   const skillsBento = $("#skills-bento");
   const evidenceName = $("#evidence-skill-name");
   const evidenceText = $("#evidence-skill-text");
+  const evidenceTrack = $("#evidence-skill-track");
+  const evidenceMeter = $("#evidence-skill-meter");
+  const evidencePct = $("#evidence-skill-pct");
+
+  function selectSkillInspector(skillName, groupName, accentKey) {
+    if (!skillsBento) return;
+    $$(".skill-chip", skillsBento).forEach((c) => {
+      c.classList.toggle("active-skill", c.getAttribute("data-skill") === skillName);
+    });
+    const pctMap = {
+      emerald: 92,
+      indigo: 94,
+      amber: 88,
+      neutral: 90
+    };
+    const pct = pctMap[accentKey] || 90;
+    if (evidenceName) evidenceName.textContent = skillName;
+    if (evidenceTrack) evidenceTrack.textContent = groupName || "Verified Stack";
+    if (evidencePct) evidencePct.textContent = `${pct}% Verified`;
+    if (evidenceMeter) evidenceMeter.style.width = `${pct}%`;
+    if (evidenceText) {
+      evidenceText.textContent =
+        (DATA.skillEvidence && DATA.skillEvidence[skillName]) ||
+        `Applied across real client deliverables, internships, and coursework in Aryan’s 59+ repository engineering portfolio.`;
+    }
+  }
 
   if (skillsBento) {
+    const badgeColor = { emerald: "pill-green", indigo: "pill-indigo", amber: "pill-amber", neutral: "pill-blue" };
     skillsBento.innerHTML = DATA.skillsMatrix
       .map(
         (group) => `
-      <div class="card skill-box">
+      <div class="card skill-box" data-accent="${group.accent || "neutral"}">
         <div class="skill-box-head">
           <h3 class="skill-box-title">${group.group}</h3>
-          <span class="pill">${group.items.length} skills</span>
+          <span class="pill ${badgeColor[group.accent] || "pill-blue"}">${group.items.length} skills</span>
         </div>
         <div class="skill-chips">
           ${group.items
             .map(
               (item, i) =>
-                `<button type="button" class="skill-chip ${group.accent === "amber" && i < 5 ? "highlight" : ""}" data-skill="${item}">${item}</button>`
+                `<button type="button" class="skill-chip ${group.accent === "amber" && i < 5 ? "highlight" : ""}" data-skill="${item}" data-skill-group="${group.group}" data-skill-accent="${group.accent || "neutral"}"><span class="skill-chip-dot" aria-hidden="true"></span>${item}</button>`
             )
             .join("")}
         </div>
@@ -918,24 +980,31 @@
     skillsBento.addEventListener("click", (e) => {
       const chip = e.target.closest("[data-skill]");
       if (!chip) return;
-      const skill = chip.getAttribute("data-skill");
-      $$(".skill-chip", skillsBento).forEach((c) => c.classList.remove("active-skill"));
-      chip.classList.add("active-skill");
-      if (evidenceName) evidenceName.textContent = skill;
-      if (evidenceText) {
-        evidenceText.textContent =
-          (DATA.skillEvidence && DATA.skillEvidence[skill]) ||
-          `Applied in client projects, internships, and coursework across Aryan’s 59+ repository engineering portfolio.`;
-      }
+      selectSkillInspector(
+        chip.getAttribute("data-skill"),
+        chip.getAttribute("data-skill-group"),
+        chip.getAttribute("data-skill-accent")
+      );
     });
+
+    selectSkillInspector("Python (Learning & Automation)", "Career Focus: Python · Security · Cloud", "amber");
   }
 
-  // ─── EXPERIENCE TIMELINE ───
+  // ─── EXPERIENCE TIMELINE WITH DIRECT OFFICIAL LETTER LINKS ───
   const expList = $("#experience-list");
+  const expMatchQueries = [
+    "Ascendant Globalcredit",
+    "YuvaIntern",
+    "PING Digital Broadcast",
+    "Talrop RISA Xchange",
+    "Webito Infotech",
+    "iClerisy Technologies"
+  ];
   if (expList) {
     const cardsHtml = DATA.experiences
-      .map(
-        (exp) => `
+      .map((exp, idx) => {
+        const matchedCred = findCredentialByQuery(expMatchQueries[idx]);
+        return `
       <article class="card exp-card">
         <div class="exp-top">
           <div>
@@ -944,200 +1013,236 @@
           </div>
           <div class="exp-meta-right">
             <div class="exp-period">${exp.period}</div>
-            <span class="pill" style="margin-top:0.35rem;">${exp.badge}</span>
+            <span class="pill pill-blue">${exp.badge}</span>
           </div>
         </div>
         <ul class="exp-bullets">
           ${exp.highlights.map((h) => `<li>${h}</li>`).join("")}
         </ul>
-        <div class="tag-row">
-          ${exp.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+        <div class="exp-footer">
+          <div class="tag-row">
+            ${exp.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+          </div>
+          ${matchedCred ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${matchedCred.id}">Official Letter <span class="btn-arrow">→</span></button>` : ""}
         </div>
-      </article>`
-      )
+      </article>`;
+      })
       .join("");
     expList.insertAdjacentHTML("beforeend", cardsHtml);
   }
 
-  // ─── AWARDS & RECOGNITION ───
+  // ─── AWARDS BENTO PODIUM ───
   const awardsGrid = $("#awards-grid");
   if (awardsGrid) {
+    const seals = ["🏆", "🥇", "▶", "🚀", "☁️", "🥈", "🎓", "🌐"];
     awardsGrid.innerHTML = DATA.leadershipAndAwards
-      .map(
-        (a) => `
-      <article class="card award-card">
+      .map((a, idx) => {
+        const cardClass = idx === 0 ? "award-featured" : idx === 2 ? "award-media" : "";
+        const pillClass = idx === 2 ? "pill-coral" : idx === 0 || idx === 1 ? "pill-amber" : "pill-blue";
+        const linkedId = a.certId
+          ? a.certId
+          : a.docUrl
+          ? findCredentialByQuery(idx === 3 ? "Wispa AI — SVBIT SSIP" : "GTU Diploma")?.id
+          : null;
+
+        return `
+      <article class="card award-card ${cardClass}">
         <div>
-          <span class="pill pill-amber">${a.highlight}</span>
-          <h3 class="award-title" style="margin-top:0.75rem;">${a.title}</h3>
-          <div class="award-org" style="margin-top:0.25rem;">${a.org} · ${a.date}</div>
-          <p class="award-desc" style="margin-top:0.55rem;">${a.desc}</p>
+          <div class="award-badge-row">
+            <span class="pill ${pillClass}">${a.highlight}</span>
+            <span class="award-seal" aria-hidden="true">${seals[idx] || "★"}</span>
+          </div>
+          <h3 class="award-title">${a.title}</h3>
+          <div class="award-org">${a.org} · ${a.date}</div>
+          <p class="award-desc">${a.desc}</p>
         </div>
-        ${
-          a.certId && DATA.certificates.some((c) => c.id === a.certId)
-            ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${a.certId}">View Certificate</button>`
-            : a.docUrl
-            ? `<a class="btn btn-ghost btn-sm" href="${encodeURI(a.docUrl)}" target="_blank" rel="noopener">${a.docLabel || "Open Proof ↗"}</a>`
-            : `<span style="font-size:0.75rem;font-weight:600;color:var(--green);">${a.statusText || "Verified"}</span>`
-        }
-      </article>`
-      )
+        <div class="award-footer">
+          <span class="mono" style="font-size:0.71rem;color:var(--text-dim);">${a.date}</span>
+          ${
+            linkedId
+              ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${linkedId}">Inspect Certificate <span class="btn-arrow">→</span></button>`
+              : `<span class="pill pill-green">${a.statusText || "Verified Creator"}</span>`
+          }
+        </div>
+      </article>`;
+      })
       .join("");
   }
 
-  // ─── SPOTLIGHT + SNAP-SCROLL CREDENTIAL FILMSTRIP ───
-  const vaultPreviewStage = $("#vault-preview-stage");
-  const vaultRail = $("#vault-rail");
-  const railLeftBtn = $("#rail-left-btn");
-  const railRightBtn = $("#rail-right-btn");
+  // ─── 3D CERTIFICATE COVERFLOW + ALL 43 GALLERY WALL ───
+  const coverflowShell = $("#coverflow-shell");
+  const coverflowStage = $("#coverflow-stage");
+  const coverflowCaption = $("#coverflow-caption");
+  const certsGrid = $("#certs-grid");
   const certFilters = $("#cert-filters");
   const certSearch = $("#cert-search");
+  const vaultViewToggle = $("#vault-view-toggle");
 
   let certCat = "all";
   let certQuery = "";
-  let activeVaultIdx = 0;
+  let vaultMode = "coverflow"; // 'coverflow' | 'grid'
+  let cfIndex = 0;
 
-  function getUnifiedCredentials() {
-    const featured = DATA.certificates.map((c) => ({ ...c, kind: "cert" }));
-    const letters = DATA.additionalCredentials.map((d, i) => ({
-      id: `doc-${i}`,
-      title: d.title,
-      issuer: d.issuer,
-      date: d.date,
-      category: "letters",
-      subCategory: d.category,
-      credentialId: "Official Experience / Record",
-      preview: d.pdf.endsWith(".jpg") ? encodeURI(d.pdf) : null,
-      pdf: d.pdf,
-      kind: "letter"
-    }));
+  const filterMeta = [
+    { key: "all", label: "All Credentials" },
+    { key: "internship", label: "Internships & Letters" },
+    { key: "cyber-cloud", label: "Security & Cloud" },
+    { key: "ai-data", label: "AI & Data" },
+    { key: "web-mobile", label: "Web & Mobile" },
+    { key: "leadership", label: "Awards & Leadership" }
+  ];
 
-    const pool = certCat === "letters" ? letters : certCat === "all" ? featured : featured.filter((c) => c.category === certCat);
-    const q = certQuery.trim().toLowerCase();
-    if (!q) return pool;
-    const searchPool = certCat === "all" ? [...featured, ...letters] : pool;
-    return searchPool.filter(
-      (c) =>
-        c.title.toLowerCase().includes(q) ||
-        c.issuer.toLowerCase().includes(q) ||
-        (c.credentialId || "").toLowerCase().includes(q)
-    );
+  if (certFilters) {
+    certFilters.innerHTML = filterMeta
+      .map((f) => {
+        const count = f.key === "all" ? allCredentials.length : allCredentials.filter((c) => c.category === f.key).length;
+        return `<button class="filter-pill ${f.key === certCat ? "active" : ""}" data-cat="${f.key}" type="button">${f.label} (${count})</button>`;
+      })
+      .join("");
   }
 
-  function renderVaultPreview(items, idx, scrollCardIntoView = false) {
-    if (!vaultPreviewStage) return;
+  function getFilteredCredentials() {
+    const q = certQuery.trim().toLowerCase();
+    return allCredentials.filter((c) => {
+      const catMatch = certCat === "all" || c.category === certCat;
+      const qMatch =
+        !q ||
+        c.title.toLowerCase().includes(q) ||
+        c.issuer.toLowerCase().includes(q) ||
+        (c.credentialId || "").toLowerCase().includes(q);
+      return catMatch && qMatch;
+    });
+  }
+
+  function updateCoverflowPositions(items) {
+    if (!coverflowStage || !coverflowCaption) return;
     if (!items.length) {
-      vaultPreviewStage.innerHTML = `<div class="vault-doc-placeholder" style="grid-column:1/-1;"><p style="color:var(--text-muted);">No matching credentials found.</p></div>`;
+      coverflowStage.innerHTML = `<div style="color:var(--text-muted);">No credentials matched "${certQuery}".</div>`;
+      coverflowCaption.innerHTML = "";
       return;
     }
-    const safeIdx = Math.max(0, Math.min(idx, items.length - 1));
-    activeVaultIdx = safeIdx;
-    const item = items[safeIdx];
 
-    if (vaultRail) {
-      const cards = $$(".vault-rail-card", vaultRail);
-      cards.forEach((el, i) => {
-        const active = i === safeIdx;
-        el.classList.toggle("is-active", active);
-        el.setAttribute("aria-selected", String(active));
-        if (active && scrollCardIntoView) {
-          el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", inline: "nearest", block: "nearest" });
-        }
-      });
-    }
+    const len = items.length;
+    cfIndex = ((cfIndex % len) + len) % len;
+    const cards = $$(".cf-card", coverflowStage);
 
-    const previewHtml = item.preview
-      ? `<img class="vault-stage-img" src="${item.preview}" alt="${item.title} preview" loading="eager" decoding="async" />`
-      : `<div class="vault-doc-placeholder">
-           <span class="pill pill-blue">Verified PDF Document</span>
-           <h4 style="font-family:var(--font-display);font-size:1.12rem;margin-top:0.35rem;">${item.title}</h4>
-           <p style="font-size:0.86rem;color:var(--text-muted);">${item.issuer} · ${item.date}</p>
-         </div>`;
+    cards.forEach((card, i) => {
+      let diff = i - cfIndex;
+      if (len >= 5) {
+        if (diff > len / 2) diff -= len;
+        if (diff < -len / 2) diff += len;
+      }
+      const pos = Math.abs(diff) <= 2 ? String(diff) : "hidden";
+      card.setAttribute("data-pos", pos);
+    });
 
-    vaultPreviewStage.innerHTML = `
-      <div class="vault-stage-img-wrap" ${item.kind === "cert" ? `data-cert-id="${item.id}"` : ""}>${previewHtml}</div>
-      <div class="vault-spotlight-meta">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-          <span class="pill pill-blue">${item.issuer}</span>
-          <span class="mono" style="font-size:0.74rem;color:var(--text-dim);">${String(safeIdx + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}</span>
+    const cur = items[cfIndex];
+    coverflowCaption.innerHTML = `
+      <div style="min-width:0;flex:1;">
+        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+          <span class="pill pill-blue">${cur.issuer}</span>
+          <span class="mono" style="font-size:0.74rem;color:var(--text-dim);">${String(cfIndex + 1).padStart(2, "0")} / ${String(len).padStart(2, "0")} · ${cur.date}</span>
         </div>
-        <h3 style="font-family:var(--font-display);font-size:clamp(1.18rem,2vw,1.45rem);line-height:1.2;">${item.title}</h3>
-        <div class="mono" style="font-size:0.75rem;color:var(--text-muted);">${item.date} · ${item.credentialId}</div>
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.55rem;margin-top:0.55rem;">
-          <div style="display:flex;gap:0.45rem;">
-            <button class="btn btn-ghost btn-sm" type="button" id="vault-prev-btn">← Prev</button>
-            <button class="btn btn-ghost btn-sm" type="button" id="vault-next-btn">Next →</button>
-          </div>
-          <div style="display:flex;gap:0.45rem;">
-            ${item.kind === "cert" ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${item.id}">Zoom</button>` : ""}
-            <a class="btn btn-primary btn-sm" href="${encodeURI(item.pdf)}" target="_blank" rel="noopener">Open Official File ↗</a>
-          </div>
-        </div>
+        <h3 style="font-family:var(--font-display);font-size:1.18rem;margin-top:0.45rem;">${cur.title}</h3>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+        <button class="btn btn-ghost btn-sm" type="button" id="cf-prev-btn">← Prev</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="cf-next-btn">Next <span class="btn-arrow">→</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" id="cf-zoom-btn">Zoom</button>
+        <a class="btn btn-primary btn-sm" href="${encodeURI(cur.pdf)}" target="_blank" rel="noopener">Open Official File <span class="btn-arrow">↗</span></a>
       </div>
     `;
   }
 
   function renderVault() {
-    const items = getUnifiedCredentials();
-    if (!vaultRail) return;
-
-    if (!items.length) {
-      vaultRail.innerHTML = `<div style="padding:1rem;color:var(--text-muted);">No credentials match "${certQuery}".</div>`;
-      renderVaultPreview([], 0);
-      return;
+    const items = getFilteredCredentials();
+    if (coverflowShell && certsGrid) {
+      coverflowShell.hidden = vaultMode !== "coverflow";
+      certsGrid.hidden = vaultMode !== "grid";
     }
 
-    vaultRail.innerHTML = items
-      .map(
-        (item, i) => `
-      <button class="vault-rail-card ${i === 0 ? "is-active" : ""}" type="button" role="option" aria-selected="${i === 0}" data-vault-idx="${i}">
-        ${
-          item.preview
-            ? `<img class="vault-rail-thumb" src="${item.preview}" alt="${item.title}" loading="eager" decoding="async" />`
-            : `<div class="vault-rail-doc">PDF</div>`
-        }
-        <div style="text-align:left;width:100%;min-width:0;">
-          <div class="vault-rail-idx">${String(i + 1).padStart(2, "0")} · ${item.date}</div>
-          <div class="vault-rail-title">${item.title}</div>
-          <div class="vault-rail-issuer">${item.issuer}</div>
-        </div>
-      </button>`
-      )
-      .join("");
-
-    vaultRail.scrollLeft = 0;
-    renderVaultPreview(items, 0, false);
-  }
-
-  if (vaultRail) {
-    vaultRail.addEventListener("click", (e) => {
-      const card = e.target.closest("[data-vault-idx]");
-      if (!card) return;
-      const items = getUnifiedCredentials();
-      renderVaultPreview(items, Number(card.getAttribute("data-vault-idx")), true);
-    });
-  }
-
-  if (railLeftBtn && vaultRail) {
-    railLeftBtn.addEventListener("click", () => {
-      vaultRail.scrollBy({ left: -260, behavior: prefersReduced ? "auto" : "smooth" });
-    });
-  }
-
-  if (railRightBtn && vaultRail) {
-    railRightBtn.addEventListener("click", () => {
-      vaultRail.scrollBy({ left: 260, behavior: prefersReduced ? "auto" : "smooth" });
-    });
-  }
-
-  if (vaultPreviewStage) {
-    vaultPreviewStage.addEventListener("click", (e) => {
-      const items = getUnifiedCredentials();
-      if (!items.length) return;
-      if (e.target.closest("#vault-prev-btn")) {
-        renderVaultPreview(items, (activeVaultIdx - 1 + items.length) % items.length, true);
-      } else if (e.target.closest("#vault-next-btn")) {
-        renderVaultPreview(items, (activeVaultIdx + 1) % items.length, true);
+    if (vaultMode === "coverflow" && coverflowStage) {
+      cfIndex = 0;
+      coverflowStage.innerHTML = items
+        .map(
+          (item, i) => `
+        <div class="cf-card" data-cf-idx="${i}" data-pos="hidden" role="button" tabindex="0" aria-label="${item.title}">
+          <img src="${item.preview}" alt="${item.title}" loading="eager" decoding="async" />
+        </div>`
+        )
+        .join("");
+      updateCoverflowPositions(items);
+    } else if (certsGrid) {
+      if (!items.length) {
+        certsGrid.innerHTML = `<div style="grid-column:1/-1;color:var(--text-muted);">No credentials matched "${certQuery}".</div>`;
+        return;
       }
+      certsGrid.innerHTML = items
+        .map(
+          (c) => `
+        <article class="card cert-card" data-grid-cred="${c.id}" tabindex="0" role="button" aria-label="Preview ${c.title}">
+          <div class="cert-preview-wrap">
+            <img class="cert-preview-img" src="${c.preview}" alt="${c.title} preview" loading="eager" decoding="async" />
+          </div>
+          <div class="cert-body">
+            <div class="cert-issuer">${c.issuer}</div>
+            <h3 class="cert-title">${c.title}</h3>
+            <div class="cert-meta">${c.date} · ${c.credentialId}</div>
+          </div>
+        </article>`
+        )
+        .join("");
+    }
+  }
+
+  if (coverflowStage) {
+    coverflowStage.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-cf-idx]");
+      if (!card) return;
+      const items = getFilteredCredentials();
+      const clickedIdx = Number(card.getAttribute("data-cf-idx"));
+      if (clickedIdx === cfIndex) {
+        openCertModal(items[cfIndex].id, items);
+      } else {
+        cfIndex = clickedIdx;
+        updateCoverflowPositions(items);
+      }
+    });
+  }
+
+  if (coverflowCaption) {
+    coverflowCaption.addEventListener("click", (e) => {
+      const items = getFilteredCredentials();
+      if (!items.length) return;
+      if (e.target.closest("#cf-prev-btn")) {
+        cfIndex--;
+        updateCoverflowPositions(items);
+      } else if (e.target.closest("#cf-next-btn")) {
+        cfIndex++;
+        updateCoverflowPositions(items);
+      } else if (e.target.closest("#cf-zoom-btn")) {
+        openCertModal(items[cfIndex].id, items);
+      }
+    });
+  }
+
+  if (certsGrid) {
+    certsGrid.addEventListener("click", (e) => {
+      const card = e.target.closest("[data-grid-cred]");
+      if (!card) return;
+      const items = getFilteredCredentials();
+      openCertModal(card.getAttribute("data-grid-cred"), items);
+    });
+  }
+
+  if (vaultViewToggle) {
+    vaultViewToggle.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-vault-mode]");
+      if (!btn) return;
+      $$(".focus-btn", vaultViewToggle).forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      vaultMode = btn.getAttribute("data-vault-mode");
+      renderVault();
     });
   }
 
@@ -1151,12 +1256,14 @@
       renderVault();
     });
   }
+
   if (certSearch) {
     certSearch.addEventListener("input", (e) => {
       certQuery = e.target.value;
       renderVault();
     });
   }
+
   renderVault();
 
   // ─── SMART INQUIRY COMPOSER ───
@@ -1209,12 +1316,12 @@
     { label: "Jump to Technical Skills", sub: "Section 04", run: () => location.hash = "#skills" },
     { label: "Jump to Experience & Education", sub: "Section 05", run: () => location.hash = "#experience" },
     { label: "Jump to Awards & YouTube", sub: "Section 06", run: () => location.hash = "#awards" },
-    { label: "Jump to Verified Credentials", sub: "Section 07", run: () => location.hash = "#credentials" },
+    { label: "Jump to 3D Certificate Coverflow (43)", sub: "Section 07", run: () => location.hash = "#credentials" },
     { label: "Jump to Contact", sub: "Section 08", run: () => location.hash = "#contact" },
     { label: "Open Software Development CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Software-Development-CV.pdf", "_blank", "noopener") },
     { label: "Open Cybersecurity CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Cybersecurity-CV.pdf", "_blank", "noopener") },
     { label: "Open Cloud Engineering CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Cloud-Engineering-CV.pdf", "_blank", "noopener") },
-    { label: "Toggle Light / Dark Mode", sub: "Appearance", run: () => themeBtn?.click() },
+    { label: "Toggle Dark / Light Mode", sub: "Appearance", run: () => themeBtn?.click() },
     { label: "Copy Email (aryan04102001@gmail.com)", sub: "Clipboard", run: () => navigator.clipboard?.writeText("aryan04102001@gmail.com").then(() => showToast("Copied email!")) },
     { label: "Visit GitHub (@codewitharyan-01)", sub: "External", run: () => window.open(DATA.profile.github, "_blank", "noopener") },
     { label: "Visit LinkedIn Profile", sub: "External", run: () => window.open(DATA.profile.linkedin, "_blank", "noopener") }
