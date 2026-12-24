@@ -575,13 +575,51 @@ img { display: block; max-width: 100%; }
 
 /* ─── SPATIAL HERO + RUBBER-INTERACTIVE WIDGETS ─── */
 .hero {
-  padding: clamp(1.1rem, 2.4vw, 1.8rem) 0 clamp(1.2rem, 2.2vw, 1.75rem);
+  padding: clamp(0.95rem, 2.1vw, 1.55rem) 0 clamp(1.2rem, 2.2vw, 1.75rem);
+}
+
+.hero-top-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.hero-id-capsule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.95rem;
+  padding: 0.42rem 0.58rem 0.42rem 0.46rem;
+  border-radius: var(--r-pill);
+}
+
+.hero-id-capsule .profile-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.hero-id-capsule .profile-name {
+  font-size: 0.94rem;
+  line-height: 1.15;
+}
+
+.hero-id-capsule .profile-meta {
+  font-size: 0.72rem;
+}
+
+.hero-fan-card {
+  padding: 0.65rem;
+  border-radius: 28px;
 }
 
 .hero-bento {
   display: grid;
-  grid-template-columns: 1.28fr 0.92fr;
-  gap: 1.1rem;
+  grid-template-columns: 1.14fr 0.96fr;
+  gap: 1.05rem;
   align-items: stretch;
 }
 
@@ -2481,22 +2519,23 @@ a.kpi-widget { color: inherit; }
 }
 
 .container { width: min(var(--container-max), calc(100% - 1.25rem)); }
-  .hero { padding-top: 0.7rem; }
+  .hero { padding-top: 0.65rem; }
+  .hero-top-strip { flex-direction: column; align-items: stretch; gap: 0.5rem; margin-bottom: 0.65rem; }
+  .hero-id-capsule { width: 100%; border-radius: 22px; padding: 0.48rem 0.62rem; }
   .hero-main-card { padding: 0.72rem; gap: 0.58rem; border-radius: 26px; }
   .hero-main-body { gap: 0.58rem; }
-  .hero-spatial-bar { display: contents; }
-  .dynamic-island { order: 1; width: 100%; border-radius: 20px; }
-  .hero-stage { order: 2; padding: 0.9rem 0.88rem; gap: 0.55rem; border-radius: 20px; }
+  .dynamic-island { width: 100%; border-radius: 20px; }
+  .hero-stage { padding: 0.9rem 0.88rem; gap: 0.55rem; border-radius: 20px; }
   .hero-kicker-pill { font-size: 0.66rem; padding: 0.2rem 0.56rem; }
-  .hero-bottom-bento { order: 3; gap: 0.58rem; }
   .hero-mode-dock { padding: 0.62rem 0.68rem; gap: 0.48rem; border-radius: 20px; }
   .hero-mode-seg { min-height: 34px; font-size: 0.71rem; }
   .hero-mode-summary { font-size: 0.75rem; line-height: 1.38; }
   .hero-mode-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
   .hero-mode-chips::-webkit-scrollbar { display: none; }
   .hero-mode-chip { flex-shrink: 0; }
-  .hero-quick-dock { order: 4; display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 0.35rem; width: 100%; border-radius: 20px; padding: 4px; }
+  .hero-quick-dock { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 0.35rem; width: 100%; border-radius: 20px; padding: 4px; }
   .hero-quick-dock .btn-sm { width: 100%; min-height: 44px; padding: 0 0.45rem; font-size: 0.78rem; }
+  .hero-fan-card { padding: 0.48rem; border-radius: 22px; }
   .island-pill { flex-wrap: nowrap; gap: 0.4rem; padding: 0.38rem 0.62rem; font-size: 0.7rem; }
   .island-role { flex: 1; min-width: 0; text-align: center; padding: 0.12rem 0.42rem; }
   .island-clock { font-size: 0.66rem; }
@@ -2518,8 +2557,9 @@ a.kpi-widget { color: inherit; }
   .cv-pill-actions .btn { min-height: 40px; }
   .widget-profile { flex-wrap: wrap; }
   .profile-socials { width: 100%; padding-top: 0.55rem; border-top: 1px solid var(--glass-hairline); justify-content: flex-start; }
-  .signal-strip { border-radius: var(--r-md); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; padding: 0.45rem; }
-  .signal-item { justify-content: flex-start; padding: 0.5rem 0.62rem; font-size: 0.72rem; background: rgba(255, 255, 255, 0.52); border-color: rgba(255, 255, 255, 0.8); }
+  .signal-strip { border-radius: var(--r-pill); display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0.35rem; padding: 0.42rem; }
+  .signal-strip::-webkit-scrollbar { display: none; }
+  .signal-item { flex-shrink: 0; justify-content: flex-start; padding: 0.46rem 0.72rem; font-size: 0.72rem; background: rgba(255, 255, 255, 0.58); border-color: rgba(255, 255, 255, 0.85); }
   .signal-item .signal-arrow { margin-left: auto; }
   .system-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cap-rings, .honors-ribbon, .edu-grid, .repos-grid, .modal-case-grid { grid-template-columns: minmax(0, 1fr); }
