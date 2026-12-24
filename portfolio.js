@@ -303,115 +303,8 @@
     st.raf = requestAnimationFrame(tick);
   }
 
-  const CARD_RUBBER_SEL = ".hero-main-card, .widget-profile, .kpi-widget, .signal-strip, .edu-card, .podium-card, .ribbon-card, .exp-card, .story-stat-block, .system-card, .repo-card";
-  const WATER_HOST_SEL = ".btn, .pill-btn, .flow-step, .signal-item, .nav-wordmark, .work-tile, .ring-card, .hero-main-card, .widget-profile, .kpi-widget, .system-card, .podium-card, .ribbon-card, .exp-card, .edu-card, .story-stat-block";
-
-  function spawnWaterRipple(el, clientX, clientY) {
-    if (!el || prefersReduced || !el.matches(WATER_HOST_SEL)) return;
-    const rect = el.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    el.classList.add("water-host");
-    const old = el.querySelector(".water-ripple");
-    if (old) old.remove();
-    const rip = document.createElement("span");
-    rip.className = "water-ripple";
-    const size = Math.min(260, Math.max(rect.width, rect.height) * 0.85);
-    rip.style.width = `${size.toFixed(0)}px`;
-    rip.style.height = `${size.toFixed(0)}px`;
-    rip.style.left = `${(clientX - rect.left).toFixed(1)}px`;
-    rip.style.top = `${(clientY - rect.top).toFixed(1)}px`;
-    el.appendChild(rip);
-    rip.addEventListener("animationend", () => rip.remove(), { once: true });
-  }
-
-  let pressedEl = null;
-  let pressedIsCard = false;
-  let pressStartX = 0;
-  let pressStartY = 0;
-  let pressDragDist = 0;
-  let pressHist = [];
-  let suppressClickEl = null;
-
-  document.addEventListener("pointerdown", (e) => {
-    const target = e.target.closest(".rubber");
-    if (!target || target.closest("#cf-stage") || target.closest("#kpi-grid")) return;
-    const isCard = target.matches(CARD_RUBBER_SEL);
-    // Avoid double-squishing a parent card when pressing an inner interactive control
-    if (isCard) {
-      const inner = e.target.closest("a, button, input, iframe, .segmented");
-      if (inner && inner !== target && target.contains(inner)) return;
-    }
-    spawnWaterRipple(target, e.clientX, e.clientY);
-
-    pressedEl = target;
-    pressedIsCard = isCard;
-    pressStartX = e.clientX;
-    pressStartY = e.clientY;
-    pressDragDist = 0;
-    pressHist = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
-
-    const st = getRubberState(target);
-    if (st.raf) { cancelAnimationFrame(st.raf); st.raf = null; }
-    if (!prefersReduced) {
-      target.classList.add("is-springing");
-      // Immediate volume-preserving press cushion on pointer-down (zero latency)
-      st.sx = isCard ? 0.974 : 1.055;
-      st.sy = isCard ? 0.952 : 0.895;
-      st.tx = 0; st.ty = 0; st.rot = 0;
-      applyRubberTransform(target, st);
-    }
-  }, { passive: true });
-
-  document.addEventListener("pointermove", (e) => {
-    if (!pressedEl || !pressedIsCard || prefersReduced || e.pointerType === "touch") return;
-    const dx = e.clientX - pressStartX;
-    const dy = e.clientY - pressStartY;
-    pressDragDist = Math.hypot(dx, dy);
-    const st = getRubberState(pressedEl);
-    st.tx = Math.sign(dx) * rubberband(Math.abs(dx), 42, 0.52);
-    st.ty = Math.sign(dy) * rubberband(Math.abs(dy), 30, 0.52);
-    // Directional rubber stretch along the pull axis + delicate tilt
-    st.sx = 0.986 + Math.min(0.06, Math.abs(st.tx) * 0.0028) - Math.min(0.03, Math.abs(st.ty) * 0.0016);
-    st.sy = 0.968 + Math.min(0.06, Math.abs(st.ty) * 0.0028) - Math.min(0.03, Math.abs(st.tx) * 0.0016);
-    st.rot = Math.max(-3.6, Math.min(3.6, st.tx * 0.14));
-    applyRubberTransform(pressedEl, st);
-
-    const now = performance.now();
-    pressHist.push({ x: e.clientX, y: e.clientY, t: now });
-    while (pressHist.length > 6 || (pressHist.length > 2 && now - pressHist[0].t > 120)) pressHist.shift();
-  }, { passive: true });
-
-  function finishPress(isCancel = false) {
-    if (!pressedEl) return;
-    const el = pressedEl;
-    const card = pressedIsCard;
-    let vx = 0, vy = 0;
-    if (!isCancel && pressHist.length >= 2) {
-      const a = pressHist[0], b = pressHist[pressHist.length - 1];
-      const dt = (b.t - a.t) / 1000;
-      if (dt > 0.008) {
-        vx = Math.max(-680, Math.min(680, ((b.x - a.x) / dt) * 0.48));
-        vy = Math.max(-680, Math.min(680, ((b.y - a.y) / dt) * 0.48));
-      }
-    }
-    if (!isCancel && pressDragDist > 16 && (el.tagName === "A" || el.tagName === "BUTTON")) {
-      suppressClickEl = el;
-      setTimeout(() => { if (suppressClickEl === el) suppressClickEl = null; }, 120);
-    }
-    pressedEl = null;
-    pressDragDist = 0;
-    pressHist = [];
-    settleRubber(el, card, vx, vy);
-  }
-  document.addEventListener("pointerup", () => finishPress(false), { passive: true });
-  document.addEventListener("pointercancel", () => finishPress(true), { passive: true });
-  document.addEventListener("click", (e) => {
-    if (suppressClickEl && (e.target === suppressClickEl || suppressClickEl.contains(e.target))) {
-      e.preventDefault();
-      e.stopPropagation();
-      suppressClickEl = null;
-    }
-  }, true);
+  // ─── WATER-RIPPLE & GLOBAL CARD RUBBER REMOVED (REPLACED BY ZERO-LAG GPU CSS :active) ───
+  // Draggable KPI tile reordering (#kpi-grid) retains full spring physics below.
 
   // ─── #3 · iOS HOME-SCREEN REORDERABLE KPI TILES (FLIP + SPRING PHYSICS) ───
   const kpiGrid = $("#kpi-grid");
@@ -2908,7 +2801,7 @@
         if (!force && Math.abs(nextW - cw) < 2 && Math.abs(nextH - ch) < 56) return;
         cw = nextW;
         ch = nextH;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         bgCanvas.width = Math.ceil(cw * dpr);
         bgCanvas.height = Math.ceil(ch * dpr);
         bgCanvas.style.width = `${cw}px`;
@@ -2964,8 +2857,9 @@
     }
   }
 
-  // ─── #6 · DEVICE-TILT / GYROSCOPE 3D CRYSTAL GLASS REFRACTION ───
-  if (!prefersReduced) {
+  // ─── #6 · POINTER-ONLY 3D CRYSTAL GLASS REFRACTION (DISABLED ON TOUCH FOR ZERO LAG) ───
+  const canHoverFine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!prefersReduced && canHoverFine) {
     const refractCards = $$(".hero-main-card, .podium-center");
     const glints = refractCards.map((card) => {
       const g = document.createElement("span");
@@ -3008,13 +2902,6 @@
         const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
         scheduleTilt(nx, ny);
       }, { passive: true });
-
-      if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== "function") {
-        window.addEventListener("deviceorientation", (e) => {
-          if (e.gamma === null || e.beta === null) return;
-          scheduleTilt(e.gamma / 32, (e.beta - 40) / 35);
-        }, { passive: true });
-      }
     }
   }
 

@@ -179,7 +179,6 @@ img { display: block; max-width: 100%; }
   box-shadow: var(--glass-rim), var(--glass-shadow);
   border-radius: 28px;
   min-width: 0;
-  transition: transform 220ms var(--ease-out);
 }
 
 .glass-strong {
@@ -211,17 +210,52 @@ img { display: block; max-width: 100%; }
   }
 }
 
-/* Rubber tap target cursor cue (no permanent will-change layer waste) */
+/* Instant, flicker-free GPU compositor tap feedback on interactive controls only */
 .rubber {
-  cursor: pointer;
   transform-origin: center center;
   touch-action: manipulation;
-  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a.rubber,
+button.rubber,
+.work-tile,
+.ring-card,
+.flow-step,
+.signal-item,
+.pill-btn,
+.footer-nav-pill,
+.hero-mode-seg,
+.fan-nav-btn,
+.island-pill {
+  cursor: pointer;
   user-select: none;
+  -webkit-user-select: none;
+  transition: transform 220ms var(--ease-spring), opacity 140ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+a.rubber:active,
+button.rubber:active,
+.work-tile:active,
+.ring-card:active,
+.flow-step:active,
+.signal-item:active,
+.pill-btn:active,
+.footer-nav-pill:active,
+.hero-mode-seg:active,
+.fan-nav-btn:active,
+.island-pill:active {
+  transform: scale(0.96);
+  transition-duration: 75ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
 .is-springing {
   transition: none !important;
+}
+
+@media (hover: none) {
+  .crystal-glint { display: none; }
 }
 
 /* ─── FLOATING iOS 26 CAPSULE HEADER (NO ICON BOX) ─── */
