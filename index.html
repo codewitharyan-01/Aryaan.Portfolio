@@ -411,16 +411,16 @@
       </div>
     </section>
 
-    <!-- 07 / SCROLL-STACKING CREDENTIAL VAULT (CERTIFICATES + LETTERS UNIFIED) -->
+    <!-- 07 / CREDENTIAL SPOTLIGHT & FILMSTRIP VAULT -->
     <section id="credentials" class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <div>
             <div class="section-eyebrow">07 · Verified Credentials &amp; Letters</div>
-            <h2 class="section-title">Scroll-Stacking Certificate Vault</h2>
+            <h2 class="section-title">Certificate &amp; Document Vault</h2>
           </div>
           <p class="section-lead">
-            Scroll through the deck as credentials stack into view, or filter by category — unifying visual certificates and official experience letters in one compact vault.
+            Browse verified certificates and experience letters in a compact spotlight viewer — click any card in the filmstrip or use arrow controls to inspect and open official PDFs.
           </p>
         </div>
 
@@ -434,28 +434,24 @@
             <button class="filter-pill" data-cat="letters" type="button">Letters &amp; Reports (15)</button>
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
-            <div class="search-input-wrap" style="min-width:190px;">
-              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <input id="cert-search" class="search-input" type="search" placeholder="Filter credentials..." aria-label="Search certificates" />
-            </div>
-
-            <div class="focus-strip" id="vault-view-toggle" role="group" aria-label="Vault Display Mode" style="margin-top:0;">
-              <button class="focus-btn active" type="button" data-vault-mode="stack">Stack Scroll</button>
-              <button class="focus-btn" type="button" data-vault-mode="grid">Compact Grid</button>
-            </div>
+          <div class="search-input-wrap" style="min-width:200px;">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="cert-search" class="search-input" type="search" placeholder="Filter credentials..." aria-label="Search certificates" />
           </div>
         </div>
 
-        <div class="vault-split reveal" id="vault-split">
-          <div class="vault-preview-stage" id="vault-preview-stage" aria-live="polite"></div>
-          <div class="vault-stack-list" id="vault-stack-list"></div>
-        </div>
+        <div class="vault-showcase reveal" id="vault-showcase">
+          <div class="vault-spotlight" id="vault-preview-stage" aria-live="polite"></div>
 
-        <div class="certs-grid reveal" id="certs-grid" hidden></div>
+          <div class="vault-rail-wrap">
+            <button class="icon-btn vault-rail-arrow" id="rail-left-btn" type="button" aria-label="Scroll credentials left">‹</button>
+            <div class="vault-rail" id="vault-rail" role="listbox" aria-label="Credential Filmstrip"></div>
+            <button class="icon-btn vault-rail-arrow" id="rail-right-btn" type="button" aria-label="Scroll credentials right">›</button>
+          </div>
+        </div>
       </div>
     </section>
 

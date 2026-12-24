@@ -984,20 +984,17 @@
       .join("");
   }
 
-  // ─── UNIFIED SCROLL-STACKING CREDENTIAL VAULT ───
-  const vaultSplit = $("#vault-split");
+  // ─── SPOTLIGHT + SNAP-SCROLL CREDENTIAL FILMSTRIP ───
   const vaultPreviewStage = $("#vault-preview-stage");
-  const vaultStackList = $("#vault-stack-list");
-  const certsGrid = $("#certs-grid");
+  const vaultRail = $("#vault-rail");
+  const railLeftBtn = $("#rail-left-btn");
+  const railRightBtn = $("#rail-right-btn");
   const certFilters = $("#cert-filters");
   const certSearch = $("#cert-search");
-  const vaultViewToggle = $("#vault-view-toggle");
 
   let certCat = "all";
   let certQuery = "";
-  let vaultMode = "stack"; // 'stack' | 'grid'
   let activeVaultIdx = 0;
-  let stackObserver = null;
 
   function getUnifiedCredentials() {
     const featured = DATA.certificates.map((c) => ({ ...c, kind: "cert" }));
@@ -1026,19 +1023,27 @@
     );
   }
 
-  function renderVaultPreview(items, idx) {
+  function renderVaultPreview(items, idx, scrollCardIntoView = false) {
     if (!vaultPreviewStage) return;
     if (!items.length) {
-      vaultPreviewStage.innerHTML = `<div class="vault-doc-placeholder"><p style="color:var(--text-muted);">No matching credentials found.</p></div>`;
+      vaultPreviewStage.innerHTML = `<div class="vault-doc-placeholder" style="grid-column:1/-1;"><p style="color:var(--text-muted);">No matching credentials found.</p></div>`;
       return;
     }
     const safeIdx = Math.max(0, Math.min(idx, items.length - 1));
     activeVaultIdx = safeIdx;
     const item = items[safeIdx];
 
-    $$(".vault-stack-card", vaultStackList).forEach((el, i) => {
-      el.classList.toggle("is-active", i === safeIdx);
-    });
+    if (vaultRail) {
+      const cards = $$(".vault-rail-card", vaultRail);
+      cards.forEach((el, i) => {
+        const active = i === safeIdx;
+        el.classList.toggle("is-active", active);
+        el.setAttribute("aria-selected", String(active));
+        if (active && scrollCardIntoView) {
+          el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", inline: "nearest", block: "nearest" });
+        }
+      });
+    }
 
     const previewHtml = item.preview
       ? `<img class="vault-stage-img" src="${item.preview}" alt="${item.title} preview" loading="eager" decoding="async" />`
@@ -1049,20 +1054,23 @@
          </div>`;
 
     vaultPreviewStage.innerHTML = `
-      <div class="vault-stage-img-wrap">${previewHtml}</div>
-      <div style="margin-top:1rem;">
+      <div class="vault-stage-img-wrap" ${item.kind === "cert" ? `data-cert-id="${item.id}"` : ""}>${previewHtml}</div>
+      <div class="vault-spotlight-meta">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
-          <span style="font-size:0.75rem;font-weight:700;color:var(--blue);">${item.issuer}</span>
-          <span class="mono" style="font-size:0.72rem;color:var(--text-dim);">${String(safeIdx + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}</span>
+          <span class="pill pill-blue">${item.issuer}</span>
+          <span class="mono" style="font-size:0.74rem;color:var(--text-dim);">${String(safeIdx + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}</span>
         </div>
-        <h3 style="font-family:var(--font-display);font-size:1.12rem;margin-top:0.25rem;line-height:1.25;">${item.title}</h3>
-        <div class="mono" style="font-size:0.73rem;color:var(--text-muted);margin-top:0.3rem;">${item.date} · ${item.credentialId}</div>
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-top:0.95rem;">
-          <div style="display:flex;gap:0.4rem;">
+        <h3 style="font-family:var(--font-display);font-size:clamp(1.18rem,2vw,1.45rem);line-height:1.2;">${item.title}</h3>
+        <div class="mono" style="font-size:0.75rem;color:var(--text-muted);">${item.date} · ${item.credentialId}</div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.55rem;margin-top:0.55rem;">
+          <div style="display:flex;gap:0.45rem;">
             <button class="btn btn-ghost btn-sm" type="button" id="vault-prev-btn">← Prev</button>
             <button class="btn btn-ghost btn-sm" type="button" id="vault-next-btn">Next →</button>
           </div>
-          <a class="btn btn-primary btn-sm" href="${encodeURI(item.pdf)}" target="_blank" rel="noopener">Open Official File ↗</a>
+          <div style="display:flex;gap:0.45rem;">
+            ${item.kind === "cert" ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${item.id}">Zoom</button>` : ""}
+            <a class="btn btn-primary btn-sm" href="${encodeURI(item.pdf)}" target="_blank" rel="noopener">Open Official File ↗</a>
+          </div>
         </div>
       </div>
     `;
@@ -1070,94 +1078,54 @@
 
   function renderVault() {
     const items = getUnifiedCredentials();
-    if (stackObserver) {
-      stackObserver.disconnect();
-      stackObserver = null;
+    if (!vaultRail) return;
+
+    if (!items.length) {
+      vaultRail.innerHTML = `<div style="padding:1rem;color:var(--text-muted);">No credentials match "${certQuery}".</div>`;
+      renderVaultPreview([], 0);
+      return;
     }
 
-    if (vaultSplit && certsGrid) {
-      vaultSplit.hidden = vaultMode !== "stack";
-      certsGrid.hidden = vaultMode !== "grid";
-    }
+    vaultRail.innerHTML = items
+      .map(
+        (item, i) => `
+      <button class="vault-rail-card ${i === 0 ? "is-active" : ""}" type="button" role="option" aria-selected="${i === 0}" data-vault-idx="${i}">
+        ${
+          item.preview
+            ? `<img class="vault-rail-thumb" src="${item.preview}" alt="${item.title}" loading="eager" decoding="async" />`
+            : `<div class="vault-rail-doc">PDF</div>`
+        }
+        <div style="text-align:left;width:100%;min-width:0;">
+          <div class="vault-rail-idx">${String(i + 1).padStart(2, "0")} · ${item.date}</div>
+          <div class="vault-rail-title">${item.title}</div>
+          <div class="vault-rail-issuer">${item.issuer}</div>
+        </div>
+      </button>`
+      )
+      .join("");
 
-    if (vaultMode === "stack" && vaultStackList) {
-      if (!items.length) {
-        vaultStackList.innerHTML = `<div class="card" style="padding:1.25rem;color:var(--text-muted);">No credentials match "${certQuery}".</div>`;
-        renderVaultPreview([], 0);
-        return;
-      }
-
-      vaultStackList.innerHTML = items
-        .map(
-          (item, i) => `
-        <article class="vault-stack-card ${i === 0 ? "is-active in-view" : ""}" style="--stack-y:${Math.min(i, 7) * 8}px;" data-vault-idx="${i}" tabindex="0">
-          ${
-            item.preview
-              ? `<img class="vault-thumb-mini" src="${item.preview}" alt="${item.title}" loading="eager" decoding="async" />`
-              : `<div class="vault-doc-badge">PDF</div>`
-          }
-          <div class="vault-card-meta">
-            <div class="vault-card-idx">${String(i + 1).padStart(2, "0")} · ${item.date}</div>
-            <div class="vault-card-title">${item.title}</div>
-            <div class="vault-card-sub">${item.issuer}</div>
-          </div>
-        </article>`
-        )
-        .join("");
-
-      renderVaultPreview(items, 0);
-
-      if ("IntersectionObserver" in window) {
-        stackObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("in-view");
-                const idx = Number(entry.target.getAttribute("data-vault-idx"));
-                if (!Number.isNaN(idx) && entry.intersectionRatio >= 0.75) {
-                  renderVaultPreview(items, idx);
-                }
-              }
-            });
-          },
-          { threshold: [0.15, 0.75], rootMargin: "-10% 0px -15% 0px" }
-        );
-        $$(".vault-stack-card", vaultStackList).forEach((card) => stackObserver.observe(card));
-      } else {
-        $$(".vault-stack-card", vaultStackList).forEach((card) => card.classList.add("in-view"));
-      }
-    } else if (certsGrid) {
-      if (!items.length) {
-        certsGrid.innerHTML = `<div style="grid-column:1/-1;color:var(--text-muted);">No credentials match "${certQuery}".</div>`;
-        return;
-      }
-      certsGrid.innerHTML = items
-        .map(
-          (c) => `
-        <article class="card cert-card" ${c.kind === "cert" ? `data-cert-id="${c.id}"` : ""} tabindex="0">
-          ${
-            c.preview
-              ? `<div class="cert-preview-wrap"><img class="cert-preview-img" src="${c.preview}" alt="${c.title} preview" loading="eager" decoding="async" /></div>`
-              : `<div class="cert-preview-wrap" style="display:grid;place-items:center;"><span class="pill pill-blue">PDF Document</span></div>`
-          }
-          <div class="cert-body">
-            <div class="cert-issuer">${c.issuer}</div>
-            <h3 class="cert-title">${c.title}</h3>
-            <div class="cert-meta">${c.date} · ${c.credentialId}</div>
-            ${c.kind === "letter" ? `<a class="mini-chip" style="align-self:flex-start;margin-top:0.4rem;" href="${encodeURI(c.pdf)}" target="_blank" rel="noopener">Open Document ↗</a>` : ""}
-          </div>
-        </article>`
-        )
-        .join("");
-    }
+    vaultRail.scrollLeft = 0;
+    renderVaultPreview(items, 0, false);
   }
 
-  if (vaultStackList) {
-    vaultStackList.addEventListener("click", (e) => {
+  if (vaultRail) {
+    vaultRail.addEventListener("click", (e) => {
       const card = e.target.closest("[data-vault-idx]");
       if (!card) return;
       const items = getUnifiedCredentials();
-      renderVaultPreview(items, Number(card.getAttribute("data-vault-idx")));
+      renderVaultPreview(items, Number(card.getAttribute("data-vault-idx")), true);
+    });
+  }
+
+  if (railLeftBtn && vaultRail) {
+    railLeftBtn.addEventListener("click", () => {
+      vaultRail.scrollBy({ left: -260, behavior: prefersReduced ? "auto" : "smooth" });
+    });
+  }
+
+  if (railRightBtn && vaultRail) {
+    railRightBtn.addEventListener("click", () => {
+      vaultRail.scrollBy({ left: 260, behavior: prefersReduced ? "auto" : "smooth" });
     });
   }
 
@@ -1166,21 +1134,10 @@
       const items = getUnifiedCredentials();
       if (!items.length) return;
       if (e.target.closest("#vault-prev-btn")) {
-        renderVaultPreview(items, (activeVaultIdx - 1 + items.length) % items.length);
+        renderVaultPreview(items, (activeVaultIdx - 1 + items.length) % items.length, true);
       } else if (e.target.closest("#vault-next-btn")) {
-        renderVaultPreview(items, (activeVaultIdx + 1) % items.length);
+        renderVaultPreview(items, (activeVaultIdx + 1) % items.length, true);
       }
-    });
-  }
-
-  if (vaultViewToggle) {
-    vaultViewToggle.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-vault-mode]");
-      if (!btn) return;
-      $$(".focus-btn", vaultViewToggle).forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      vaultMode = btn.getAttribute("data-vault-mode");
-      renderVault();
     });
   }
 
