@@ -3001,6 +3001,44 @@
     }
   }
 
+  // ─── HERO FOCUS MODE SWITCHER ───
+  const modeDock = $("#hero-mode-dock");
+  const modeSummary = $("#hero-mode-summary");
+  const modeChips = $("#hero-mode-chips");
+  const MODE_DATA = {
+    ai: {
+      summary: "Autonomous lead gen, LinkedIn pipelines, and algorithmic trading workflows built for zero-touch execution.",
+      chips: ["Lead Gen Bots", "Algo Trading", "LinkedIn Ops"],
+    },
+    web: {
+      summary: "Full-stack client sites, high-converting e-commerce (Empire799), and technical SEO optimization.",
+      chips: ["Empire799", "React & TS", "Technical SEO"],
+    },
+    sec: {
+      summary: "Advancing Python security scripting, cloud infrastructure hygiene, and resilient system architecture.",
+      chips: ["Python Scripting", "Cybersecurity", "Cloud Ops"],
+    },
+  };
+  if (modeDock && modeSummary && modeChips) {
+    const modeBtns = $$(".hero-mode-seg", modeDock);
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.mode;
+        const info = MODE_DATA[key];
+        if (!info) return;
+        haptic(5);
+        modeBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        modeSummary.textContent = info.summary;
+        modeChips.innerHTML = info.chips.map((c) => `<span class="hero-mode-chip">${c}</span>`).join("");
+        popElement(modeDock, 0.985, 0.25, 0.65);
+      });
+    });
+  }
+
   // Kick off counters, scroll progress & sliding thumbs
   observeCounters(document);
   onScroll();
