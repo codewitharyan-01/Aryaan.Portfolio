@@ -105,8 +105,13 @@ img { display: block; max-width: 100%; }
   height: 100%;
   object-fit: cover;
   z-index: 0;
-  opacity: 0.26;
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 650ms ease;
+}
+
+.bg-video.is-active {
+  opacity: 0.28;
 }
 
 .bg-constellation {
@@ -2398,8 +2403,13 @@ a.kpi-widget { color: inherit; }
   height: 100%;
   object-fit: cover;
   z-index: 0;
-  opacity: 0.26;
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 650ms ease;
+}
+
+.bg-video.is-active {
+  opacity: 0.28;
 }
 
 .bg-constellation {

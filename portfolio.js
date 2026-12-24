@@ -715,11 +715,59 @@
         if (mobileDock && activeDock) positionThumb(mobileDock, ".dock-thumb", activeDock, false);
       }
 
+      const bgKey = y < 240 ? "top" : cur;
+      switchBgVideo(bgKey);
+
       updateCareerStack();
       scrollTick = false;
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+
+  // ─── SCROLL-SWITCHED A/B CROSSFADE BACKGROUND VIDEOS (6 SCENES) ───
+  const bgVidA = $("#bg-video-a");
+  const bgVidB = $("#bg-video-b");
+  const bgVideoMap = {
+    top: "assets/bg-tech.mp4",
+    story: "assets/bg-story.mp4",
+    systems: "assets/bg-systems.mp4",
+    work: "assets/bg-work.mp4",
+    skills: "assets/bg-skills.mp4",
+    honors: "assets/bg-vault.mp4",
+    vault: "assets/bg-vault.mp4",
+    contact: "assets/bg-vault.mp4"
+  };
+  let activeBgSlot = 0; // 0 = A, 1 = B
+  let activeBgSrc = "assets/bg-tech.mp4";
+
+  function switchBgVideo(sectionKey) {
+    if (prefersReduced || !bgVidA || !bgVidB) return;
+    const nextSrc = bgVideoMap[sectionKey] || "assets/bg-tech.mp4";
+    if (nextSrc === activeBgSrc) return;
+    activeBgSrc = nextSrc;
+
+    const incoming = activeBgSlot === 0 ? bgVidB : bgVidA;
+    const outgoing = activeBgSlot === 0 ? bgVidA : bgVidB;
+    activeBgSlot = activeBgSlot === 0 ? 1 : 0;
+
+    const activate = () => {
+      if (activeBgSrc !== nextSrc) return;
+      incoming.play().catch(() => {});
+      incoming.classList.add("is-active");
+      outgoing.classList.remove("is-active");
+      setTimeout(() => {
+        if (!outgoing.classList.contains("is-active")) outgoing.pause();
+      }, 680);
+    };
+
+    if (incoming.getAttribute("src") !== nextSrc) {
+      incoming.src = nextSrc;
+      incoming.load();
+      incoming.addEventListener("canplay", activate, { once: true });
+    } else {
+      activate();
+    }
+  }
 
   // ─── MOBILE STICKY UNDERFLOW / OVERFLOW STACK (02 · SYSTEMS, 04 · CAPABILITIES, 05 · HONORS) ───
   function getOrderedStackCards(container) {
