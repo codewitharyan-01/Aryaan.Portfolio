@@ -218,13 +218,12 @@
 
   const sectionNames = {
     story: "01 · Builder’s Story",
-    automations: "02 · AI Automations",
-    work: "03 · Selected Works",
+    automations: "02 · Architecture",
+    work: "03 · Works & Repos",
     skills: "04 · Technical Skills",
-    experience: "05 · Experience",
-    awards: "06 · Awards",
-    credentials: "07 · Certificates (43)",
-    contact: "08 · Contact"
+    experience: "05 · Career & Awards",
+    credentials: "06 · Certificates (43)",
+    contact: "07 · Contact"
   };
 
   let scrollTicking = false;
@@ -250,13 +249,6 @@
       if (chapterHud && chapterHudLabel) {
         chapterHud.classList.toggle("visible", top > 360);
         chapterHudLabel.textContent = sectionNames[activeId] || "Overview";
-      }
-
-      if (expSection && timelineFill) {
-        const rect = expSection.getBoundingClientRect();
-        const vh = window.innerHeight || 800;
-        const progress = Math.min(1, Math.max(0, (vh * 0.65 - rect.top) / Math.max(1, rect.height - vh * 0.25)));
-        timelineFill.style.transform = `scaleY(${progress})`;
       }
 
       scrollTicking = false;
@@ -387,18 +379,18 @@
       storyDeck.innerHTML = `
         <div class="story-deck-hero">
           <span class="story-deck-watermark" aria-hidden="true">${ch.num}</span>
-          <div>
-            <span class="pill pill-blue">${ch.tag}</span>
-            <div class="story-deck-metric" style="margin-top:0.85rem;">${ch.metric}</div>
-            <div class="mono" style="font-size:0.78rem;color:var(--text-dim);margin-top:0.2rem;">${ch.metricLabel}</div>
-            <h3 class="story-deck-title" style="margin-top:0.85rem;">${ch.title}</h3>
-            <p class="story-deck-summary" style="margin-top:0.55rem;">${ch.summary}</p>
-          </div>
-          <div class="story-deck-footer">
-            <div style="display:flex;gap:0.45rem;align-items:center;">
-              <button class="btn btn-ghost btn-sm" type="button" id="story-prev-btn">${svgIcon("chevronLeft", 14)}<span>Prev</span></button>
-              <button class="btn btn-ghost btn-sm" type="button" id="story-next-btn"><span>Next</span>${svgIcon("chevronRight", 14)}</button>
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+              <span class="pill pill-blue">${ch.tag}</span>
+              <span class="story-deck-metric">${ch.metric}</span>
+              <span class="mono" style="font-size:0.75rem;color:var(--text-dim);">${ch.metricLabel}</span>
             </div>
+            <h3 class="story-deck-title" style="margin-top:0.55rem;">${ch.title}</h3>
+            <p class="story-deck-summary" style="margin-top:0.35rem;">${ch.summary}</p>
+          </div>
+          <div class="story-deck-controls">
+            <button class="btn btn-ghost btn-sm" type="button" id="story-prev-btn">${svgIcon("chevronLeft", 14)}<span>Prev</span></button>
+            <button class="btn btn-ghost btn-sm" type="button" id="story-next-btn"><span>Next</span>${svgIcon("chevronRight", 14)}</button>
             ${proofBtn}
           </div>
         </div>
@@ -407,10 +399,10 @@
             .map(
               (h, hi) => `
             <div class="story-inflection-card">
-              <span class="story-inflection-icon">${svgIcon("check", 15, "")}</span>
+              <span class="story-inflection-icon">${svgIcon("check", 14, "")}</span>
               <div>
-                <div class="mono" style="font-size:0.68rem;color:var(--text-dim);margin-bottom:0.18rem;">INFLECTION 0${hi + 1}</div>
-                <div style="font-size:0.89rem;font-weight:500;color:var(--text);line-height:1.48;">${h}</div>
+                <div class="mono" style="font-size:0.66rem;color:var(--text-dim);margin-bottom:0.12rem;">STEP 0${hi + 1}</div>
+                <div style="font-size:0.83rem;font-weight:500;color:var(--text);line-height:1.4;">${h}</div>
               </div>
             </div>`
             )
@@ -632,21 +624,45 @@
     });
   }
 
-  // ─── FEATURED PROJECTS (CREATIVE STUDIO CHROME CARDS) ───
+  // ─── WORK HUB (SELECTED BUILDS & GITHUB REPOS SWITCHER) ───
+  const workViewToggle = $("#work-view-toggle");
+  const featuredWorkPane = $("#featured-work-pane");
+  const githubWorkPane = $("#github-work-pane");
+
+  if (workViewToggle && featuredWorkPane && githubWorkPane) {
+    workViewToggle.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-work-mode]");
+      if (!btn) return;
+      const mode = btn.getAttribute("data-work-mode");
+      $$(".focus-btn", workViewToggle).forEach((b) => {
+        const act = b === btn;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-selected", String(act));
+      });
+      featuredWorkPane.hidden = mode !== "featured";
+      githubWorkPane.hidden = mode !== "github";
+    });
+  }
+
+  // ─── FEATURED PROJECTS (COMPACT 3-COL STUDIO CHROME) ───
   const projectsGrid = $("#projects-grid");
   const projectFilters = $("#project-filters");
 
   function renderProjects(filter = "all") {
     if (!projectsGrid) return;
-    const items =
-      filter === "all"
-        ? DATA.featuredProjects
-        : DATA.featuredProjects.filter((p) => p.category === filter);
+    let items;
+    if (filter === "all") {
+      items = DATA.featuredProjects.filter((p) => ["nearkart", "empire799", "wispa"].includes(p.id));
+    } else if (filter === "show-all") {
+      items = DATA.featuredProjects;
+    } else {
+      items = DATA.featuredProjects.filter((p) => p.category === filter);
+    }
 
     projectsGrid.innerHTML = items
       .map(
-        (p, idx) => `
-      <article class="card project-card ${filter === "all" && idx === 0 ? "featured-wide" : ""}">
+        (p) => `
+      <article class="card project-card">
         <div class="project-chrome">
           <div style="display:flex;align-items:center;gap:0.55rem;min-width:0;">
             <span class="project-chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -664,9 +680,8 @@
           <div class="project-cat">${p.categoryLabel}</div>
           <h3 class="project-title">${p.title}</h3>
           <p class="project-summary">${p.summary}</p>
-          ${p.outcome ? `<div class="project-outcome-pill">✓ ${p.outcome}</div>` : ""}
           <div class="tag-row">
-            ${p.stack.map((t) => `<span class="tag">${t}</span>`).join("")}
+            ${p.stack.slice(0, 3).map((t) => `<span class="tag">${t}</span>`).join("")}
           </div>
           <div class="project-footer">
             <button class="btn btn-ghost btn-sm" type="button" data-project-id="${p.id}"><span>Case Study</span>${svgIcon("arrowRight", 14)}</button>
@@ -1057,7 +1072,54 @@
     selectSkillInspector("Python (Learning & Automation)", "Career Focus: Python · Security · Cloud", "amber");
   }
 
-  // ─── EXPERIENCE TIMELINE WITH DIRECT OFFICIAL LETTER LINKS ───
+  // ─── UNIFIED CAREER HUB (INTERNSHIPS · AWARDS · EDUCATION) ───
+  const careerTabs = $("#career-tabs");
+  const careerPanes = {
+    exp: $("#career-pane-exp"),
+    awards: $("#career-pane-awards"),
+    edu: $("#career-pane-edu")
+  };
+
+  function switchCareerTab(tabName) {
+    if (!careerTabs) return;
+    $$("[data-career-tab]", careerTabs).forEach((b) => {
+      const act = b.getAttribute("data-career-tab") === tabName;
+      b.classList.toggle("active", act);
+      b.setAttribute("aria-selected", String(act));
+    });
+    Object.entries(careerPanes).forEach(([k, el]) => {
+      if (!el) return;
+      el.hidden = k !== tabName;
+      if (k === tabName) {
+        $$(".reveal", el).forEach((r) => r.classList.add("is-visible"));
+      }
+    });
+  }
+
+  if (careerTabs) {
+    careerTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-career-tab]");
+      if (btn) switchCareerTab(btn.getAttribute("data-career-tab"));
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href="#awards"]');
+    if (link) {
+      switchCareerTab("awards");
+      setDrawer(false);
+    }
+    const expLink = e.target.closest('a[href="#experience"]');
+    if (expLink) {
+      switchCareerTab("exp");
+    }
+  });
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#awards") switchCareerTab("awards");
+    else if (location.hash === "#experience") switchCareerTab("exp");
+  });
+
+  // ─── COMPACT 3X2 INTERNSHIPS GRID ───
   const expList = $("#experience-list");
   const expMatchQueries = [
     "Ascendant Globalcredit",
@@ -1068,34 +1130,29 @@
     "iClerisy Technologies"
   ];
   if (expList) {
-    const cardsHtml = DATA.experiences
+    expList.innerHTML = DATA.experiences
       .map((exp, idx) => {
         const matchedCred = findCredentialByQuery(expMatchQueries[idx]);
         return `
       <article class="card exp-card">
         <div class="exp-top">
-          <div>
-            <h3 class="exp-role">${exp.role}</h3>
-            <div class="exp-org">${exp.org}</div>
-          </div>
-          <div class="exp-meta-right">
-            <div class="exp-period">${exp.period}</div>
+          <div class="exp-top-row">
             <span class="pill pill-blue">${exp.badge}</span>
+            <span class="exp-period">${exp.period}</span>
           </div>
+          <h3 class="exp-role" style="margin-top:0.25rem;">${exp.role}</h3>
+          <div class="exp-org">${exp.org}</div>
         </div>
-        <ul class="exp-bullets">
-          ${exp.highlights.map((h) => `<li>${h}</li>`).join("")}
-        </ul>
+        <p class="exp-summary-line">${exp.highlights[0] || ""}</p>
         <div class="exp-footer">
           <div class="tag-row">
-            ${exp.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+            ${exp.tags.slice(0, 2).map((t) => `<span class="tag">${t}</span>`).join("")}
           </div>
-          ${matchedCred ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${matchedCred.id}"><span>Official Letter</span>${svgIcon("arrowRight", 14)}</button>` : ""}
+          ${matchedCred ? `<button class="btn btn-ghost btn-sm" type="button" data-cert-id="${matchedCred.id}"><span>Letter</span>${svgIcon("arrowUpRight", 13)}</button>` : ""}
         </div>
       </article>`;
       })
       .join("");
-    expList.insertAdjacentHTML("beforeend", cardsHtml);
   }
 
   // ─── AWARDS BENTO PODIUM (CRISP SVG SEALS) ───
@@ -1333,42 +1390,6 @@
 
   renderVault();
 
-  // ─── SMART INQUIRY COMPOSER ───
-  const inquiryForm = $("#inquiry-form");
-  const sendWaBtn = $("#send-wa-btn");
-
-  function buildInquiryMessage() {
-    const name = ($("#inq-name")?.value || "").trim() || "Recruiter / Client";
-    const company = ($("#inq-company")?.value || "").trim();
-    const type = $("#inq-type")?.value || "Opportunity";
-    const msg = ($("#inq-msg")?.value || "").trim();
-    const header = company ? `${name} (${company})` : name;
-    return `Hi Aryan,\n\nInquiry Type: ${type}\nFrom: ${header}\n\n${msg}\n`;
-  }
-
-  if (inquiryForm) {
-    inquiryForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const subject = encodeURIComponent(`Portfolio Inquiry: ${$("#inq-type")?.value || "Opportunity"}`);
-      const body = encodeURIComponent(buildInquiryMessage());
-      window.location.href = `mailto:${DATA.profile.emailPrimary}?subject=${subject}&body=${body}`;
-      showToast("Opening Email draft...");
-    });
-  }
-
-  if (sendWaBtn) {
-    sendWaBtn.addEventListener("click", () => {
-      const msg = ($("#inq-msg")?.value || "").trim();
-      if (!msg) {
-        showToast("Please enter a short message first.");
-        $("#inq-msg")?.focus();
-        return;
-      }
-      const text = encodeURIComponent(buildInquiryMessage());
-      window.open(`https://wa.me/919023668571?text=${text}`, "_blank", "noopener");
-    });
-  }
-
   // ─── COMMAND PALETTE ───
   const cmdPalette = $("#cmd-palette");
   const cmdInput = $("#cmd-input");
@@ -1378,13 +1399,15 @@
 
   const cmdActions = [
     { label: "Jump to Builder’s Story", sub: "Section 01", run: () => location.hash = "#story" },
-    { label: "Jump to AI Automations", sub: "Section 02", run: () => location.hash = "#automations" },
+    { label: "Jump to Systems & AI Automations", sub: "Section 02", run: () => location.hash = "#automations" },
     { label: "Jump to Selected Projects & GitHub", sub: "Section 03", run: () => location.hash = "#work" },
     { label: "Jump to Technical Skills", sub: "Section 04", run: () => location.hash = "#skills" },
-    { label: "Jump to Experience & Education", sub: "Section 05", run: () => location.hash = "#experience" },
-    { label: "Jump to Awards & YouTube", sub: "Section 06", run: () => location.hash = "#awards" },
-    { label: "Jump to 3D Certificate Coverflow (43)", sub: "Section 07", run: () => location.hash = "#credentials" },
-    { label: "Jump to Contact", sub: "Section 08", run: () => location.hash = "#contact" },
+    { label: "Jump to Experience & Internships", sub: "Section 05", run: () => { switchCareerTab("exp"); location.hash = "#experience"; } },
+    { label: "Jump to Awards & YouTube", sub: "Section 05", run: () => { switchCareerTab("awards"); location.hash = "#awards"; } },
+    { label: "Jump to Education & Rank 1", sub: "Section 05", run: () => { switchCareerTab("edu"); location.hash = "#experience"; } },
+    { label: "Jump to 3D Certificate Coverflow (43)", sub: "Section 06", run: () => location.hash = "#credentials" },
+    { label: "Jump to Direct Contact", sub: "Section 07", run: () => location.hash = "#contact" },
+    { label: "Call Aryan (+91 90236 68571)", sub: "Phone", run: () => window.open("tel:+919023668571") },
     { label: "Open Software Development CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Software-Development-CV.pdf", "_blank", "noopener") },
     { label: "Open Cybersecurity CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Cybersecurity-CV.pdf", "_blank", "noopener") },
     { label: "Open Cloud Engineering CV (PDF)", sub: "Resume", run: () => window.open("assets/cv/Aryan-Patel-Cloud-Engineering-CV.pdf", "_blank", "noopener") },
