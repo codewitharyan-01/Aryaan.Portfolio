@@ -14,6 +14,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHoverFine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   // ─── MINIMALIST SVG ICONS ───
   function icon(name, size = 16) {
@@ -573,7 +574,7 @@
         navProgress.style.transform = `scaleX(${Math.max(0, Math.min(1, y / maxScroll)).toFixed(4)})`;
       }
 
-      if (siteHeader && !prefersReduced) {
+      if (siteHeader && !prefersReduced && canHoverFine && window.innerWidth > 980) {
         const speed = Math.abs(y - lastScrollY);
         if (speed > 26 && y > 40) {
           siteHeader.style.transform = "scale(0.986)";
@@ -2410,6 +2411,7 @@
     modalBg.setAttribute("aria-hidden", "false");
     modalBg.classList.add("open");
     modalBg.style.opacity = "";
+    modalBg.style.pointerEvents = "";
     if (modalDialog && !prefersReduced) {
       springAnimate(modalDialog, {
         from: 0, to: 1, velocity: 0, response: 0.36, damping: 0.72,
@@ -2433,6 +2435,7 @@
     if (!modalBg) return;
     if (modalBg.contains(document.activeElement)) document.activeElement.blur();
     modalNav = null;
+    modalBg.style.pointerEvents = "none";
     if (modalDialog && !prefersReduced && modalBg.classList.contains("open")) {
       springAnimate(modalDialog, {
         from: modalY, to: 260, velocity: velY, response: 0.28, damping: 0.92,
@@ -2448,6 +2451,7 @@
           modalBg.setAttribute("aria-hidden", "true");
           modalBg.setAttribute("inert", "");
           modalBg.style.opacity = "";
+          modalBg.style.pointerEvents = "";
           modalDialog.style.transform = "";
           modalDialog.style.opacity = "";
           modalY = 0;
@@ -2458,6 +2462,7 @@
       modalBg.setAttribute("aria-hidden", "true");
       modalBg.setAttribute("inert", "");
       modalBg.style.opacity = "";
+      modalBg.style.pointerEvents = "";
       if (modalDialog) { modalDialog.style.transform = ""; modalDialog.style.opacity = ""; }
       modalY = 0;
     }
@@ -2858,7 +2863,6 @@
   }
 
   // ─── #6 · POINTER-ONLY 3D CRYSTAL GLASS REFRACTION (DISABLED ON TOUCH FOR ZERO LAG) ───
-  const canHoverFine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (!prefersReduced && canHoverFine) {
     const refractCards = $$(".hero-main-card, .podium-center");
     const glints = refractCards.map((card) => {
